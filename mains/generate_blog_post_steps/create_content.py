@@ -55,22 +55,32 @@ def thread_function_createParagraphs(paragraph, h2, valNodeCnt, aTopic):
     aTopic.launchTextNode(paragraph + "\n", "p", valNodeCnt)
 
 
-def thread_tasks_whole_post_content(aTopic, topicTitle, chapters):
+def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, cnt):
 
     testPassed = False
     wordDocPath = actual_config.mainPath + topicTitle + ".docx"
     paragraph_list = []
     h2_list = []
 
-    # if docx already exists, use it
-    if os.path.exists(wordDocPath):
-        doc = Document(wordDocPath)
-        temp_paragraphs = [p.text for p in doc.paragraphs[1:]]
-        paragraph_list = temp_paragraphs[2::2]
-        h2_list = temp_paragraphs[1::2]
+    hasToRegenerate = False
+    
+    if not os.path.exists(wordDocPath):
+        hasToRegenerate = True
+        
+    elif is_step_achieved(
+            os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
+            2,  # step 2 = main content generatipn
+        ):
+        hasToRegenerate = False
+        
+    elif step_has_been_done_recently(
+            os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
+            2,  # step 2 = main content generatipn
+        ) :
+        hasToRegenerate = False
+        
 
-    # else, generate it
-    else:
+    if hasToRegenerate:
         while not testPassed:
 
             prompt = replaceBeaconsInString(
@@ -99,15 +109,17 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters):
                     paragraph_list[tempCnt] = paragraph
                     tempCnt += 1
 
-                # only do that for costly websites (more than 3 langs) : saved .docs, then wait for user to check before recreating content lists
                 doc = generateTempWord(
                     h2_list, paragraph_list, topicTitle, aTopic, wordDocPath
                 )
-                input(
-                    "generate_allPostContent is ready for  :  "
-                    + topicTitle
-                    + "\nPress any key to continue"
-                )
+
+                # If not scheduled, allow for real time correction before continuing (making thje generation a little less costly)
+                if not actual_config.isScheduled:
+                    input(
+                        "generate_allPostContent is ready for  :  "
+                        + topicTitle
+                        + "\nPress any key to continue"
+                    )
                 doc = Document(wordDocPath)
                 temp_paragraphs = [p.text for p in doc.paragraphs[1:]]
                 paragraph_list = temp_paragraphs[2::2]
@@ -126,22 +138,37 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters):
                 )
                 log_error(content, 0, 0)
 
-    
+            # FIXME : carefull, not sure of the logic (idea : at this point, for a scheduled, I just want main txt generation)
+            if actual_config.isScheduled:
+                update_step_achievement(
+                    os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
+                    2,  # step 2 = main content generatipn
+                )
+                return
+            
+    else:
+        doc = Document(wordDocPath)
+        temp_paragraphs = [p.text for p in doc.paragraphs[1:]]
+        paragraph_list = temp_paragraphs[2::2]
+        h2_list = temp_paragraphs[1::2]
+
+
+
     # create multilingue content (delegate that task to a Topic obj)
-    cnt = 0
+    contentCnt = 0
     nodeCnt = 3  # start at two because Title, intro and TOC have already been added
     for paragraph in paragraph_list:
         paragraph = removeHtmlFormatting(paragraph)
         valNodeCnt = nodeCnt
         thread = threading.Thread(
             target=thread_function_createParagraphs,
-            args=(paragraph, h2_list[cnt], valNodeCnt, aTopic),
+            args=(paragraph, h2_list[contentCnt], valNodeCnt, aTopic),
             name="thread_function_createParagraphs",
         )
         mains_vars.contentThreads.append(thread)
         thread.start()
         nodeCnt += 2
-        cnt += 1
+        contentCnt += 1
         time.sleep(0.2)
 
 
@@ -187,8 +214,13 @@ def doTasks():
         _topic = remove_newline_beginCharacters(_topic)
         cnt += 1
         imageCnt = 1
-        
-        
+
+        if not is_step_achieved(
+            os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
+            1,  # step 1 = chapters
+        ):
+            continue
+
         # generate chapters list + continue if no chapters
         chaptersList = []
         mains_vars.chaptersStaticFile = os.path.join(
@@ -217,9 +249,8 @@ def doTasks():
                 chaptersList.append(
                     "\n" + Conclusion_dict[changeSomeExtension(mains_vars.promptLang)]
                 )
-                
-        mains_vars.chaptersList_list.append(chaptersList)
 
+        mains_vars.chaptersList_list.append(chaptersList)
 
         # generate title
         if mains_vars.title_list[cnt - 1] != "":
@@ -227,7 +258,6 @@ def doTasks():
             topic.add_title(title)
         else:
             mains_vars.title_list[cnt - 1] = title = generate_title(topic, _topic)
-
 
         # Generate intro
         thread = threading.Thread(
@@ -251,7 +281,7 @@ def doTasks():
                 time.sleep(0.2)
 
         thread = Thread(
-            target=thread_tasks_whole_post_content, args=(topic, _topic, chaptersList)
+            target=thread_tasks_whole_post_content, args=(topic, _topic, chaptersList, cnt)
         )
         imageCnt += 1
         thread.name = _topic
