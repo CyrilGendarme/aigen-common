@@ -142,3 +142,22 @@ def update_step_achievement(directory, integer):
     
     
     
+def step_has_been_done_recently(directory, integer):
+    # The goal here is to check if a step .txt file ends with "_.txt"
+    if not os.path.exists(directory):
+        print(f"Directory '{directory}' does not exist.")
+        return True # return True bring the more secured / less error-source scenario
+    
+    pattern = re.compile(rf"^{integer}.*\.txt$")
+    
+    for filename in os.listdir(directory):
+        # Check if the file name matches the pattern and does not match the exclude pattern
+        if pattern.match(filename):
+            # Create the new file name
+            base_name = os.path.splitext(filename)[0]
+            
+            if base_name[:-1] == '_':
+                return True
+            
+            return False
+          
