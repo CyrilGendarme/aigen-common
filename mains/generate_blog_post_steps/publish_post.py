@@ -1,4 +1,7 @@
-import os, sys
+import os
+import sys
+
+from helpers.files_mgmt import are_all_steps_achieved
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
@@ -16,7 +19,6 @@ import ui as ui
 from helpers.debugging import *
 from helpers.langs_dictionnaries import *
 from helpers.strings_magnifier import *
-
 
 bookDocument = {}
 bookChapterList = {}
@@ -51,8 +53,10 @@ def doTasks():
     cnt = 0
     for _topic in mains_vars.topics:
 
-        print("\n\n")
-        print(_topic)
+        if not are_all_steps_achieved(
+            os.path.join(actual_config.mainPath, str(cnt + 1), "scheduled_steps")
+        ):
+            continue
 
         upperLevelTopic = mains_vars.topic_list[cnt]
         categoryId = upperLevelTopic.getCategoryId()
@@ -61,8 +65,6 @@ def doTasks():
 
         cntLang = 0
         for lang in wordpress_mgmt.langs:
-
-            print("one lang")
 
             chaptersList_withTranslations = []
 
@@ -108,8 +110,6 @@ def doTasks():
                     ui.createComboBox_chapterSelect()
                     collectionImgsSelected = True
 
-            print("debug 1")
-
             h2Cnt = 0
 
             for paragraph in doc.paragraphs:
@@ -140,8 +140,6 @@ def doTasks():
                     os.path.join(actual_config.mainPath, str(cnt + 1), "mainImage")
                 )
 
-            print("debug 2")
-
             article.setChaptersList(chaptersList_withTranslations)
             if mains_vars.hasToUseTemplate == True:
                 article.setBookDocument(bookDocument[lang])
@@ -165,7 +163,13 @@ def doTasks():
                             #     TODO
                             article.addContentToHTML(imageUrl, "c")
                         else:
-                            imageUrl = upperLevelTopic.getImageUrlAndRemove_atPos(h2Cnt)
+                            imageName, imagePath = (
+                                upperLevelTopic.getImageUrlAndRemove_atPos(h2Cnt)
+                            )
+                            imageUrl = article.postImageAndRetrieveUrl(
+                                imageName, imagePath
+                            )
+                            # upperLevelTopic.getImageUrlAndRemove_atPos(h2Cnt)
                             article.addContentToHTML(imageUrl, "i")
 
                     paragraph.text = removeLastCharIfPeriod(paragraph.text)
@@ -174,13 +178,9 @@ def doTasks():
                     paragraph.text = sublimeParagraph(paragraph.text)
                     article.addContentToHTML(paragraph.text, "p")
 
-            print("debug 3")
-
             article.setCategorieId(categoryId)
             article.publish()
             time.sleep(0.5)
-
-            print("debug 4")
 
             cntLang += 1
 

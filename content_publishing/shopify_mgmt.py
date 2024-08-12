@@ -1,4 +1,5 @@
-import sys, os
+import os
+import sys
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
@@ -23,7 +24,6 @@ from helpers.files_mgmt import *
 from helpers.images_mgmt import *
 from helpers.langs_dictionnaries import *
 from helpers.strings_magnifier import *
-
 from mains.mains_vars import appContentDir
 
 # Configure with values read from locally-stored file
@@ -424,3 +424,8 @@ class articleMgmt(articleMgmt):
                 toAdd += self.getFeaturedProdSectionMainHtml(prodId)
 
         self.body_html += toAdd
+
+    def postImageAndRetrieveUrl(self, imageName, imagePath):
+        image_url_pulished = addImageAsAsset_and_getPublicURL(
+            imageName, imagePath, True
+        )

@@ -1,4 +1,5 @@
-import sys, os
+import os
+import sys
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
@@ -6,15 +7,14 @@ sys.path.insert(1, baseApp_dir)
 
 from threading import Thread
 
-from content_creation.linkedList_textParts import *
-from content_creation.topic import *
-from content_publishing.shopify_mgmt import *
-from helpers.files_mgmt import *
-
 import content_creation.openAI.openAI_config as openAI_config
 import content_publishing.wordpress_mgmt as wordpress_mgmt
 import mains.mains_vars as mains_vars
 from content_creation.google_results import *
+from content_creation.linkedList_textParts import *
+from content_creation.topic import *
+from content_publishing.shopify_mgmt import *
+from helpers.files_mgmt import *
 from helpers.strings_magnifier import *
 from sites_config.actual_config import *
 
@@ -85,7 +85,8 @@ def thread_traductionThenAddToGoodLinkedList(
 
 class aTopic:
     def __init__(self, cnt, _topic, categoryId=0):
-        self.imageUrlsList = []
+        self.imagePathsList = []
+        self.imageNamesList = []
         self.imagePosList = []
         self.nbOfImageThreadRunning = 0
         self.imageCnt = 0
@@ -152,7 +153,7 @@ class aTopic:
         url = ""
         while i < len(self.imagePosList):
             if self.imagePosList[i] == pos:
-                url = self.imageUrlsList[i]
+                url = self.imagePathsList[i]
                 return url
             i += 1
 

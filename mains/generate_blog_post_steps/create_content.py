@@ -1,4 +1,5 @@
-import sys, os
+import os
+import sys
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
@@ -20,7 +21,7 @@ from helpers.files_mgmt import *
 def thread_image(topic, chapter, topicName, imageCnt, topicCnt):
     chapter = remove_newline_beginCharacters(chapter)
 
-    # Create image name + check if image already exists
+    # Create image name
     imageName = replaceAllShittyCharacters(chapter)
     imageName = imageName.replace("_", " ")
     imageName = topicName + " - " + imageName
@@ -28,22 +29,27 @@ def thread_image(topic, chapter, topicName, imageCnt, topicCnt):
         actual_config.mainPath, str(topicCnt), "contentImages", imageName + ".jpg"
     )
 
-    # If not, create it through API call
+    # Check if image already exists. If not, create it through API call
     if not os.path.exists(imagePath):
         imageUrl = makeAnApiCall_Image(topic, topicName + " - " + chapter, imageCnt)
         urllib.request.urlretrieve(imageUrl, imagePath)
-    # Anyways, (re)publish it on the website (needed to know its url)
-    if actual_config.site == "LPDB":
-        image_url_pulished = addImageAsAsset_and_getPublicURL(
-            imageName, imagePath, True
-        )
-    else:
-        image_url_pulished = cgenWp_publishImageAndGetUrlSlug(
-            imageName, imagePath, True
-        )
 
-    topic.imageUrlsList.append(image_url_pulished)
+    topic.imageNamesList.append(imageName)
+    topic.imagePathsList.append(imagePath)
     topic.imagePosList.append(imageCnt)
+
+    # # Anyways, (re)publish it on the website (needed to know its url)
+    # if actual_config.site == "LPDB":
+    #     image_url_pulished = addImageAsAsset_and_getPublicURL(
+    #         imageName, imagePath, True
+    #     )
+    # else:
+    #     image_url_pulished = cgenWp_publishImageAndGetUrlSlug(
+    #         imageName, imagePath, True
+    #     )
+
+    # topic.imageUrlsList.append(image_url_pulished)
+    # topic.imagePosList.append(imageCnt)
 
     topic.nbOfImageThreadRunning -= 1
 
@@ -57,29 +63,14 @@ def thread_function_createParagraphs(paragraph, h2, valNodeCnt, aTopic):
 
 def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
 
-    testPassed = False
     wordDocPath = actual_config.mainPath + topicTitle + ".docx"
     paragraph_list = []
     h2_list = []
 
-    hasToRegenerate = False
-
+    # Has to create base content if the .docx file doesn't exist yet
     if not os.path.exists(wordDocPath):
-        hasToRegenerate = True
 
-    elif is_step_achieved(
-        os.path.join(actual_config.mainPath, str(topicCnt), "scheduled_steps"),
-        2,  # step 2 = main content generatipn
-    ):
-        hasToRegenerate = False
-
-    elif step_has_been_done_recently(
-        os.path.join(actual_config.mainPath, str(topicCnt), "scheduled_steps"),
-        2,  # step 2 = main content generatipn
-    ):
-        hasToRegenerate = False
-
-    if hasToRegenerate:
+        testPassed = False
         while not testPassed:
 
             prompt = replaceBeaconsInString(
@@ -137,23 +128,23 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
                 )
                 log_error(content, 0, 0)
 
-            # FIXME : carefull, not sure of the logic (idea : at this point, for a scheduled, I just want main txt generation)
-            if actual_config.isScheduled:
-                update_step_achievement(
-                    os.path.join(
-                        actual_config.mainPath, str(topicCnt), "scheduled_steps"
-                    ),
-                    2,  # step 2 = main content generatipn
-                )
-                return
-
+    # If the base content .docx file already exists, load it
     else:
         doc = Document(wordDocPath)
         temp_paragraphs = [p.text for p in doc.paragraphs[1:]]
         paragraph_list = temp_paragraphs[2::2]
         h2_list = temp_paragraphs[1::2]
 
-    # create multilingue content (delegate that task to a Topic obj)
+    # Create multilingue content
+    if not is_step_achieved(
+        os.path.join(actual_config.mainPath, str(topicCnt), "scheduled_steps"),
+        2,  # step 2 = main content generatipn
+    ):
+        return
+
+    print("step 2 has been validated")
+
+    # Delegate then translation task to a Topic obj
     contentCnt = 0
     nodeCnt = 3  # start at two because Title, intro and TOC have already been added
     for paragraph in paragraph_list:
@@ -209,6 +200,7 @@ def doTasks():
     cnt = 0
 
     for _topic in mains_vars.topics:
+
         topic = mains_vars.topic_list[cnt]
         _topic = remove_newline_beginCharacters(_topic)
         cnt += 1
@@ -226,7 +218,7 @@ def doTasks():
             actual_config.mainPath, str(cnt), "chapters.txt"
         )
 
-        if mains_vars.hasStaticChapters == True:
+        if mains_vars.hasStaticChapters == True or actual_config.isScheduled == True:
             if mains_vars.hasToUseTemplate == False:
                 chaptersList = readlLines_inTxtFile(mains_vars.chaptersStaticFile)
                 if len(chaptersList) == 0:
