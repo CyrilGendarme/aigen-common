@@ -118,10 +118,10 @@ def is_step_achieved(directory, integer):
     for filename in os.listdir(directory):
         # Check if the file name matches the pattern
         if pattern.match(filename):
-            log_error(f"step nb{integer} not achieved")
+            # log_error(f"step nb{integer} not achieved")
             return False
 
-    log_error(f"step nb{integer} achieved")
+    # log_error(f"step nb{integer} achieved")
     return True
 
 
