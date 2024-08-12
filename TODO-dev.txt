@@ -1,0 +1,9 @@
+- correct use of all_steps_achieved
+- set use of step 6 (outbound links)
+- checker all steps mgmt without creating any actual content (todo on a specific branch)
+- reset outbound links generation
+- try for a minimal post on 2 languages, step by step
+- same test as before, but run through script launch with task Scheduler
+- set up of a cloud shared folder
+
+- others ?
