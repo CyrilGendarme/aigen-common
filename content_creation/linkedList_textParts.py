@@ -3,7 +3,7 @@ import sys
 
 from docx import Document
 
-sys.path.insert(1, r'C:\Programmation\projets\BlogArticleAiGen')
+sys.path.insert(1, r"C:\Programmation\projets\BlogArticleAiGen")
 import content_creation.openAI.openAI_config as prompt_vars
 import content_creation.word_translation_formatting as word_translation_formatting
 import mains.mains_vars as mains_vars
@@ -18,6 +18,7 @@ from helpers.strings_magnifier import *
 # while keeping good order for the final result ######################
 ######################################################################
 
+
 class Node:
     def __init__(self, val, string, belongingList, case, next=None):
         self.val = val
@@ -27,31 +28,33 @@ class Node:
         self.imageGenDone = False
         self.case = case
         self.belongingList = belongingList
-        
 
-class LinkedList:    
+
+class LinkedList:
     def __init__(self, cnt, lang, _topic):
-        
+
         self.doc = Document()
         self.head = None
-        
-        if (mains_vars.bookDoc != None):
+
+        if mains_vars.bookDoc != None:
             pathTrad = actual_config.mainPath + getLangLonger(lang)
             if not os.path.exists(pathTrad):
                 os.makedirs(pathTrad)
-            self.wordDocPath = pathTrad  + "\\trad.docx"
+            self.wordDocPath = pathTrad + "\\trad.docx"
         else:
-            self.wordDocPath = actual_config.mainPath + str(cnt) + "\\" + getLangLonger(lang) +".docx"
-        
+            self.wordDocPath = (
+                actual_config.mainPath + str(cnt) + "\\" + getLangLonger(lang) + ".docx"
+            )
+
         self.allShitDone = False
         self.everythingIsFinished = False
         self.lang = lang
 
-        if (lang != mains_vars.promptLang):
+        if lang != mains_vars.promptLang:
             self.topic = makeAnApiCall_Traduction_simple(_topic, lang)
-        else :
+        else:
             self.topic = _topic
-       
+
     def getTopic(self):
         return self.topic
 
@@ -136,9 +139,9 @@ class LinkedList:
     def closeDoc(self):
         if os.path.exists(self.wordDocPath):
             return
-            
+
         self.doc.save(self.wordDocPath)
-        if (mains_vars.bookDoc != None):
+        if mains_vars.bookDoc != None:
             word_translation_formatting.do_tasks(self.lang, self.wordDocPath)
 
     def removeAllRemovableNodes(self):
@@ -162,41 +165,44 @@ class LinkedList:
 
             nodeToRemove = self.get_node_at_position(chosenPos)
 
-            if nodeToRemove.case == 'p':
+            if nodeToRemove.case == "p":
                 nodeToRemove.string = removeBlankBefore(nodeToRemove.string)
                 if nodeToRemove.string == prompt_vars.tableOfContent:
                     nodeToRemove.string = "\n" + nodeToRemove.string
                     self.doc.add_paragraph(nodeToRemove.string)
-                else :
-                    lines = re.split(r'\n{1,3}', nodeToRemove.string)
+                else:
+                    lines = re.split(r"\n{1,3}", nodeToRemove.string)
                     for line in lines:
-                        if (line != " " and line != "  " and line != "   "):
+                        if line != " " and line != "  " and line != "   ":
                             if line.startswith("- "):
                                 # self.doc.add_paragraph(line[2:],  style='List Bullet')
                                 self.doc.add_paragraph(line[2:])
-                            else :
+                            else:
                                 line = removeBlankBefore(line)
                                 try:
                                     self.doc.add_paragraph(line)
                                 except:
-                                    log_error("Error while adding paragraph for lang : " + self.lang, 4)
-                    
-                
-            elif nodeToRemove.case == '1':
-                if (mains_vars.bookDoc!= None): #case of livreTrad
+                                    log_error(
+                                        "Error while adding paragraph for lang : "
+                                        + self.lang,
+                                        4,
+                                    )
+
+            elif nodeToRemove.case == "1":
+                if mains_vars.bookDoc != None:  # case of livreTrad
                     self.doc.add_page_break()
                 self.doc.add_heading(nodeToRemove.string, 1)
-            elif nodeToRemove.case == '2':
+            elif nodeToRemove.case == "2":
                 nodeToRemove.string = removeLastCharCR(nodeToRemove.string)
                 if nodeToRemove.string.startswith("x "):
                     nodeToRemove.string = nodeToRemove.string[2:]
                 self.doc.add_heading(nodeToRemove.string, 2)
-            elif nodeToRemove.case == '3':
+            elif nodeToRemove.case == "3":
                 nodeToRemove.string = removeLastCharCR(nodeToRemove.string)
                 if nodeToRemove.string.startswith("x "):
                     nodeToRemove.string = nodeToRemove.string[2:]
                 self.doc.add_heading(nodeToRemove.string, 3)
-            elif nodeToRemove.case == '4':
+            elif nodeToRemove.case == "4":
                 nodeToRemove.string = removeLastCharCR(nodeToRemove.string)
                 if nodeToRemove.string.startswith("x "):
                     nodeToRemove.string = nodeToRemove.string[2:]
@@ -204,7 +210,7 @@ class LinkedList:
             self.remove(nodeToRemove)
 
             listSize = self.length()
-            
+
             if listSize == 0:
                 self.closeDoc()
                 self.allShitDone = True

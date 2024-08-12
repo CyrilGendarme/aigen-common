@@ -1,33 +1,21 @@
-
 lang_dict = {
-
     # "en": "English",
     # "nl": "Dutch",
     # "de": "German",
-    
     # "es": "Spanish",
     # "it": "Italian",
     # "pt": "Portuguese",
-    
     # "jp": "Japanese",
     # "zh": "Chinese",
     # "se": "Swedish",
-    
     # "dk": "Danish",
     # "no": "Norwegian",
     # "ir": "Irish",
-    
     # "fi": "Finnish",
     "pl": "Polish",
-    
     # "ca" : "Catalan",
-        
     "lu": "Luxembourgish",
-
-    
     ## CEUX - CI N ' ONT PAS DE CATEGORIE SUR AMAZON KDP
-    
-    
     # # "tk": "Turkish",
     # # "ru": "Russian",
     # # "hr" : "Croatian",
@@ -40,27 +28,22 @@ lang_dict = {
     # # "li": "Lithuanian",
     # # "bs": "Bosnian",
     # # "bu": "Bulgarian",
-    # # "sl": "Slovak" 
-    
+    # # "sl": "Slovak"
     ## CEUX - CI DONNAIENT DE MAUVAIS RESULTATS
-
-    
     # # "ar": "Arabic",
     # # "hi": "Hindi",
     # # "ma": "Marathi",
     # # "tm": "Tamil",
     # # "gu": "Gujarati",
     # # "is": "Icelandic",
-    # # "gk": "Greek",   
+    # # "gk": "Greek",
     # # "he": "Hebrew",
     # # "ua": "Ukrainian",
-
 }
 
 langs = list(lang_dict.keys())
 
-    
-promptLang="fr"
 
-lang = "fr-FR" #used for languageTool api call : linkedList_textParts
+promptLang = "fr"
 
+lang = "fr-FR"  # used for languageTool api call : linkedList_textParts

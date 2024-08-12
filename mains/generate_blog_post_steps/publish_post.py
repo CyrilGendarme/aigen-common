@@ -1,6 +1,6 @@
 import sys
 
-sys.path.insert(1, 'C:\Programmation\projets\BlogArticleAiGen')
+sys.path.insert(1, "C:\Programmation\projets\BlogArticleAiGen")
 import subprocess
 import time
 
@@ -16,198 +16,217 @@ from helpers.langs_dictionnaries import *
 from helpers.strings_magnifier import *
 
 
-def createVignetteImage(path="C:\\Users\\cyril\\Desktop\\articles de blog\\AiGen\\1\\mainImage", articleTitle="foo title"):
+def createVignetteImage(
+    path="C:\\Users\\cyril\\Desktop\\articles de blog\\AiGen\\1\\mainImage",
+    articleTitle="foo title",
+):
     command = ["java", "-jar", actual_config.jar_file, path, articleTitle]
     subprocess.run(command)
 
 
-bookDocument={}
-bookChapterList={}
+bookDocument = {}
+bookChapterList = {}
 
-def add_table_of_contents(doc, chapterList): #TODO --> It's buggy for now
-    toc_paragraph = doc.add_paragraph('Table of Contents', style='Heading1')
+
+def add_table_of_contents(doc, chapterList):  # TODO --> It's buggy for now
+    toc_paragraph = doc.add_paragraph("Table of Contents", style="Heading1")
     for title in chapterList:
         toc_paragraph.add_run().add_field('TOC \\h \\z \\t "%s"' % title)
-        
-        
+
+
 def closeDocument():
-    if (mains_vars.hasToUseTemplate == True):
+    if mains_vars.hasToUseTemplate == True:
         for lang in wordpress_mgmt.langs:
             doc = bookDocument[lang]
             # add_table_of_contents(doc, bookChapterList[lang])
-            doc.save(actual_config.mainPath+'\\book_' + lang + '.docx')
-            
-            
-    
-            
-            
+            doc.save(actual_config.mainPath + "\\book_" + lang + ".docx")
+
+
 def doTasks():
-    
-    collectionImgsSelected=False
-    
-    if (mains_vars.hasToUseTemplate == True):
+
+    collectionImgsSelected = False
+
+    if mains_vars.hasToUseTemplate == True:
         for lang in wordpress_mgmt.langs:
             bookDocument[lang] = Document()
             bookChapterList[lang] = []
-    
+
     # if (actual_config.site != "LPDB"):
     #     wordpressMgmt.initWpMgmt()
-    
+
     cnt = 0
     for _topic in mains_vars.topics:
-        
+
         print("\n\n")
         print(_topic)
 
-
-        upperLevelTopic=mains_vars.topic_list[cnt]
+        upperLevelTopic = mains_vars.topic_list[cnt]
         categoryId = upperLevelTopic.getCategoryId()
-        
-        wordpress_mgmt.vignetteHasBeenDone=False
-        
-        cntLang=0
+
+        wordpress_mgmt.vignetteHasBeenDone = False
+
+        cntLang = 0
         for lang in wordpress_mgmt.langs:
-            
+
             print("one lang")
-            
-            chaptersList_withTranslations=[]
-        
+
+            chaptersList_withTranslations = []
+
             topic = upperLevelTopic.linked_list_ListLangs[cntLang]
             chaptersList = mains_vars.chaptersList_list[cnt]
-            
 
-            if (actual_config.site == "LPDB"):
+            if actual_config.site == "LPDB":
                 article = shopify_mgmt.articleMgmt()
-            else :
+            else:
                 article = wordpress_mgmt.articleMgmt()
 
             article.setLang(lang)
             article.createUrlSlug(topic.getTopic())
-            
 
             article.setContentForBestTagsFinding(upperLevelTopic.getIntro())
-            article.setDirectoryCnt(cnt+1)
-             
-            if (actual_config.site != "LPDB"):
-                article.initProdImgsList()
-            
-            log_error(actual_config.mainPath + str(cnt+1) + "\\" + getLangLonger(lang) + ".docx")
-            doc = Document(actual_config.mainPath + str(cnt+1) + "\\" + getLangLonger(lang) + ".docx")
+            article.setDirectoryCnt(cnt + 1)
 
-            
-            if mains_vars.hasImages == True and mains_vars.hasCollectionImages == True and actual_config.site == "LPDB" and not (mains_vars.hasToUseTemplate == True and collectionImgsSelected) :
-                mains_vars.listOfSelectedCollections=[]
-                ui.createComboBox_numSelect(len(chaptersList), mains_vars.title_list[cnt])
-                for chapterNum in  mains_vars.listOfSelectedChapters:
+            if actual_config.site != "LPDB":
+                article.initProdImgsList()
+
+            log_error(
+                actual_config.mainPath
+                + str(cnt + 1)
+                + "\\"
+                + getLangLonger(lang)
+                + ".docx"
+            )
+            doc = Document(
+                actual_config.mainPath
+                + str(cnt + 1)
+                + "\\"
+                + getLangLonger(lang)
+                + ".docx"
+            )
+
+            if (
+                mains_vars.hasImages == True
+                and mains_vars.hasCollectionImages == True
+                and actual_config.site == "LPDB"
+                and not (mains_vars.hasToUseTemplate == True and collectionImgsSelected)
+            ):
+                mains_vars.listOfSelectedCollections = []
+                ui.createComboBox_numSelect(
+                    len(chaptersList), mains_vars.title_list[cnt]
+                )
+                for chapterNum in mains_vars.listOfSelectedChapters:
                     ui.createComboBox_chapterSelect()
                     collectionImgsSelected = True
 
             print("debug 1")
 
-            h2Cnt=0
+            h2Cnt = 0
 
             for paragraph in doc.paragraphs:
-                if paragraph.style.name=='Heading 1':
+                if paragraph.style.name == "Heading 1":
                     paragraph.text = removeLastCharIfPeriod(paragraph.text)
-                    if (mains_vars.hasToUseTemplate == True):
+                    if mains_vars.hasToUseTemplate == True:
                         bookDocument[lang].add_page_break()
                         # bookDocument[lang].add_heading(paragraph.text, 1)
                         bookDocument[lang].add_heading(_topic, 1)
                     article.setTitle(paragraph.text)
-                elif paragraph.style.name=='Heading 2':
+                elif paragraph.style.name == "Heading 2":
                     paragraph.text = removeLastCharIfPeriod(paragraph.text)
                     chaptersList_withTranslations.append(paragraph.text)
-            
-            
-            if (actual_config.site == "LPDB"):
-                createVignetteImage(actual_config.mainPath + str(cnt+1) + "\\mainImage", _topic)
-                article.createVignetteUrl(actual_config.mainPath + str(cnt+1) + "\\VignetteResult")
-            else : 
-                article.createVignetteUrl(actual_config.mainPath + str(cnt+1) + "\\mainImage")
-                   
+
+            if actual_config.site == "LPDB":
+                createVignetteImage(
+                    actual_config.mainPath + str(cnt + 1) + "\\mainImage", _topic
+                )
+                article.createVignetteUrl(
+                    actual_config.mainPath + str(cnt + 1) + "\\VignetteResult"
+                )
+            else:
+                article.createVignetteUrl(
+                    actual_config.mainPath + str(cnt + 1) + "\\mainImage"
+                )
+
             print("debug 2")
 
             article.setChaptersList(chaptersList_withTranslations)
-            if (mains_vars.hasToUseTemplate == True):
+            if mains_vars.hasToUseTemplate == True:
                 article.setBookDocument(bookDocument[lang])
-                  
+
             for paragraph in doc.paragraphs:
-                if paragraph.style.name=='Heading 1':
+                if paragraph.style.name == "Heading 1":
                     pass
-                elif paragraph.style.name=='Heading 2':
+                elif paragraph.style.name == "Heading 2":
                     h2Cnt += 1
-                    
-                    if mains_vars.hasImages == True :
-                        if (h2Cnt in mains_vars.listOfSelectedChapters):
-                            if (actual_config.site == "LPDB"):
+
+                    if mains_vars.hasImages == True:
+                        if h2Cnt in mains_vars.listOfSelectedChapters:
+                            if actual_config.site == "LPDB":
                                 tempSlug = mains_vars.listOfSelectedCollections.pop()
-                                imageUrl = "https://cdn.shopify.com/s/files/1/0254/1564/7309/t/7/assets/" + tempSlug
+                                imageUrl = (
+                                    "https://cdn.shopify.com/s/files/1/0254/1564/7309/t/7/assets/"
+                                    + tempSlug
+                                )
                                 mains_vars.listOfSelectedCollections.insert(0, tempSlug)
-                            # else : 
+                            # else :
                             #     TODO
-                            article.addContentToHTML(imageUrl, 'c')
-                        else :
+                            article.addContentToHTML(imageUrl, "c")
+                        else:
                             imageUrl = upperLevelTopic.getImageUrlAndRemove_atPos(h2Cnt)
-                            article.addContentToHTML(imageUrl, 'i')
-                            
+                            article.addContentToHTML(imageUrl, "i")
+
                     paragraph.text = removeLastCharIfPeriod(paragraph.text)
-                    article.addContentToHTML(paragraph.text, '2')
-                else :
+                    article.addContentToHTML(paragraph.text, "2")
+                else:
                     paragraph.text = sublimeParagraph(paragraph.text)
-                    article.addContentToHTML(paragraph.text, 'p')
+                    article.addContentToHTML(paragraph.text, "p")
 
             print("debug 3")
-            
+
             article.setCategorieId(categoryId)
             article.publish()
-            time.sleep(.5)
-            
+            time.sleep(0.5)
+
             print("debug 4")
 
             cntLang += 1
-            
+
         cnt += 1
-        
-        
-    if (mains_vars.hasToUseTemplate == True):
+
+    if mains_vars.hasToUseTemplate == True:
         for lang in wordpress_mgmt.langs:
             doc = bookDocument[lang]
             # add_table_of_contents(doc, bookChapterList[lang])
-            doc.save(actual_config.mainPath+'\\book_' + lang + '.docx')
-            
-            
-    
-        
+            doc.save(actual_config.mainPath + "\\book_" + lang + ".docx")
 
-            
+
 # def doTasks_livreTrad(topic):
 
 #     if (mains_vars.hasToUseTemplate == True):
 #         for lang in wordpress_mgmt.langs:
 #             bookDocument[lang] = Document()
 #             bookChapterList[lang] = []
-    
-    
+
+
 #     cnt = 0
 #     # for _topic in mains_vars.topics:
 
 #     # _topic = topic.get
 
 #     # upperLevelTopic=mains_vars.topic_list[cnt]
-    
+
 #     upperLevelTopic = topic
 #     categoryId = upperLevelTopic.getCategoryId()
-    
+
 #     # wordpressMgmt.vignetteHasBeenDone=False
-    
+
 #     cntLang=0
 #     for lang in wordpress_mgmt.langs:
-        
+
 #         chaptersList_withTranslations=[]
-    
+
 #         topic = upperLevelTopic.linked_list_ListLangs[cntLang]
 #         # chaptersList = mains_vars.chaptersList_list[cnt]
-        
+
 #         # if (actual_config.site == "LPDB"):
 #         #     article = shopifyMgmt.articleMgmt()
 #         # else :
@@ -215,16 +234,16 @@ def doTasks():
 
 #         # article.setLang(lang)
 #         # article.createUrlSlug(topic.getTopic())
-        
+
 
 #         # article.setContentForBestTagsFinding(upperLevelTopic.getIntro())
 #         # article.setDirectoryCnt(cnt+1)
-            
-        
+
+
 #         # print(actual_config.mainPath + str(cnt+1) + "\\" + lang + ".docx")
 #         doc = Document(actual_config.livresPath + lang + ".docx")
 
-        
+
 #         # if mains_vars.hasImages == True and mains_vars.hasCollectionImages == True and actual_config.site == "LPDB" and not (mains_vars.hasToUseTemplate == True and collectionImgsSelected) :
 #         #     mains_vars.listOfSelectedCollections=[]
 #         #     ui.createComboBox_numSelect(len(chaptersList), mains_vars.title_list[cnt])
@@ -246,60 +265,56 @@ def doTasks():
 #             elif paragraph.style.name=='Heading 2':
 #                 paragraph.text = removeLastCharIfPeriod(paragraph.text)
 #                 chaptersList_withTranslations.append(paragraph.text)
-        
-        
+
+
 #         # if (actual_config.site == "LPDB"):
 #         #     createVignetteImage(actual_config.mainPath + str(cnt+1) + "\\mainImage", _topic)
 #         #     article.createVignetteUrl(actual_config.mainPath + str(cnt+1) + "\\VignetteResult")
-#         # else : 
+#         # else :
 #         #     article.createVignetteUrl(actual_config.mainPath + str(cnt+1) + "\\mainImage")
-                
+
 
 #         article.setChaptersList(chaptersList_withTranslations)
 #         if (mains_vars.hasToUseTemplate == True):
 #             article.setBookDocument(bookDocument[lang])
-                
+
 #         for paragraph in doc.paragraphs:
 #             if paragraph.style.name=='Heading 1':
 #                 pass
 #             elif paragraph.style.name=='Heading 2':
 #                 h2Cnt += 1
-                
+
 #                 if mains_vars.hasImages == True :
 #                     if (h2Cnt in mains_vars.listOfSelectedChapters):
 #                         if (actual_config.site == "LPDB"):
 #                             tempSlug = mains_vars.listOfSelectedCollections.pop()
 #                             imageUrl = "https://cdn.shopify.com/s/files/1/0254/1564/7309/t/7/assets/" + tempSlug
 #                             mains_vars.listOfSelectedCollections.insert(0, tempSlug)
-#                         # else : 
+#                         # else :
 #                         #     TODO
 #                         article.addContentToHTML(imageUrl, 'c')
 #                     else :
 #                         imageUrl = upperLevelTopic.getImageUrlAndRemove_atPos(h2Cnt)
 #                         article.addContentToHTML(imageUrl, 'i')
-                        
+
 #                 paragraph.text = removeLastCharIfPeriod(paragraph.text)
 #                 article.addContentToHTML(paragraph.text, '2')
 #             else :
 #                 paragraph.text = sublimeParagraph(paragraph.text)
 #                 article.addContentToHTML(paragraph.text, 'p')
 
-        
+
 #         article.setCategorieId(categoryId)
 #         article.publish()
 #         time.sleep(.5)
 
 #         cntLang += 1
-        
+
 #     cnt += 1
-        
-        
+
+
 #     if (mains_vars.hasToUseTemplate == True):
 #         for lang in wordpress_mgmt.langs:
 #             doc = bookDocument[lang]
 #             # add_table_of_contents(doc, bookChapterList[lang])
 #             doc.save(actual_config.mainPath+'\\book_' + lang + '.docx')
-            
-            
-    
-        

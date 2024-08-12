@@ -7,7 +7,7 @@ from content_creation.topic import *
 from content_publishing.shopify_mgmt import *
 from helpers.files_mgmt import *
 
-sys.path.insert(1, 'C:\Programmation\projets\BlogArticleAiGen')
+sys.path.insert(1, "C:\Programmation\projets\BlogArticleAiGen")
 import content_creation.openAI.openAI_config as openAI_config
 import content_publishing.wordpress_mgmt as wordpress_mgmt
 import mains.mains_vars as mains_vars
@@ -16,67 +16,68 @@ from helpers.strings_magnifier import *
 from sites_config.actual_config import *
 
 ###################################################################
-# A Topic is an object containg multiple linked lists for each lang 
+# A Topic is an object containg multiple linked lists for each lang
 # Also manage commons images for the posts ########################
 ###################################################################
 
 
-def thread_traductionThenAddToGoodLinkedList(lang, nodeCnt,  text, linked_list, case, cnt):
-        
-    isToc=False
+def thread_traductionThenAddToGoodLinkedList(
+    lang, nodeCnt, text, linked_list, case, cnt
+):
+
+    isToc = False
 
     # TOC
-    if ("Table des matières" in text or "Table of contents" in text):
-        isToc=True
+    if "Table des matières" in text or "Table of contents" in text:
+        isToc = True
         try:
             text = toc_translations[changeSomeExtension(lang)]
         except:
             print("error in toc_translations for " + lang)
             os._exit(1)
-        
-    # Title 
-    elif (case=="1" or case =="2" or case =="3" or case =="4"):
-        if lang != mains_vars.promptLang :
+
+    # Title
+    elif case == "1" or case == "2" or case == "3" or case == "4":
+        if lang != mains_vars.promptLang:
             text = makeAnApiCall_Traduction_simple(text, lang)
         text = removeLastCharIfPeriod(text)
         # text = text.replace("\n", " ")
         text = removeFirstCharBlanc_and_ListFormatting(text)
-            
+
     # chapter text
-    elif (case =="p" and not isToc):
-        if lang != mains_vars.promptLang :
+    elif case == "p" and not isToc:
+        if lang != mains_vars.promptLang:
             text = makeAnApiCall_Traduction_simple(text, lang)
         text = makeSureThatLastCharIsPunc(text)
         text = removeHtmlFormatting(text)
         # text = remove_newline_beginCharacters(text)
         text = removeFirstCharBlanc_and_ListFormatting(text)
-        
+
         # intro (specific be sure to keep it short)
-    elif (case=="p-i"):
-        if lang != mains_vars.promptLang :
+    elif case == "p-i":
+        if lang != mains_vars.promptLang:
             text = makeAnApiCall_Traduction_simple(text, lang)
         text = makeSureThatLastCharIsPunc(text)
         # text = text.replace("\n", " ")
         text = removeHtmlFormatting(text)
         text = removeFirstCharBlanc_and_ListFormatting(text)
         case = "p"
-        
+
     # create the outbound links section - ok if not working everytime
     # if (case=="1" and mains_vars.bookDoc == None and openAI_config.blogName != "INVITE"):
     #     try:
     #         getgoogle_results(text, lang, cnt)
     #     except:
     #         log_error("error in getgoogle_results for " + lang, 3, 0)
-    #         pass    
+    #         pass
 
-    if (mains_vars.bookDoc != None):
-        debugCntTradTasks_minus() 
+    if mains_vars.bookDoc != None:
+        debugCntTradTasks_minus()
 
     # text = removeUndeziredHtmlFormatting(text)
 
-    new_node = Node(nodeCnt,  text, linked_list, case)
+    new_node = Node(nodeCnt, text, linked_list, case)
     linked_list.addNode(new_node)
-
 
 
 class aTopic:
@@ -89,19 +90,19 @@ class aTopic:
         self.nodeCnt = None
         self.imagePath = None
         self.intro = ""
-        self.linked_list_ListLangs=[]
-        self.categoryId=categoryId
+        self.linked_list_ListLangs = []
+        self.categoryId = categoryId
         self.cnt = cnt
-        
+
         for lang in wordpress_mgmt.langs:
             self.linked_list_ListLangs.append(LinkedList(cnt, lang, _topic))
 
         # self.nodeCnt=3 #1 = title, 2=intro, 3=table des matières
         self.imagePath = mainPath + str(cnt) + "\\images\\"
 
-    def setIntro(self, intro): #used to store topic for bestTags finding 
+    def setIntro(self, intro):  # used to store topic for bestTags finding
         self.intro = intro
-    
+
     def getIntro(self):
         return self.intro
 
@@ -109,37 +110,45 @@ class aTopic:
         return self.categoryId
 
     def launchTextNode(self, text, case, nodeCnt):
-        
+
         cntLinkedList = 0
         for lang in wordpress_mgmt.langs:
-            wordDocPath = actual_config.mainPath + str(self.cnt) + "\\" + lang +".docx"
-            
+            wordDocPath = actual_config.mainPath + str(self.cnt) + "\\" + lang + ".docx"
+
             if not os.path.exists(wordDocPath):
-                thread = Thread(target=thread_traductionThenAddToGoodLinkedList, args=(lang, nodeCnt,  text, self.linked_list_ListLangs[cntLinkedList], case, self.cnt))
+                thread = Thread(
+                    target=thread_traductionThenAddToGoodLinkedList,
+                    args=(
+                        lang,
+                        nodeCnt,
+                        text,
+                        self.linked_list_ListLangs[cntLinkedList],
+                        case,
+                        self.cnt,
+                    ),
+                )
                 mains_vars.contentThreads.append(thread)
                 thread.start()
-        
-            cntLinkedList+=1
 
+            cntLinkedList += 1
 
     def add_title(self, title):
         title = removeBraces(title)
-        self.launchTextNode(title, '1', 0)
+        self.launchTextNode(title, "1", 0)
         return title
-        
 
     def getImageUrlAndRemove_atPos(self, pos):
-        
+
         # Wait for all images to be generated
-        while (self.nbOfImageThreadRunning > 0):
+        while self.nbOfImageThreadRunning > 0:
             time.sleep(0.2)
-            
+
         i = 0
         url = ""
         while i < len(self.imagePosList):
-            if (self.imagePosList[i] == pos):
+            if self.imagePosList[i] == pos:
                 url = self.imageUrlsList[i]
                 return url
-            i+=1
-            
+            i += 1
+
         exit(1)

@@ -5,39 +5,39 @@ chaptersList_list = []
 topic_list = []
 title_list = []
 chaptersStaticFile = ""
-contentThreads=[]
-openAiRequestCnt=0
-topics=[]
+contentThreads = []
+openAiRequestCnt = 0
+topics = []
 
-listOfRadioButtonVar=[]
-listOfSelectedChapters=[]
-listOfSelectedCollections=[]
-listOfSelectedTags=[]
-hasStaticChapters=False
-hasToUseTemplate=False
+listOfRadioButtonVar = []
+listOfSelectedChapters = []
+listOfSelectedCollections = []
+listOfSelectedTags = []
+hasStaticChapters = False
+hasToUseTemplate = False
 hasCollectionImages = False
 
 selectedWebsite = ""
 
-hasCollectionImage=False
-hasImages=False
-hasToAddQA=False
-hasToTalkAboutBrand=True
-featuredProductHasOverlay=False
-featuredProductSlug=""
+hasCollectionImage = False
+hasImages = False
+hasToAddQA = False
+hasToTalkAboutBrand = True
+featuredProductHasOverlay = False
+featuredProductSlug = ""
 
 promptLang = "en"
 
 
-bookDoc=None
-pathToBoodDir="C:\\Users\\cyril\\Desktop\\livres\\EN COURS\\AI translated\\"
+bookDoc = None
+pathToBoodDir = "C:\\Users\\cyril\\Desktop\\livres\\EN COURS\\AI translated\\"
 
 
 def resetmains_vars():
-    global chaptersList_list 
+    global chaptersList_list
     global topic_list
     global title_list
-    global chaptersStaticFile 
+    global chaptersStaticFile
     global contentThreads
     global openAiRequestCnt
     global topics
@@ -60,47 +60,45 @@ def resetmains_vars():
     global featuredProductSlug
 
     global promptLang
-    
-    
 
     chaptersList_list = []
     topic_list = []
     title_list = []
     chaptersStaticFile = ""
     # chaptersTemaplateFile = ""
-    contentThreads=[]
-    openAiRequestCnt=0
-    topics=[]
+    contentThreads = []
+    openAiRequestCnt = 0
+    topics = []
 
-    listOfRadioButtonVar=[]
-    listOfSelectedChapters=[]
-    listOfSelectedCollections=[]
-    listOfSelectedTags=[]
-    hasStaticChapters=False
-    hasToUseTemplate=False
+    listOfRadioButtonVar = []
+    listOfSelectedChapters = []
+    listOfSelectedCollections = []
+    listOfSelectedTags = []
+    hasStaticChapters = False
+    hasToUseTemplate = False
     hasCollectionImages = False
 
     selectedWebsite = ""
 
-    hasCollectionImage=False
-    hasImages=False
-    hasToAddQA=False
-    hasToTalkAboutBrand=True
-    featuredProductHasOverlay=False
-    featuredProductSlug=""
+    hasCollectionImage = False
+    hasImages = False
+    hasToAddQA = False
+    hasToTalkAboutBrand = True
+    featuredProductHasOverlay = False
+    featuredProductSlug = ""
 
     promptLang = "en"
-    
+
 
 def thread_debug():
     global contentThreads
-    while True :
+    while True:
         for thread in contentThreads:
             print(thread.name)
         print("Running threads:", len(contentThreads) + "\n\n\n")
         time.sleep(5)
-      
+
+
 def debugPrintThreads():
     thread = threading.Thread(target=thread_debug)
-    thread.start() 
-    
+    thread.start()

@@ -1,6 +1,6 @@
 import sys
 
-sys.path.insert(1, 'C:\Programmation\projets\BlogArticleAiGen')
+sys.path.insert(1, "C:\Programmation\projets\BlogArticleAiGen")
 import mains.generate_blog_post_steps.chose_website as chose_website
 import mains.generate_blog_post_steps.create_content as create_content
 import mains.mains_vars as mains_vars
@@ -12,11 +12,9 @@ from content_publishing.shopify_mgmt import *
 from helpers.files_mgmt import *
 from ui import *
 
-hasCollectionImage=False
+hasCollectionImage = False
 
 
-
-       
 chose_website.doTasks("LIVRE TRAD")
 
 
@@ -27,23 +25,21 @@ afterTitle = False
 title = ""
 
 for paragraph in doc.paragraphs:
-    
-    if (paragraph.text == ""):
+
+    if paragraph.text == "":
         break
-        
-    if 'Heading 1' in paragraph.style.name:
-        title += paragraph.text
-        
-    elif 'Heading 2' in paragraph.style.name:
+
+    if "Heading 1" in paragraph.style.name:
         title += paragraph.text
 
-    elif paragraph.style.name == 'Normal':
+    elif "Heading 2" in paragraph.style.name:
         title += paragraph.text
 
-    elif paragraph.style.name == 'Table of Contents':
+    elif paragraph.style.name == "Normal":
         title += paragraph.text
 
-
+    elif paragraph.style.name == "Table of Contents":
+        title += paragraph.text
 
 
 topic = aTopic(0, title, 0)
@@ -51,4 +47,3 @@ topic = aTopic(0, title, 0)
 
 
 create_content.doTasks_livreTrad(topic)
-

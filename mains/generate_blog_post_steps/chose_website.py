@@ -28,14 +28,16 @@ def doTasks(website):
         openAI_config.textOptimization = LPDB.textOptimization
         openAI_config.blogName = LPDB.blogName
         openAI_config.fullContentPrompt = LPDB.fullContentPrompt
-        wordpress_mgmt.langs=['fr']
+        wordpress_mgmt.langs = ["fr"]
         mains_vars.hasCollectionImage = LPDB.hasCollectionImage
         mains_vars.hasImages = LPDB.hasImages
         mains_vars.promptLang = LPDB.promptLang
         mains_vars.hasToTalkAboutBrand = LPDB.hasToTalkAboutBrand
 
     elif website == "BELGAE":
-        pathToConfigFile = 'C:\\Users\\cyril\Desktop\\articles de blog\\AiGen\\BELGAE\\_config.txt'
+        pathToConfigFile = (
+            "C:\\Users\\cyril\Desktop\\articles de blog\\AiGen\\BELGAE\\_config.txt"
+        )
         openAI_config.imageStyle = BELGAE.imageStyle
         openAI_config.txtAuthorStyle = BELGAE.txtAuthorStyle
         openAI_config.lang = BELGAE.lang
@@ -47,21 +49,23 @@ def doTasks(website):
         openAI_config.tableOfContent = BELGAE.tableOfContent
         openAI_config.textOptimization = BELGAE.textOptimization
         openAI_config.blogName = BELGAE.blogName
-        
-        wordpress_mgmt.urls=BELGAE.urls
-        wordpress_mgmt.langs=BELGAE.langs
-        wordpress_mgmt.imageHolderUrl=BELGAE.imageHolderUrl
-        wordpress_mgmt.baseUrl=BELGAE.baseUrl
-     
+
+        wordpress_mgmt.urls = BELGAE.urls
+        wordpress_mgmt.langs = BELGAE.langs
+        wordpress_mgmt.imageHolderUrl = BELGAE.imageHolderUrl
+        wordpress_mgmt.baseUrl = BELGAE.baseUrl
+
         mains_vars.hasCollectionImage = BELGAE.hasCollectionImage
         mains_vars.hasImages = BELGAE.hasImages
         mains_vars.hasToTalkAboutBrand = BELGAE.hasToTalkAboutBrand
         mains_vars.featuredProductHasOverlay = BELGAE.featuredProductHasOverlay
-        
+
         mains_vars.promptLang = BELGAE.promptLang
 
     elif website == "CGEN":
-        pathToConfigFile = 'C:\\Users\\cyril\Desktop\\articles de blog\\AiGen\\CGEN\\_config.txt'
+        pathToConfigFile = (
+            "C:\\Users\\cyril\Desktop\\articles de blog\\AiGen\\CGEN\\_config.txt"
+        )
         openAI_config.imageStyle = CGEN.imageStyle
         openAI_config.txtAuthorStyle = CGEN.txtAuthorStyle
         openAI_config.lang = CGEN.lang
@@ -73,21 +77,23 @@ def doTasks(website):
         openAI_config.tableOfContent = CGEN.tableOfContent
         openAI_config.textOptimization = CGEN.textOptimization
         openAI_config.blogName = CGEN.blogName
-        
-        wordpress_mgmt.urls=CGEN.urls
-        wordpress_mgmt.langs=CGEN.langs
-        wordpress_mgmt.imageHolderUrl=CGEN.imageHolderUrl
-        wordpress_mgmt.baseUrl=CGEN.baseUrl
-        
+
+        wordpress_mgmt.urls = CGEN.urls
+        wordpress_mgmt.langs = CGEN.langs
+        wordpress_mgmt.imageHolderUrl = CGEN.imageHolderUrl
+        wordpress_mgmt.baseUrl = CGEN.baseUrl
+
         mains_vars.hasCollectionImage = CGEN.hasCollectionImage
         mains_vars.hasImages = CGEN.hasImages
         mains_vars.hasToTalkAboutBrand = CGEN.hasToTalkAboutBrand
         mains_vars.featuredProductHasOverlay = CGEN.featuredProductHasOverlay
-        
+
         mains_vars.promptLang = CGEN.promptLang
 
     elif website == "MINIMAL":
-        pathToConfigFile = 'C:\\Users\\cyril\Desktop\\articles de blog\\AiGen\\MINIMAL\\_config.txt'
+        pathToConfigFile = (
+            "C:\\Users\\cyril\Desktop\\articles de blog\\AiGen\\MINIMAL\\_config.txt"
+        )
         openAI_config.imageStyle = MINIMAL.imageStyle
         openAI_config.txtAuthorStyle = MINIMAL.txtAuthorStyle
         openAI_config.lang = MINIMAL.lang
@@ -99,20 +105,20 @@ def doTasks(website):
         openAI_config.tableOfContent = MINIMAL.tableOfContent
         openAI_config.textOptimization = MINIMAL.textOptimization
         openAI_config.blogName = MINIMAL.blogName
-        
-        wordpress_mgmt.urls=MINIMAL.urls
-        wordpress_mgmt.langs=MINIMAL.langs
-        wordpress_mgmt.imageHolderUrl=MINIMAL.imageHolderUrl
-        wordpress_mgmt.baseUrl=MINIMAL.baseUrl
-        
+
+        wordpress_mgmt.urls = MINIMAL.urls
+        wordpress_mgmt.langs = MINIMAL.langs
+        wordpress_mgmt.imageHolderUrl = MINIMAL.imageHolderUrl
+        wordpress_mgmt.baseUrl = MINIMAL.baseUrl
+
         mains_vars.hasCollectionImage = MINIMAL.hasCollectionImage
         mains_vars.hasImages = MINIMAL.hasImages
         mains_vars.hasToTalkAboutBrand = MINIMAL.hasToTalkAboutBrand
         mains_vars.featuredProductHasOverlay = MINIMAL.featuredProductHasOverlay
         mains_vars.featuredProductSlug = MINIMAL.featuredProductSlug
-        
+
         mains_vars.promptLang = MINIMAL.promptLang
-      
+
     elif website == "INVITE":
         openAI_config.imageStyle = INVITE.imageStyle
         openAI_config.txtAuthorStyle = INVITE.txtAuthorStyle
@@ -126,50 +132,49 @@ def doTasks(website):
         openAI_config.textOptimization = INVITE.textOptimization
         openAI_config.blogName = INVITE.blogName
 
-        wordpress_mgmt.urls=INVITE.urls
-        wordpress_mgmt.langs=INVITE.langs
-        wordpress_mgmt.imageHolderUrl=INVITE.imageHolderUrl
-        wordpress_mgmt.baseUrl=INVITE.baseUrl
-        
+        wordpress_mgmt.urls = INVITE.urls
+        wordpress_mgmt.langs = INVITE.langs
+        wordpress_mgmt.imageHolderUrl = INVITE.imageHolderUrl
+        wordpress_mgmt.baseUrl = INVITE.baseUrl
+
         mains_vars.hasCollectionImage = INVITE.hasCollectionImage
         mains_vars.hasImages = INVITE.hasImages
         mains_vars.hasToTalkAboutBrand = INVITE.hasToTalkAboutBrand
-        
+
         mains_vars.promptLang = INVITE.promptLang
 
     elif website == "VIN":
-        print('TODO ChoseWebsite.py')
+        print("TODO ChoseWebsite.py")
         return False
 
     elif website == "LIVRE TRAD":
-         # Find the first .docx file in the book src dir
-                
-        directory_path =  mains_vars.pathToBoodDir + "src\\"
+        # Find the first .docx file in the book src dir
+
+        directory_path = mains_vars.pathToBoodDir + "src\\"
         files_in_directory = os.listdir(directory_path)
         docx_file = None
         for file in files_in_directory:
-            if file.endswith('.docx'):
+            if file.endswith(".docx"):
                 docx_file = os.path.join(directory_path, file)
                 break
 
         if docx_file:
             mains_vars.bookDoc = docx.Document(docx_file)
 
-        actual_config.mainPath = mains_vars.pathToBoodDir 
-        wordpress_mgmt.langs=LIVRE_TRAD.langs 
+        actual_config.mainPath = mains_vars.pathToBoodDir
+        wordpress_mgmt.langs = LIVRE_TRAD.langs
         mains_vars.promptLang = LIVRE_TRAD.promptLang
 
-    if website not in ["LPDB", "LIVRE TRAD"]:    
-        with open(pathToConfigFile, 'r') as file:
+    if website not in ["LPDB", "LIVRE TRAD"]:
+        with open(pathToConfigFile, "r") as file:
             config_data = file.readlines()
         for line in config_data:
-            key, value = line.strip().split(' = ')
-            if (key == "password"):
+            key, value = line.strip().split(" = ")
+            if key == "password":
                 wordpress_mgmt.password = value
-            elif (key == "user"):
+            elif key == "user":
                 wordpress_mgmt.user = value
-                
+
         wordpress_mgmt.initWpMgmt()
-    
-    
+
     return True

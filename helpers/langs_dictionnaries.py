@@ -12,24 +12,24 @@ def changeSomeExtension(ext):
         ext = "dk"
     elif ext == "ca":
         ext = "ct"
-    return ext    
-    
-      
+    return ext
+
+
 def getLangLonger(lang):
     lang = changeSomeExtension(lang)
-    
+
     if lang == "en":
         lang = "English"
     elif lang == "nl":
         lang = "Dutch"
     elif lang == "de":
-        lang = "German"   
+        lang = "German"
     elif lang == "fr":
-        lang = "French"  
+        lang = "French"
     elif lang == "es":
-        lang = "Spanish"  
+        lang = "Spanish"
     elif lang == "it":
-        lang = "Italian"  
+        lang = "Italian"
     elif lang == "pt":
         lang = "Portuguese"
     elif lang == "ja":
@@ -39,73 +39,73 @@ def getLangLonger(lang):
     elif lang == "ar":
         lang = "Arabic"
     elif lang == "hi":
-        lang = "Hindi"  
+        lang = "Hindi"
     elif lang == "ma":
-        lang = "Marathi"  
+        lang = "Marathi"
     elif lang == "tm":
-        lang = "Tamil"  
+        lang = "Tamil"
     elif lang == "gu":
         lang = "Gujarati"
     elif lang == "se":
-        lang = "Swedish"    
+        lang = "Swedish"
     elif lang == "sv":
-        lang = "Swedish"    
+        lang = "Swedish"
     elif lang == "dk":
-        lang = "Danish"   
+        lang = "Danish"
     elif lang == "no":
-        lang = "Norwegian"       
+        lang = "Norwegian"
     elif lang == "ir":
-        lang = "Irish"       
+        lang = "Irish"
     elif lang == "fi":
-        lang = "Finnish"     
+        lang = "Finnish"
     elif lang == "tk":
         lang = "Turkish"
     elif lang == "pl":
-        lang = "Polish"  
+        lang = "Polish"
     elif lang == "ru":
-        lang = "Russian"  
+        lang = "Russian"
     elif lang == "ro":
         lang = "Romanian"
-    elif lang == "hu": 
+    elif lang == "hu":
         lang = "Hungarian"
-    elif lang == "cz": 
+    elif lang == "cz":
         lang = "Czech"
-    elif lang == "he": 
+    elif lang == "he":
         lang = "Hebrew"
-    elif lang == "sh": 
+    elif lang == "sh":
         lang = "Serbo-Croatian"
-    elif lang == "lu": 
+    elif lang == "lu":
         lang = "Luxembourgish"
-    elif lang == "la": 
+    elif lang == "la":
         lang = "Latvian"
-    elif lang == "li": 
+    elif lang == "li":
         lang = "Lithuanian"
-    elif lang == "bs": 
+    elif lang == "bs":
         lang = "Bosnian"
-    elif lang == "gk": 
+    elif lang == "gk":
         lang = "Greek"
-    elif lang == "ua": 
+    elif lang == "ua":
         lang = "Ukrainian"
-    elif lang == "bu": 
+    elif lang == "bu":
         lang = "Bulgarian"
-    elif lang == "sl": 
+    elif lang == "sl":
         lang = "Slovak"
-    elif lang == "hr" :  
+    elif lang == "hr":
         lang = "Croatian"
-    elif lang == "ct" :  
+    elif lang == "ct":
         lang = "Catalan"
-    elif lang == "is":  
+    elif lang == "is":
         lang = "Icelandic"
-    elif lang == "si":  
-        lang = "Slovenian"    
-    elif lang == "ko" :  
+    elif lang == "si":
+        lang = "Slovenian"
+    elif lang == "ko":
         lang = "Korean"
-    elif lang == "ee" :  
+    elif lang == "ee":
         lang = "Estonian"
-    elif lang == "rs" :  
+    elif lang == "rs":
         lang = "Serbian"
-    elif lang == "za":  
-        lang = "Afrikaans"  
+    elif lang == "za":
+        lang = "Afrikaans"
     if lang == "ceb":
         lang = "Cebuano"
     elif lang == "id":
@@ -130,6 +130,7 @@ def getLangLonger(lang):
         lang = "Serbian"
 
     return lang
+
 
 toc_translations = {
     "en": "Table of contents:",
@@ -188,12 +189,11 @@ toc_translations = {
     "sr": "Садржај:",
     "ja": "目次",
     "jp": "目次",
-    "se": "Innehållsförteckning"
+    "se": "Innehållsförteckning",
 }
 
 
-
-QA_dict = { 
+QA_dict = {
     "en": "Frequently Asked Questions (Q-A)",
     "nl": "Veelgestelde vragen",
     "de": "Häufig gestellte Fragen",
@@ -247,7 +247,7 @@ QA_dict = {
     "my": "မျိုးစုမျိုးကိုမြှင့်ရန်:",
     "tl": "Madalas Itanong (MI)",
     "uk": "Поширені питання",
-    "sr": "Честа питања"
+    "sr": "Честа питања",
 }
 
 Conclusion_dict = {
@@ -505,5 +505,5 @@ dict_outboundLinksSection = {
     "fi": "<h2>Aiheen syventämiseksi</h2><p>Jotkut lähteet, resurssit ja viitteet:</p>",
     "ja": "<h2>テーマを深める</h2><p>いくつかのソース、リソース、および参照：</p>",
     "hr": "<h2>Za produbljivanje teme</h2><p>Neki izvori, resursi i reference:</p>",
-    "sv": "<h2>För att fördjupa ämnet</h2><p>Några källor, resurser och referenser:</p>"
+    "sv": "<h2>För att fördjupa ämnet</h2><p>Några källor, resurser och referenser:</p>",
 }
