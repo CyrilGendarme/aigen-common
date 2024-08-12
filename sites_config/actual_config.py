@@ -1,12 +1,9 @@
 noTopicHaveStaticChapters = False
 
-
 mainPath_base = "C:\\Users\\cyril\\Desktop\\articles de blog\\AiGen\\"
 
 mainPath = ""
 imagesCollectionPath = ""
-# TODO : à terme, en avoir un spécifique pour chaque site
-jar_file = mainPath_base + "\\vignetteCreator.jar"
 themeTxtFile = ""
 productsListTxtFile = ""
 productsDoc = ""
@@ -16,11 +13,9 @@ productsDoc = "C:\\Users\\cyril\\Desktop\\produits\\AIGEN products.docx"
 site = ""
 livresPath = "C:\\Users\\cyril\\Desktop\\livres\\EN COURS\\AI translated\\"
 
-
 def setPaths(website):
     global mainPath
     global imagesCollectionPath
-    global jar_file
     global themeTxtFile
     global site
 

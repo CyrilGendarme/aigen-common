@@ -3,6 +3,7 @@ import sys
 sys.path.insert(1, "C:\Programmation\projets\BlogArticleAiGen")
 import subprocess
 import time
+import os
 
 from docx import Document
 
@@ -14,14 +15,6 @@ import ui as ui
 from helpers.debugging import *
 from helpers.langs_dictionnaries import *
 from helpers.strings_magnifier import *
-
-
-def createVignetteImage(
-    path="C:\\Users\\cyril\\Desktop\\articles de blog\\AiGen\\1\\mainImage",
-    articleTitle="foo title",
-):
-    command = ["java", "-jar", actual_config.jar_file, path, articleTitle]
-    subprocess.run(command)
 
 
 bookDocument = {}
@@ -135,12 +128,16 @@ def doTasks():
                     chaptersList_withTranslations.append(paragraph.text)
 
             if actual_config.site == "LPDB":
-                createVignetteImage(
-                    actual_config.mainPath + str(cnt + 1) + "\\mainImage", _topic
-                )
-                article.createVignetteUrl(
-                    actual_config.mainPath + str(cnt + 1) + "\\VignetteResult"
-                )
+
+                print("!!!!!! LPDB vignette system to be reworked")
+                os._exit(1)
+
+                # createVignetteImage(
+                #     actual_config.mainPath + str(cnt + 1) + "\\mainImage", _topic
+                # )
+                # article.createVignetteUrl(
+                #     actual_config.mainPath + str(cnt + 1) + "\\VignetteResult"
+                # )
             else:
                 article.createVignetteUrl(
                     actual_config.mainPath + str(cnt + 1) + "\\mainImage"
