@@ -1,4 +1,5 @@
-import sys, os
+import os
+import sys
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(
@@ -9,7 +10,6 @@ sys.path.insert(1, baseApp_dir)
 import openai
 
 from mains.mains_vars import appContentDir
-
 
 # Configure API Key with value read from locally-stored file
 openai.api_key = ""
@@ -63,7 +63,6 @@ maxChapterNum = 7
 
 imageStyle = ""
 txtAuthorStyle = ""
-lang = ""
 titlePrompt = ""
 introPrompt = ""
 chapterPrompt = ""

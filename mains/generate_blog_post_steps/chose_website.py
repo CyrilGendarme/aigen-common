@@ -3,7 +3,6 @@ import docx
 import content_creation.openAI.openAI_config as openAI_config
 import content_publishing.wordpress_mgmt as wordpress_mgmt
 import mains.mains_vars as mains_vars
-from mains.mains_vars import appContentDir
 import sites_config.BELGAE as BELGAE
 import sites_config.CGEN as CGEN
 import sites_config.INVITE as INVITE
@@ -11,6 +10,7 @@ import sites_config.LIVRE_TRAD as LIVRE_TRAD
 import sites_config.LPDB as LPDB
 import sites_config.MINIMAL as MINIMAL
 import sites_config.VIN as VIN
+from mains.mains_vars import appContentDir
 from ui import *
 
 
@@ -19,7 +19,6 @@ def doTasks(website):
     if website == "LPDB":
         openAI_config.imageStyle = LPDB.imageStyle
         openAI_config.txtAuthorStyle = LPDB.txtAuthorStyle
-        openAI_config.lang = LPDB.lang
         openAI_config.titlePrompt = LPDB.titlePrompt
         openAI_config.introPrompt = LPDB.introPrompt
         openAI_config.chapterPrompt = LPDB.chapterPrompt
@@ -39,7 +38,6 @@ def doTasks(website):
         pathToConfigFile = os.path.join(appContentDir, "BELGAE", "_config.txt")
         openAI_config.imageStyle = BELGAE.imageStyle
         openAI_config.txtAuthorStyle = BELGAE.txtAuthorStyle
-        openAI_config.lang = BELGAE.lang
         openAI_config.titlePrompt = BELGAE.titlePrompt
         openAI_config.introPrompt = BELGAE.introPrompt
         openAI_config.chapterPrompt = BELGAE.chapterPrompt
@@ -65,7 +63,6 @@ def doTasks(website):
         pathToConfigFile = os.path.join(appContentDir, "CGEN", "_config.txt")
         openAI_config.imageStyle = CGEN.imageStyle
         openAI_config.txtAuthorStyle = CGEN.txtAuthorStyle
-        openAI_config.lang = CGEN.lang
         openAI_config.titlePrompt = CGEN.titlePrompt
         openAI_config.introPrompt = CGEN.introPrompt
         openAI_config.chapterPrompt = CGEN.chapterPrompt
@@ -91,7 +88,6 @@ def doTasks(website):
         pathToConfigFile = os.path.join(appContentDir, "MINIMAL", "_config.txt")
         openAI_config.imageStyle = MINIMAL.imageStyle
         openAI_config.txtAuthorStyle = MINIMAL.txtAuthorStyle
-        openAI_config.lang = MINIMAL.lang
         openAI_config.titlePrompt = MINIMAL.titlePrompt
         openAI_config.introPrompt = MINIMAL.introPrompt
         openAI_config.chapterPrompt = MINIMAL.chapterPrompt
@@ -117,7 +113,6 @@ def doTasks(website):
     elif website == "INVITE":
         openAI_config.imageStyle = INVITE.imageStyle
         openAI_config.txtAuthorStyle = INVITE.txtAuthorStyle
-        openAI_config.lang = INVITE.lang
         openAI_config.titlePrompt = INVITE.titlePrompt
         openAI_config.introPrompt = INVITE.introPrompt
         openAI_config.chapterPrompt = INVITE.chapterPrompt
