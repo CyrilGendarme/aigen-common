@@ -56,22 +56,20 @@ def doTasks():
             pass
 
         try:
-            path2 = os.path.join(actual_config.mainPath + "\\" + str(cnt), "mainImage")
+            path2 = os.path.join(actual_config.mainPath, str(cnt), "mainImage")
             os.mkdir(path2)
         except:
             pass
 
         try:
-            path2 = os.path.join(
-                actual_config.mainPath + "\\" + str(cnt), "contentImages"
-            )
+            path2 = os.path.join(actual_config.mainPath, str(cnt), "contentImages")
             os.mkdir(path2)
         except:
             pass
 
         try:
             with open(
-                actual_config.mainPath + "\\" + str(cnt) + "\\product.txt", "x"
+                os.path.join(actual_config.mainPath, str(cnt), "product.txt"), "x"
             ) as f:
                 pass
         except:
@@ -79,7 +77,9 @@ def doTasks():
 
         try:
             with open(
-                actual_config.mainPath + "\\" + str(cnt) + "\\outboundLinks_common.txt",
+                os.path.join(
+                    actual_config.mainPath, str(cnt), "outboundLinks_common.txt"
+                ),
                 "x",
             ) as f:
                 pass
@@ -89,12 +89,11 @@ def doTasks():
         for lang in wordpress_mgmt.langs:
             try:
                 with open(
-                    actual_config.mainPath
-                    + "\\"
-                    + str(cnt)
-                    + "\\outboundLinks_"
-                    + lang
-                    + ".txt",
+                    os.path.join(
+                        actual_config.mainPath,
+                        str(cnt),
+                        "outboundLinks_" + lang + ".txt",
+                    ),
                     "x",
                 ) as f:
                     pass
@@ -102,9 +101,10 @@ def doTasks():
                 pass
 
         try:
-            chaptersStaticFile = (
-                actual_config.mainPath + "\\" + str(cnt) + "\\chapters.txt"
+            chaptersStaticFile = os.path.join(
+                actual_config.mainPath, +str(cnt), "chapters.txt"
             )
+
             with open(chaptersStaticFile, "x") as f:
                 pass
         except:

@@ -22,8 +22,8 @@ from helpers.strings_magnifier import *
 
 # Load a list of product ids from a local file
 def getListOfProdIds(directoryCnt):
-    pathBase = actual_config.mainPath + str(directoryCnt) + "\\"
-    path = pathBase + "product.txt"
+    pathBase = os.path.join(actual_config.mainPath, str(directoryCnt))
+    path = os.path.join(pathBase, "product.txt")
     idList = readlLines_inTxtFile(path)
 
     if len(idList) == 0:
@@ -64,8 +64,8 @@ class articleMgmt:
 
     def setDirectoryCnt(self, directoryCnt):
         self.directoryCnt = directoryCnt
-        pathBase = actual_config.mainPath + str(self.directoryCnt) + "\\"
-        path = pathBase + "product.txt"
+        pathBase = os.path.join(actual_config.mainPath, str(self.directoryCnt))
+        path = os.path.join(pathBase, "product.txt")
         idList = readlLines_inTxtFile(path)
         if len(idList) == 0:
             self.hasProducts = False
@@ -126,9 +126,9 @@ class articleMgmt:
         return txt
 
     def createOutboundLinksSection(self):
-        pathBase = actual_config.mainPath + str(self.directoryCnt) + "\\"
-        path1 = pathBase + "outboundLinks_" + self.lang + ".txt"
-        path2 = pathBase + "outboundLinks_common.txt"
+        pathBase = os.path.join(actual_config.mainPath, str(self.directoryCnt))
+        path1 = os.path.join(pathBase, "outboundLinks_" + self.lang + ".txt")
+        path2 = os.path.join(pathBase, "outboundLinks_common.txt")
         pageUrls = readlLines_inTxtFile(path1) + readlLines_inTxtFile(path2)
 
         if len(pageUrls) == 0:

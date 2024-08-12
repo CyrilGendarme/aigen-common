@@ -2,7 +2,7 @@ import threading
 import time
 
 appContentDir = "/home/gendarmc/Documents/AiGen/"
-pathToBoodDir = "/home/gendarmc/Documents/livres/EN COURS/AI translated/"
+pathToBookDir = "/home/gendarmc/Documents/livres/EN COURS/AI translated/"
 
 chaptersList_list = []
 topic_list = []

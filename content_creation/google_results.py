@@ -1,3 +1,4 @@
+import os
 import random
 import time
 
@@ -186,7 +187,7 @@ def magnifyURL(title):
 
 def getgoogle_results(query, lang, cnt):
 
-    pathBase = actual_config.mainPath + str(cnt) + "\\"
+    pathBase = os.path.join(actual_config.mainPath, str(cnt))
     pathOutboundLinks = pathBase + "outboundLinks_" + lang + ".txt"
 
     log_error("S - google results started for : " + lang)

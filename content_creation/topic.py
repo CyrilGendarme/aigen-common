@@ -101,7 +101,7 @@ class aTopic:
             self.linked_list_ListLangs.append(LinkedList(cnt, lang, _topic))
 
         # self.nodeCnt=3 #1 = title, 2=intro, 3=table des matières
-        self.imagePath = mainPath + str(cnt) + "\\images\\"
+        self.imagePath = os.path.join(mainPath, str(cnt), "images")
 
     def setIntro(self, intro):  # used to store topic for bestTags finding
         self.intro = intro
@@ -116,7 +116,9 @@ class aTopic:
 
         cntLinkedList = 0
         for lang in wordpress_mgmt.langs:
-            wordDocPath = actual_config.mainPath + str(self.cnt) + "\\" + lang + ".docx"
+            wordDocPath = os.path.join(
+                actual_config.mainPath, str(self.cnt), lang + ".docx"
+            )
 
             if not os.path.exists(wordDocPath):
                 thread = Thread(

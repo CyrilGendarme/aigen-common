@@ -1,4 +1,4 @@
-import sys
+import sys, os
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
@@ -24,13 +24,8 @@ def thread_image(topic, chapter, topicName, imageCnt, topicCnt):
     imageName = replaceAllShittyCharacters(chapter)
     imageName = imageName.replace("_", " ")
     imageName = topicName + " - " + imageName
-    imagePath = (
-        actual_config.mainPath
-        + "\\"
-        + str(topicCnt)
-        + "\\contentImages\\"
-        + imageName
-        + ".jpg"
+    imagePath = os.path.join(
+        actual_config.mainPath, str(topicCnt), "contentImages", imageName + ".jpg"
     )
 
     # If not, create it through API call
@@ -201,8 +196,8 @@ def doTasks():
 
         # generate chapters list
         chaptersList = []
-        mains_vars.chaptersStaticFile = (
-            actual_config.mainPath + "\\" + str(cnt) + "\\chapters.txt"
+        mains_vars.chaptersStaticFile = os.path.join(
+            actual_config.mainPath, str(cnt), "chapters.txt"
         )
 
         if mains_vars.hasStaticChapters == True:

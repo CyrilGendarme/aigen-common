@@ -1,7 +1,9 @@
 import sys, os
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
-baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
+baseApp_dir = os.path.abspath(
+    os.path.join(os.path.abspath(os.path.join(current_dir, os.pardir)), os.pardir)
+)
 sys.path.insert(1, baseApp_dir)
 
 import openai
@@ -14,9 +16,7 @@ openai.api_key = ""
 
 
 def readConfigFile():
-    with open(
-        os.path.join(appContentDir, "_config.txt"), "r"
-    ) as file:
+    with open(os.path.join(appContentDir, "_config.txt"), "r") as file:
         config_data = file.readlines()
     for line in config_data:
         key, value = line.strip().split(" = ")
@@ -25,6 +25,7 @@ def readConfigFile():
 
 
 readConfigFile()
+
 
 # Set the models to use     -->    Doc complète : https://platform.openai.com/docs/models/overview
 model_engine_text = "gpt-4-turbo-preview"

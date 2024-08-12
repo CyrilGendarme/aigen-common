@@ -1,11 +1,10 @@
-import sys
+import os, sys
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
 sys.path.insert(1, baseApp_dir)
 import subprocess
 import time
-import os
 
 from docx import Document
 
@@ -34,7 +33,7 @@ def closeDocument():
         for lang in wordpress_mgmt.langs:
             doc = bookDocument[lang]
             # add_table_of_contents(doc, bookChapterList[lang])
-            doc.save(actual_config.mainPath + "\\book_" + lang + ".docx")
+            doc.save(os.path.join(actual_config.mainPath, "book_" + lang + ".docx"))
 
 
 def doTasks():
@@ -85,18 +84,14 @@ def doTasks():
                 article.initProdImgsList()
 
             log_error(
-                actual_config.mainPath
-                + str(cnt + 1)
-                + "\\"
-                + getLangLonger(lang)
-                + ".docx"
+                os.path.join(
+                    actual_config.mainPath, str(cnt + 1), getLangLonger(lang) + ".docx"
+                )
             )
             doc = Document(
-                actual_config.mainPath
-                + str(cnt + 1)
-                + "\\"
-                + getLangLonger(lang)
-                + ".docx"
+                os.path.join(
+                    actual_config.mainPath, str(cnt + 1), getLangLonger(lang) + ".docx"
+                )
             )
 
             if (
@@ -142,7 +137,7 @@ def doTasks():
                 # )
             else:
                 article.createVignetteUrl(
-                    actual_config.mainPath + str(cnt + 1) + "\\mainImage"
+                    os.path.join(actual_config.mainPath, str(cnt + 1), "mainImage")
                 )
 
             print("debug 2")
@@ -195,7 +190,7 @@ def doTasks():
         for lang in wordpress_mgmt.langs:
             doc = bookDocument[lang]
             # add_table_of_contents(doc, bookChapterList[lang])
-            doc.save(actual_config.mainPath + "\\book_" + lang + ".docx")
+            doc.save(os.path.join(actual_config.mainPath, "book_" + lang + ".docx"))
 
 
 # def doTasks_livreTrad(topic):

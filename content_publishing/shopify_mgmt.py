@@ -1,4 +1,4 @@
-import sys,os
+import sys, os
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
@@ -50,9 +50,7 @@ def readConfigFile():
     global THEME_ID
     global assetsApiUrl
     global BLOG_ID
-    with open(
-        os.path.join(appContentDir, "_config.txt"), "r"
-    ) as file:
+    with open(os.path.join(appContentDir, "_config.txt"), "r") as file:
         config_data = file.readlines()
     for line in config_data:
         key, value = line.strip().split(" = ")
@@ -81,6 +79,15 @@ tags = []
 
 # Only setup the session once, no matter how many times the script is run / imported
 hasBeenDone = False
+
+
+# TODO : workaround to remove once dev achieved
+import platform
+
+os_name = platform.system()
+if (os_name) == "Linux":
+    hasBeenDone = True
+
 if hasBeenDone == False:
     if ACCESS_TOKEN == "":
         readConfigFile()
@@ -90,15 +97,17 @@ if hasBeenDone == False:
     hasBeenDone = True
 
 
-# ID of an unpublished post containing all the blog tags (shopify doesn't expose api to directly access these)
-article_id = (
-    606007230799  # Remplacez par l'ID de l'article que vous souhaitez interroger
-)
-article = shopify.Article.find(article_id)
-tags = article.attributes["tags"]
-tags = tags.split(", ")
-tags.remove("porte-bonheur juif")
-tags.remove("Divers")
+# TODO : workaround to remove once dev achieved
+if (os_name) != "Linux":
+    hasBeenDone = True
+
+    # ID of an unpublished post containing all the blog tags (shopify doesn't expose api to directly access these)
+    article_id = 606007230799
+    article = shopify.Article.find(article_id)
+    tags = article.attributes["tags"]
+    tags = tags.split(", ")
+    tags.remove("porte-bonheur juif")
+    tags.remove("Divers")
 
 
 def finishShopifySession():

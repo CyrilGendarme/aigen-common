@@ -1,8 +1,10 @@
 import sys, os
 
-from docx import Document
+current_dir = os.path.dirname(os.path.realpath(__file__))
+baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
+sys.path.insert(1, baseApp_dir)
 
-sys.path.insert(1, r"C:\Programmation\projets\BlogArticleAiGen")
+from docx import Document
 import content_creation.openAI.openAI_config as prompt_vars
 import content_creation.word_translation_formatting as word_translation_formatting
 import mains.mains_vars as mains_vars
@@ -36,13 +38,13 @@ class LinkedList:
         self.head = None
 
         if mains_vars.bookDoc != None:
-            pathTrad = actual_config.mainPath + getLangLonger(lang)
+            pathTrad = os.path.join(actual_config.mainPath, getLangLonger(lang))
             if not os.path.exists(pathTrad):
                 os.makedirs(pathTrad)
-            self.wordDocPath = pathTrad + "\\trad.docx"
+            self.wordDocPath = os.path.join(pathTrad, "trad.docx")
         else:
-            self.wordDocPath = (
-                actual_config.mainPath + str(cnt) + "\\" + getLangLonger(lang) + ".docx"
+            self.wordDocPath = os.path.join(
+                actual_config.mainPath, str(cnt),getLangLonger(lang) + ".docx"
             )
 
         self.allShitDone = False

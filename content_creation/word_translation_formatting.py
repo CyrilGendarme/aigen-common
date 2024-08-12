@@ -6,10 +6,10 @@ from docx.shared import Inches
 
 from content_creation.openAI.openAI_text import *
 
-from mains.mains_vars import appContentDir, pathToBoodDir
+from mains.mains_vars import appContentDir, pathToBookDir
 
-mainPath = pathToBoodDir
-imagePath = os.path.join(pathToBoodDir, "images")
+mainPath = pathToBookDir
+imagePath = os.path.join(pathToBookDir, "images")
 
 tousDroitsReserves_dict = {
     "en": "All rights reserved",
@@ -205,7 +205,7 @@ def addImages(contentDocx):
     i = []
     images = []
 
-    for (dirpath, dirnames, filenames) in os.walk(imagePath):
+    for dirpath, dirnames, filenames in os.walk(imagePath):
         i.extend(filenames)
         break
 
@@ -250,24 +250,24 @@ def do_tasks(lang, result_path):
     print("\n\n ---- " + result_path + " -----\n\n")
 
     # get base path (parent of src folder)     ->   then src path (with only document in it)
-    last_backslash_index = result_path.rfind("\\")
+    last_backslash_index = result_path.rfind(os.path.sep)
     if last_backslash_index != -1:
         mainPath = result_path[:last_backslash_index]
-    docx_path = mainPath + "\\trad.docx"
-    savestate = mainPath + "\\trad_savestate.docx"
+    docx_path = os.path.join(mainPath + "trad.docx")
+    savestate = os.path.join(mainPath + "trad_savestate.docx")
     result_path = mainPath  # temp, before removing the last backslash
 
-    last_backslash_index = mainPath.rfind("\\")
+    last_backslash_index = mainPath.rfind(os.path.sep)
     if last_backslash_index != -1:
         mainPath = mainPath[:last_backslash_index]
-    files = os.listdir(mainPath + "\\src\\")
-    style_path = mainPath + "\\src\\" + files[0]
+    files = os.listdir(os.path.join(mainPath + "src"))
+    style_path = os.path.join(mainPath, "src", files[0])
 
     titles = get_docx_title(style_path)
     title_1 = makeAnApiCall_Traduction_simple(titles[0], lang)
     title_2 = makeAnApiCall_Traduction_simple(titles[1], lang)
 
-    result_path = result_path + "\\" + title_1 + ".docx"
+    result_path = os.path.join(result_path, title_1 + ".docx")
 
     save_in_case_shit_happens(docx_path, savestate)
     add_firstPages(docx_path, title_1, title_2, tousDroitsReserves_dict[lang])

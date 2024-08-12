@@ -145,7 +145,7 @@ def doTasks(website):
     elif website == "LIVRE TRAD":
         # Find the first .docx file in the book src dir
 
-        directory_path = os.path.join(mains_vars.pathToBoodDir, "src")
+        directory_path = os.path.join(mains_vars.pathToBookDir, "src")
         files_in_directory = os.listdir(directory_path)
         docx_file = None
         for file in files_in_directory:
@@ -156,7 +156,7 @@ def doTasks(website):
         if docx_file:
             mains_vars.bookDoc = docx.Document(docx_file)
 
-        actual_config.mainPath = mains_vars.pathToBoodDir
+        actual_config.mainPath = mains_vars.pathToBookDir
         wordpress_mgmt.langs = LIVRE_TRAD.langs
         mains_vars.promptLang = LIVRE_TRAD.promptLang
 
