@@ -62,7 +62,7 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters):
     paragraph_list = []
     h2_list = []
 
-    # if docx already exists, use it (case of a multilingue website, original lang post already generated)
+    # if docx already exists, use it
     if os.path.exists(wordDocPath):
         doc = Document(wordDocPath)
         temp_paragraphs = [p.text for p in doc.paragraphs[1:]]
@@ -126,6 +126,7 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters):
                 )
                 log_error(content, 0, 0)
 
+    
     # create multilingue content (delegate that task to a Topic obj)
     cnt = 0
     nodeCnt = 3  # start at two because Title, intro and TOC have already been added
@@ -186,15 +187,9 @@ def doTasks():
         _topic = remove_newline_beginCharacters(_topic)
         cnt += 1
         imageCnt = 1
-
-        # generate title
-        if mains_vars.title_list[cnt - 1] != "":
-            title = mains_vars.title_list[cnt - 1]
-            topic.add_title(title)
-        else:
-            mains_vars.title_list[cnt - 1] = title = generate_title(topic, _topic)
-
-        # generate chapters list
+        
+        
+        # generate chapters list + continue if no chapters
         chaptersList = []
         mains_vars.chaptersStaticFile = os.path.join(
             actual_config.mainPath, str(cnt), "chapters.txt"
@@ -203,6 +198,8 @@ def doTasks():
         if mains_vars.hasStaticChapters == True:
             if mains_vars.hasToUseTemplate == False:
                 chaptersList = readlLines_inTxtFile(mains_vars.chaptersStaticFile)
+                if len(chaptersList) == 0:
+                    continue
                 chaptersList.append(
                     "\n" + QA_dict[changeSomeExtension(mains_vars.promptLang)]
                 )
@@ -212,31 +209,25 @@ def doTasks():
 
             else:
                 chaptersList = readlLines_inTemplateFile_thenReplaceBeacon(_topic)
+                if len(chaptersList) == 0:
+                    continue
                 chaptersList.append(
                     "\n" + QA_dict[changeSomeExtension(mains_vars.promptLang)]
                 )
                 chaptersList.append(
                     "\n" + Conclusion_dict[changeSomeExtension(mains_vars.promptLang)]
                 )
-
-        # FIXME: Extract chapsNb then generate by api call (not used for a long time, might be deprecated)
-        else:
-            chapsNb = None
-            if _topic[0].isdigit():
-                if _topic[1].isdigit():
-                    chapsNb = int(_topic[:1])
-                    _topic = _topic[3:]
-                else:
-                    chapsNb = int(_topic[0])
-                    _topic = _topic[2:]
-            chapters = generate_chapters(topic, title, chapsNb)
-            chaptersList = chapters.split("\n")
-
-        # for chapterElem in chaptersList:
-        #     if (len(chapterElem) >= 4):
-        #         chapterElem = remove_newline_beginCharacters(chapterElem)
-
+                
         mains_vars.chaptersList_list.append(chaptersList)
+
+
+        # generate title
+        if mains_vars.title_list[cnt - 1] != "":
+            title = mains_vars.title_list[cnt - 1]
+            topic.add_title(title)
+        else:
+            mains_vars.title_list[cnt - 1] = title = generate_title(topic, _topic)
+
 
         # Generate intro
         thread = threading.Thread(
@@ -276,7 +267,7 @@ def doTasks():
     for thread in mains_vars.contentThreads:
         thread.join()
 
-    log_error("ALL conthent threads finished", 3, 0)
+    log_error("All conthent threads finished", 3, 0)
 
     cnt = 0
     for _topic in mains_vars.topics:

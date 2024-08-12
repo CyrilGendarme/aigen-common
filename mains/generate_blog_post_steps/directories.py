@@ -20,6 +20,7 @@ from helpers.files_mgmt import *
 
 
 def doTasks():
+
     listOfCategoryIds = []
     mains_vars.title_list = []
     mains_vars.topics = []
@@ -52,6 +53,102 @@ def doTasks():
         try:
             path = os.path.join(actual_config.mainPath, str(cnt))
             os.mkdir(path)
+        except:
+            pass
+
+        if actual_config.isScheduled:
+            try:
+                path2 = os.path.join(
+                    actual_config.mainPath, str(cnt), "scheduled_steps"
+                )
+                os.mkdir(path2)
+            except:
+                pass
+            
+            try:
+                with open(
+                    os.path.join(
+                        actual_config.mainPath,
+                        str(cnt),
+                        "scheduled_steps",
+                        "1_chapters.txt",
+                    ),
+                    "x",
+                ) as f:
+                    pass
+            except:
+                pass
+
+            try:
+                with open(
+                    os.path.join(
+                        actual_config.mainPath,
+                        str(cnt),
+                        "scheduled_steps",
+                        "2_base_text.txt",
+                    ),
+                    "x",
+                ) as f:
+                    pass
+            except:
+                pass
+
+            try:
+                with open(
+                    os.path.join(
+                        actual_config.mainPath,
+                        str(cnt),
+                        "scheduled_steps",
+                        "3_translations.txt",
+                    ),
+                    "x",
+                ) as f:
+                    pass
+            except:
+                pass
+
+            try:
+                with open(
+                    os.path.join(
+                        actual_config.mainPath,
+                        str(cnt),
+                        "scheduled_steps",
+                        "4_vignette",
+                    ),
+                    "x",
+                ) as f:
+                    pass
+            except:
+                pass
+
+            try:
+                with open(
+                    os.path.join(
+                        actual_config.mainPath, str(cnt), "scheduled_steps", "5_images"
+                    ),
+                    "x",
+                ) as f:
+                    pass
+            except:
+                pass
+
+            try:
+                with open(
+                    os.path.join(
+                        actual_config.mainPath,
+                        str(cnt),
+                        "scheduled_steps",
+                        "6_outboundLinks",
+                    ),
+                    "x",
+                ) as f:
+                    pass
+            except:
+                pass
+
+        try:
+            path2 = os.path.join(actual_config.mainPath, str(cnt), "mainImage")
+            os.mkdir(path2)
         except:
             pass
 
