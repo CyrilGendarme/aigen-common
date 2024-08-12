@@ -62,6 +62,11 @@ def thread_outboundLinks(cnt, lang, text):
 def thread_traductionThenAddToGoodLinkedList(
     lang, nodeCnt, text, linked_list, case, cnt
 ):
+    if is_step_achieved(
+        os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
+        3,  # step 3 = translation
+    ):
+        return
 
     isToc = False
 
@@ -106,6 +111,7 @@ def thread_traductionThenAddToGoodLinkedList(
 
     # Require the translated title, so should be done here if the .docx hasn't content yet
     if case == "1":
+        print("CASE 1")
         create_outboundLinks(cnt, lang, text)
 
     # text = removeUndeziredHtmlFormatting(text)
@@ -178,19 +184,20 @@ class aTopic:
                 mains_vars.contentThreads.append(thread)
                 thread.start()
 
-            # We still want to create the outbound links section, if required (checks done in the threadable function)
+            # We still want to create the outbound links section, once per lang/.docx
             else:
-                title = docx.Document(wordDocPath).paragraphs[0].text
-                thread = Thread(
-                    target=thread_outboundLinks,
-                    args=(
-                        self.cnt,
-                        lang,
-                        title,
-                    ),
-                )
-                mains_vars.contentThreads.append(thread)
-                thread.start()
+                if case == "1":
+                    title = docx.Document(wordDocPath).paragraphs[0].text
+                    thread = Thread(
+                        target=thread_outboundLinks,
+                        args=(
+                            self.cnt,
+                            lang,
+                            title,
+                        ),
+                    )
+                    mains_vars.contentThreads.append(thread)
+                    thread.start()
 
             cntLinkedList += 1
 
@@ -212,5 +219,3 @@ class aTopic:
                 url = self.imagePathsList[i]
                 return url
             i += 1
-
-        exit(1)

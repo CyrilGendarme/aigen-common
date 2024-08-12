@@ -186,7 +186,6 @@ def magnifyURL(title):
 
 
 def getgoogle_results(query, lang, cnt):
-
     pathOutboundLinks = os.path.join(
         actual_config.mainPath, str(cnt), "outboundLinks_" + lang + ".txt"
     )
