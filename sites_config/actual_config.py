@@ -1,4 +1,5 @@
-import sys, os
+import os
+import sys
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
@@ -6,12 +7,10 @@ sys.path.insert(1, baseApp_dir)
 
 from mains.mains_vars import appContentDir, pathToBookDir
 
-
 ########## Config vars ##########
 
 noTopicHaveStaticChapters = False
 isScheduled = False
-
 
 
 mainPath = ""
@@ -35,6 +34,6 @@ def setPaths(website):
     global site
 
     site = website
-    mainPath = os.path.join(baseApp_dir, website)
+    mainPath = os.path.join(appContentDir, website)
     imagesCollectionPath = os.path.join(mainPath, "imagesCollection")
     themeTxtFile = os.path.join(mainPath, "thème.txt")
