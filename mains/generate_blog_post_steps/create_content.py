@@ -63,22 +63,21 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
     h2_list = []
 
     hasToRegenerate = False
-    
+
     if not os.path.exists(wordDocPath):
         hasToRegenerate = True
-        
+
     elif is_step_achieved(
-            os.path.join(actual_config.mainPath, str(topicCnt), "scheduled_steps"),
-            2,  # step 2 = main content generatipn
-        ):
+        os.path.join(actual_config.mainPath, str(topicCnt), "scheduled_steps"),
+        2,  # step 2 = main content generatipn
+    ):
         hasToRegenerate = False
-        
+
     elif step_has_been_done_recently(
-            os.path.join(actual_config.mainPath, str(topicCnt), "scheduled_steps"),
-            2,  # step 2 = main content generatipn
-        ) :
+        os.path.join(actual_config.mainPath, str(topicCnt), "scheduled_steps"),
+        2,  # step 2 = main content generatipn
+    ):
         hasToRegenerate = False
-        
 
     if hasToRegenerate:
         while not testPassed:
@@ -141,18 +140,18 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
             # FIXME : carefull, not sure of the logic (idea : at this point, for a scheduled, I just want main txt generation)
             if actual_config.isScheduled:
                 update_step_achievement(
-                    os.path.join(actual_config.mainPath, str(topicCnt), "scheduled_steps"),
+                    os.path.join(
+                        actual_config.mainPath, str(topicCnt), "scheduled_steps"
+                    ),
                     2,  # step 2 = main content generatipn
                 )
                 return
-            
+
     else:
         doc = Document(wordDocPath)
         temp_paragraphs = [p.text for p in doc.paragraphs[1:]]
         paragraph_list = temp_paragraphs[2::2]
         h2_list = temp_paragraphs[1::2]
-
-
 
     # create multilingue content (delegate that task to a Topic obj)
     contentCnt = 0
@@ -267,10 +266,11 @@ def doTasks():
         )
         mains_vars.contentThreads.append(thread)
         thread.start()
-        
+
         # We launch main (=english) text, then we launch translations
         thread = Thread(
-            target=thread_tasks_whole_post_content, args=(topic, _topic, chaptersList, cnt)
+            target=thread_tasks_whole_post_content,
+            args=(topic, _topic, chaptersList, cnt),
         )
         imageCnt += 1
         thread.name = _topic
@@ -305,6 +305,11 @@ def doTasks():
     for _topic in mains_vars.topics:
         topic = mains_vars.topic_list[cnt]
         cnt += 1
+
+        if not all_steps_achieved(
+            os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps")
+        ):
+            continue
 
         cntLang = 0
         for lang in wordpress_mgmt.langs:
