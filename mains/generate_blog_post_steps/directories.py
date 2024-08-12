@@ -67,7 +67,7 @@ def doTasks():
                             actual_config.mainPath,
                             str(cnt),
                             "scheduled_steps",
-                            "1_chapters.txt",
+                            "1_chapters",
                         ),
                         "x",
                     ) as f:
@@ -81,7 +81,7 @@ def doTasks():
                             actual_config.mainPath,
                             str(cnt),
                             "scheduled_steps",
-                            "2_base_text.txt",
+                            "2_base_text",
                         ),
                         "x",
                     ) as f:
@@ -95,7 +95,7 @@ def doTasks():
                             actual_config.mainPath,
                             str(cnt),
                             "scheduled_steps",
-                            "3_translations.txt",
+                            "3_translations",
                         ),
                         "x",
                     ) as f:

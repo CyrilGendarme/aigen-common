@@ -113,7 +113,7 @@ def is_step_achieved(directory, integer):
         return False
 
     # Basically, a step is considered achieved its associated .txt file has been removed.
-    pattern = re.compile(rf"^{integer}.*\.txt$")
+    pattern = re.compile(rf"^{integer}.*$")
 
     for filename in os.listdir(directory):
         # Check if the file name matches the pattern

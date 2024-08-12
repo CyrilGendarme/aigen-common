@@ -26,6 +26,39 @@ from sites_config.actual_config import *
 ###################################################################
 
 
+def create_outboundLinks(cnt, lang, text):
+    if not is_step_achieved(
+        os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
+        6,  # step 6 = outbound links
+    ):
+        # create the outbound links section - ok if not working everytime
+        # check the number of outbound links already created
+        pathOutboundLinks = os.path.join(
+            actual_config.mainPath, str(cnt), "outboundLinks_" + lang + ".txt"
+        )
+        if os.path.exists(pathOutboundLinks):
+            with open(pathOutboundLinks, "r") as file:
+                line_count = sum(1 for line in file)
+        else:
+            line_count = 0
+
+        # multiple conditions: no content yet, not a book or specific blogs/websites
+        if (
+            line_count == 0
+            and mains_vars.bookDoc == None
+            and openAI_config.blogName != "INVITE"
+        ):
+            try:
+                getgoogle_results(text, lang, cnt)
+            except:
+                log_error("error in getgoogle_results for " + lang, 3, 0)
+                pass
+
+
+def thread_outboundLinks(cnt, lang, text):
+    create_outboundLinks(cnt, lang, text)
+
+
 def thread_traductionThenAddToGoodLinkedList(
     lang, nodeCnt, text, linked_list, case, cnt
 ):
@@ -58,7 +91,7 @@ def thread_traductionThenAddToGoodLinkedList(
         # text = remove_newline_beginCharacters(text)
         text = removeFirstCharBlanc_and_ListFormatting(text)
 
-        # intro (specific be sure to keep it short)
+    # intro (specific be sure to keep it short)
     elif case == "p-i":
         if lang != mains_vars.promptLang:
             text = makeAnApiCall_Traduction_simple(text, lang)
@@ -71,34 +104,14 @@ def thread_traductionThenAddToGoodLinkedList(
     if mains_vars.bookDoc != None:
         debugCntTradTasks_minus()
 
+    # Require the translated title, so should be done here if the .docx hasn't content yet
+    if case == "1":
+        create_outboundLinks(cnt, lang, text)
+
     # text = removeUndeziredHtmlFormatting(text)
 
     new_node = Node(nodeCnt, text, linked_list, case)
     linked_list.addNode(new_node)
-
-
-def thread_outboundLinks(lang, title, cnt):
-    # create the outbound links section - ok if not working everytime
-    # check the number of outbound links already created
-    pathOutboundLinks = os.path.join(
-        actual_config.mainPath, str(cnt), "outboundLinks_" + lang + ".txt"
-    )
-    if os.path.exists(pathOutboundLinks):
-        with open(pathOutboundLinks, "r") as file:
-            line_count = sum(1 for line in file)
-    else:
-        line_count = 0
-    # multiple conditions: no content yet, not a book or specific blogs/websites
-    if (
-        line_count != 0
-        and mains_vars.bookDoc == None
-        and openAI_config.blogName != "INVITE"
-    ):
-        try:
-            getgoogle_results(title, lang, cnt)
-        except:
-            log_error("error in getgoogle_results for " + lang, 3, 0)
-            pass
 
 
 class aTopic:
@@ -165,17 +178,15 @@ class aTopic:
                 mains_vars.contentThreads.append(thread)
                 thread.start()
 
-            # Create the outbound links section with the title as search query
-            if case == "1" and not is_step_achieved(
-                os.path.join(actual_config.mainPath, str(self.cnt), "scheduled_steps"),
-                6,  # step 6 = outbound links
-            ):
+            # We still want to create the outbound links section, if required (checks done in the threadable function)
+            else:
+                title = docx.Document(wordDocPath).paragraphs[0].text
                 thread = Thread(
                     target=thread_outboundLinks,
                     args=(
-                        lang,
-                        text,
                         self.cnt,
+                        lang,
+                        title,
                     ),
                 )
                 mains_vars.contentThreads.append(thread)
