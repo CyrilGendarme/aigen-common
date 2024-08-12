@@ -1,0 +1,80 @@
+import os
+import sys
+import urllib.request
+from threading import Thread
+
+import openai
+
+import content_creation.openAI.openAI_config as openAI_config
+import mains.mains_vars as mains_vars
+from content_creation.linkedList_textParts import *
+from content_creation.topic import *
+from content_publishing.shopify_mgmt import addImageAsAsset_and_getPublicURL
+from content_publishing.wordpress_mgmt import cgenWp_publishImageAndGetUrlSlug
+from helpers.files_mgmt import *
+
+sys.path.insert(1, 'C:\Programmation\projets\BlogArticleAiGen')
+from helpers.debugging import *
+from helpers.strings_magnifier import *
+from sites_config.actual_config import *
+
+
+# Trying to get the better result possible from the API
+def optimizePrompt(imageName):
+    if (imageName.startswith("x ")):
+        imageName = imageName[2:]
+    if ":" in imageName:
+        tokens = imageName.split(":")
+        imageName = tokens[-1]
+    return imageName
+
+
+# Avoid words that are forbidden by the OpenAI API
+def avoidForbiddenWord(imageName):
+    if "Isis" in imageName:
+        imageName="egyptian woman diety"
+    elif "Cho Ku Rei" in imageName:
+        imageName="mystical japanese symbol"
+    elif "slave" in imageName:
+        imageName="antiquity european religion and dieties"
+    elif "body painting" in imageName:
+        imageName="painting art"
+    return imageName
+
+
+    
+def makeAnApiCall_Image(topic, imageName, cnt):
+    hasBeenDone = False
+    imageName =  removeXbeforeChapterTitle(imageName)
+    imageName = optimizePrompt(imageName)
+    imageName = avoidForbiddenWord(imageName)
+    timeToSleep = 5
+    
+    promptTxt = "(" + openAI_config.imageStyle + "). " + openAI_config.imageInstruction + imageName
+    
+    while (not hasBeenDone):
+        try:
+            response = openai.Image.create(
+                model="dall-e-3",
+                prompt = promptTxt,
+                n=1,
+                size=openAI_config.imageSize
+            )
+            hasBeenDone = True
+            image_url = response['data'][0]['url']
+        except openai.error.RateLimitError: 
+            time.sleep(20)
+        except openai.error.APIError:
+            log_error("APIError -->   " + imageName, 3, timeToSleep)
+            timeToSleep = timeToSleep + 2
+        except openai.error.InvalidRequestError as e:
+            log_error(" InvalidRequestError : " + promptTxt, 4)
+        except openai.error.ServiceUnavailableError as e:
+            log_error("ServiceUnavailableError  :  " + str(e), 3, 2)
+        except Exception as e:
+            log_error("prompt problématique : " + imageName, 4)
+            os._exit(1)
+    
+    
+    topic.nbOfImageThreadRunning -= 1
+    return image_url

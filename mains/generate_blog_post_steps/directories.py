@@ -1,0 +1,111 @@
+
+import os
+import sys
+
+sys.path.insert(1, 'C:\Programmation\projets\BlogArticleAiGen')
+import shutil
+
+import content_publishing.wordpress_mgmt as wordpress_mgmt
+import mains.mains_vars as mains_vars
+import sites_config.actual_config as actual_config
+# from content_creation.linkedList_textParts import *
+from content_creation.topic import aTopic
+# from content_publishing.shopify_mgmt import *
+from helpers.files_mgmt import *
+
+# from ui import *
+
+
+def doTasks():
+    listOfCategoryIds = []
+    mains_vars.title_list = []
+    mains_vars.topics = []
+    mains_vars.topics = readlLines_inTxtFile(actual_config.themeTxtFile)
+
+    # if no topics, we stop the process
+    if not mains_vars.topics: 
+        return False
+    
+    cnt = 0
+    for _topic in mains_vars.topics:
+        if " - " in _topic:
+            tokens = _topic.split(" - ")
+            mains_vars.title_list.append(tokens[1])
+            mains_vars.topics[cnt]=tokens[0]
+            if len(tokens) > 2:
+                listOfCategoryIds.append(int(tokens[2]))
+            else :
+                listOfCategoryIds.append(0) # for monolingue webstie = LPDB
+ 
+        else:
+            mains_vars.title_list.append(_topic)
+        cnt+=1
+
+    cnt = 0
+    for _topic in mains_vars.topics:
+        cnt += 1
+
+        # Create the folder and files
+        try:
+            path = os.path.join(actual_config.mainPath, str(cnt))
+            os.mkdir(path)
+        except:
+            pass
+        
+        try:
+            path2 = os.path.join(actual_config.mainPath+"\\"+str(cnt), "mainImage")
+            os.mkdir(path2)
+        except:
+            pass
+        
+        try:
+            path2 = os.path.join(actual_config.mainPath+"\\"+str(cnt), "contentImages")
+            os.mkdir(path2)
+        except:
+            pass
+        
+        try:
+            with open(actual_config.mainPath+"\\"+str(cnt)+'\\product.txt', 'x') as f:
+                pass
+        except:
+            pass
+        
+        try:
+            with open(actual_config.mainPath+"\\"+str(cnt)+'\\outboundLinks_common.txt', 'x') as f:
+                pass
+        except:
+            pass
+        
+        for lang in wordpress_mgmt.langs:
+            try:
+                with open(actual_config.mainPath+"\\"+str(cnt)+'\\outboundLinks_' + lang + '.txt', 'x') as f:
+                    pass
+            except:
+                pass
+            
+        try:
+            chaptersStaticFile = actual_config.mainPath+"\\"+str(cnt)+'\\chapters.txt'
+            with open(chaptersStaticFile, 'x') as f:
+                pass
+        except:
+            pass
+
+        #generate topic (custom class)
+        topic = aTopic(cnt, _topic, listOfCategoryIds[cnt-1])
+
+        mains_vars.topic_list.append(topic)
+
+    return True
+
+
+def undoTasks():
+    cnt = 0
+    with open(actual_config.themeTxtFile,'r+') as file:
+        file.truncate(0)
+    for _topic in mains_vars.topics:
+        cnt += 1
+        try:
+            path = os.path.join(actual_config.mainPath, str(cnt))
+            shutil.rmtree(path)
+        except:
+            pass

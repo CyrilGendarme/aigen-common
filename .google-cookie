@@ -1,0 +1,4 @@
+#LWP-Cookies-2.0
+Set-Cookie3: AEC="AQTF6Hw3jF91p6BCBB0vhC3wkAOALbwI2WqVwPfd5-4ze9XM5P801Ky2Fw"; path="/"; domain=".google.com"; path_spec; domain_dot; secure; expires="2024-10-10 18:55:48Z"; HttpOnly=None; SameSite=lax; version=0
+Set-Cookie3: SOCS=CAAaBgiAluewBg; path="/"; domain=".google.com"; path_spec; domain_dot; secure; expires="2025-05-13 18:55:48Z"; SameSite=lax; version=0
+Set-Cookie3: __Secure-ENID="18.SE=wGNC526jUVY8uxFIpYLv8iSkrwsqY_omFIc26vIhaaPqBT8hbwEOI-vRIFXuX9LqnwHtYgDCwfadD52dQF0_zU2AtJ9cor9KobvZFdjE3bhLIaRKzsqrwCXTAl79YzfwqT6CMjk-vM6EWEa07OXc7yrI9pWJmQ-PPBmmzv6fCXTab9FFPlxjrpWBSw"; path="/"; domain=".google.com"; path_spec; domain_dot; secure; expires="2025-05-14 11:14:06Z"; HttpOnly=None; SameSite=lax; version=0

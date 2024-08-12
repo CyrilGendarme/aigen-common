@@ -1,0 +1,51 @@
+import os
+import sys
+
+sys.path.insert(1, 'C:\Programmation\projets\BlogArticleAiGen')
+
+import mains.generate_blog_post_steps.chose_website as chose_website
+import mains.generate_blog_post_steps.create_content as create_content
+import mains.generate_blog_post_steps.directories as directories
+import mains.generate_blog_post_steps.publish_post as publish_post
+import mains.mains_vars as mains_vars
+import sites_config.actual_config as actual_config
+from helpers.files_mgmt import *
+from ui import *
+
+hasCollectionImage=False
+
+
+
+    
+websites = ["INVITE", "LPDB", "BELGAE", "INVESTSENSEI", "CGEN", "MINIMAL"]
+
+for website in websites:
+    
+    mains_vars.resetmains_vars()
+
+    actual_config.setPaths(website)
+
+    if len(readlLines_inTxtFile(actual_config.themeTxtFile)) > 0 :  # test done to stop here if not post topics in theme.txt
+        
+        print("WILL DO FOR WEBSITE : " + website)
+        
+        chose_website.doTasks(website)
+
+        directories.doTasks()
+                
+        if (not noTopicHaveStaticChapters):
+            createBlockingPopUp_static_chapters()
+            if mains_vars.hasCollectionImage :
+                createBlockingPopUp_willHaveCollectionImages() 
+
+        create_content.doTasks()
+        
+        createBlockingPopUp("FILE(S) READY  -->", "1) Relire les textes\n2) ajouter les images de la vignette\n3) ajouter les id produits\n4) ajouter les outbound links")
+        publish_post.doTasks()    
+        
+        createBlockingPopUp_finished("FINI !", "Il reste à : \n1) Mettre majuscules au titre\n2) Virer les paragraphes foirées \n3) Checker outbound links\n4) Ajouter les listes\n\n\n Ne clic que si tout est ok !")
+
+    else :
+        print("NOTHING FOR WEBSITE : " + website + "\n")
+
+os._exit(0)

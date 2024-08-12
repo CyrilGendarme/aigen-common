@@ -1,0 +1,333 @@
+import re
+
+from bs4 import BeautifulSoup
+
+
+# used for images generation
+def replaceAllShittyCharacters(imageName):
+        
+    imageName = imageName.replace("?", "")
+    imageName = imageName.replace(",", "")
+    imageName = imageName.replace(".", "")
+    imageName = imageName.replace("_", " ")
+    imageName = imageName.replace(" : ", " ")
+    imageName = imageName.replace("\'", " ")
+    imageName = imageName.replace("\"", "")
+    imageName = imageName.replace("&", " ")
+    imageName = imageName.replace("&", "")
+    imageName = imageName.replace("(", "")
+    imageName = imageName.replace(")", "")
+    imageName = imageName.replace(",", "")
+    imageName = imageName.replace("#", "")
+    imageName = imageName.replace("'", "")
+    imageName = imageName.replace("/'", "")
+    imageName = imageName.replace(":", "")
+    
+    imageName = imageName.replace("    ", " ")
+    imageName = imageName.replace("   ", " ")
+    imageName = imageName.replace("  ", " ")
+    
+    testTemp = True
+    while (testTemp == True):
+        testTemp = False
+        if (imageName.endswith("\n") or imageName.endswith(" ") or imageName.endswith("?") or imageName.endswith("!") or imageName.endswith("\"") or imageName.endswith("\'")) :
+            testTemp = True
+            imageName = imageName[:-1]
+    return imageName
+
+# def removeUrlShittyChars(pageUrl):
+#     if pageUrl.endswith("%0A"):
+#         pageUrl = pageUrl[:-3]
+#     return pageUrl
+
+def removeBraces(string):
+    try:
+        while string[0] == '\"' or string[0] == '\'' :
+            string = string[1:]
+        while string.endswith('\"') or string.endswith('\'') or string.endswith(' ') :
+            string = string[:-1]
+    except:
+        pass
+    return string
+
+def removeLastCharCR(text):
+    if (text.startswith("\n")):
+        text=text[1:]
+    if (text.endswith("\n\n\n")):
+        text=text[:-3]
+    elif (text.endswith("\n\n")):
+        text=text[:-2]
+    elif (text.endswith("\n")):
+        text=text[:-1]
+    return text
+
+def remove_newline_beginCharacters(string):
+    try:
+        while string[0] == ')' or string[0] == '\n' or string[0].isdigit() or string[0] == ' '  or string[0] == '\"' or string[0] == '\''  or string[0] == '_'  :
+            string = string[1:]
+    except:
+        pass
+    return string
+
+# Was used for the first version of the software, where a finer-tuning of the expectations was needed for some text chapters generation
+def removeXbeforeChapterTitle(txt):
+    if (txt.startswith("x ")):
+        txt=txt[2:]
+    return txt
+
+# Used for excerpt generation during post publishing
+def getMax120FirstSentences(text):
+    
+    isFirstSentence=True
+    
+    text = text.replace("<p>", "")
+    text = text.replace("</p>", "")
+    
+    sentences = re.split(r'(?<=[.!?])', text)
+    
+    extracted_sentences = ""
+    character_count = 0
+
+    for sentence in sentences:
+        
+        character_count += len(sentence)
+
+        if character_count >= 120 :
+            break
+        
+        if not sentence.startswith(" ") and not isFirstSentence :
+            sentence = " " + sentence
+            isFirstSentence = False
+            
+        extracted_sentences = extracted_sentences + sentence
+
+    return extracted_sentences
+    
+    
+def makeSureThatLastCharIsPunc(text):
+    savedText = text
+    try:
+        punc = ['.', '!', '?','。']
+        lastCharWasPunk = False
+        
+        while not lastCharWasPunk:
+            if text[-1] and text[-1] not in punc :
+                text = text[:-1]
+            else :
+                lastCharWasPunk = True
+        
+        return text
+    except Exception:
+        return savedText
+    
+def createParagraphs(text):
+    listOfTokens_fr = ["Dans cet article","Aujourd'hui","De plus","Enfin","Par ailleurs","Si vous","En effet","Ainsi","En tant que"]
+    listOfTokens_en = ["Dans cet article","Aujourd'hui","De plus","Enfin","Par ailleurs","Si vous","En effet","Ainsi","En tant que"]
+    
+    listOfTokens = listOfTokens_en + listOfTokens_fr
+    
+    for token in listOfTokens:
+        text = text.replace(token, "\n" + token)
+    
+    listOfTokens2 = ["?"]
+    for token in listOfTokens2:
+        text = text.replace(token,  token + "\n")
+    
+    
+    listOfTokens = ["1.", "2.", "3.", "4.", "5.", "6.", "7.", "8.", "9.", "10.", "1 .", "2 .", "3 .", "4 .", "5 .", "6 .", "7 .", "8 ."]
+    for token in listOfTokens:
+        text = text.replace(token, "-")
+    
+    text = remove_newline_beginCharacters(text)
+    
+    return text
+
+# specific to wordpress 
+def extract_path_from_url(url):
+    start_index = url.find("/wp-content/uploads/")
+    if start_index != -1:
+        path = url[start_index:]
+        return path
+    else:
+        return None
+    
+def getMainSlugFromURL(url):
+    url = url.split("/")
+    url = url[-1]
+    url = url.split(".jpg")
+    url = url[0]
+    url = url.split(".png")
+    url = url[0]
+    return url
+
+
+# Used for chapter titles    
+def removeLastCharIfPeriod(text):
+    if text.endswith("."):
+        text = text[:-1]
+    return text
+
+def noCarriageReturnAtEnd(text):
+    while text.endswith("\n"):
+        text = text[:-1]
+    return text
+
+def sublimeParagraph(text):
+    try:
+        while text.endswidth(" "):
+            text = text[:-1]
+        text.replace(" .", ".")
+        text.replace(" , ", ", ")
+        text = text.replace(" ,", ",")
+        text = makeSureThatLastCharIsPunc(text)
+        return text
+    except Exception:
+        return text
+    
+# Used to save some so-so results from openAI text generation
+def makeAllTitleH2(text):
+    text = text.replace("< ", "<")
+    text = text.replace(" >", ">")
+    text = text.replace("\H1", "\h2")
+    text = text.replace("\H3", "\h2")
+    text = text.replace("\H4", "\h2")
+    text = text.replace("\H5", "\h2")
+    text = text.replace("H1", "h2")
+    text = text.replace("H3", "h2")
+    text = text.replace("H4", "h2")
+    text = text.replace("H5", "h2")
+    
+    text = text.replace("\h1", "\h2")
+    text = text.replace("\h3", "\h2")
+    text = text.replace("\h4", "\h2")
+    text = text.replace("\h5", "\h2")
+    text = text.replace("h1", "h2")
+    text = text.replace("h3", "h2")
+    text = text.replace("h4", "h2")
+    text = text.replace("h5", "h2")
+    
+    text = text.replace("&nbsp", " ")
+    
+    text = removeHtmlFormatting_inlineOnly(text)
+    return text
+
+
+
+
+
+# FIXME : Ces deux méthodes ne font-elles pas doublons ???
+
+def removeHtmlFormatting_inlineOnly(text):
+    text = text.replace("<em>", "")
+    text = text.replace("</em>", "")
+    text = text.replace("<br>", "")
+    text = text.replace("</br>", "")
+    text = text.replace("<br/>", "")
+    text = text.replace("<strong>", "")
+    text = text.replace("</strong>", "")
+    text = text.replace("<Strong>", "")
+    text = text.replace("</Strong>", "")
+    text = text.replace("<b>", "")
+    text = text.replace("</b>", "")
+    text = text.replace("<b/>", "")
+    return text
+
+def removeHtmlFormatting(text):
+    try:
+        soup = BeautifulSoup(text, features="html.parser")
+        text = soup.get_text()
+    except:
+        pass
+    
+    text = removeHtmlFormatting_inlineOnly(text)
+    return text
+    
+    
+    
+    
+    
+    
+    
+    
+def removeBlankBefore(text):
+    try:
+        # while text.startswidth(" ")  or not text[0].isalpha():
+        while text.startswidth(" "):
+            text = text[1:]
+        return text
+    except Exception:
+        return text
+    
+def removeFirstCharBlanc_and_ListFormatting(text):
+    
+    newText = ""
+    
+    lines = text.split('\n')
+    
+    for line in lines:
+        
+        if (len(line.strip()) < 2):
+            continue
+        
+        line = removeBlankBefore(line)
+
+        if (len(line) >= 2 and line[0].isalpha() and line[1] == ":" and line[2] == " "):
+            line = line[3:]
+        elif (len(line) >= 2 and line[0].isalpha() and line[1] == " " and line[2] == ":" and line[3] == " "):
+            line = line[4:]
+        elif (len(line) >= 2 and line[0].isalpha() and line[1] == ":" ):
+            line = line[2:]
+        elif (len(line) >= 2 and line[0].isalpha() and line[1] == " " and line[2] == ":"):
+            line = line[3:]
+            
+        newText += line + "\n"
+        
+    newText = newText[:-1]
+        
+    return newText
+    
+
+def create_meta_desc_from_desc(desc):
+    sentences_init = desc.split(".")
+    sentences_init.pop()  # Remove the empty string at the end of the split result
+    sentences = [sentence.lstrip() + "." for sentence in sentences_init]
+
+    min_length = 110
+    max_length = 160
+    combined_sentences = ""
+    last_sentence = ""
+
+    for sentence in sentences:
+        proposed_length = len(combined_sentences + sentence) + 1
+        if proposed_length > max_length:
+            last_sentence = sentence
+            break
+        combined_sentences += sentence + ' '
+
+    if last_sentence == "" and combined_sentences != "":
+        combined_sentences = combined_sentences[:-1]
+
+    if len(combined_sentences) < min_length:
+        if combined_sentences == "":
+            combined_sentences += last_sentence[:max_length - 5] + "..."
+        else:
+            combined_sentences += last_sentence[:max_length - len(combined_sentences) - 5] + "..."
+
+    return combined_sentences
+
+def is_only_whitespace(input_string):
+    return len(input_string.strip()) == 0  
+
+
+def replaceBeaconsInString(stringWithBeacons, tokens, cnt=0):
+    if type(tokens) != list:
+        tokens=[tokens]
+        
+    if cnt != 0:
+        strCnt = str(cnt)
+        tokens.insert(0, strCnt)
+
+    for valeur in tokens:
+        stringWithBeacons = stringWithBeacons.replace("$$$", valeur, 1)
+    
+    return stringWithBeacons
