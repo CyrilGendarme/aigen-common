@@ -4,12 +4,9 @@ langs = ["fr"]
 # For spiritual topics
 txtAuthorStyle = "You are a designer, meditation practitioner and a spiritual-thinker.You are also highly skilled in SEO writing and content optimization for the web. Take on a contemporary and energetic tone in your responses. Do not talk about yourself in the text."
 
-
 user = ""
 password = ""
 urls = ["https://foo/wp-json/wp/v2"]
-categoriesName = []
-categoriesId = []
 imageHolderUrl = ""
 baseUrl = ""
 lang = "en_US"
@@ -23,7 +20,6 @@ blogName = "INVITE"
 hasToTalkAboutBrand = False
 
 promptLang = "en"
-
 
 titlePrompt = 'Write a title for a blog post, between 45 and 60 characters long, on this theme: "$$$"'
 

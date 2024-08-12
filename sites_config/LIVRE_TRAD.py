@@ -12,9 +12,10 @@ lang_dict = {
     # "no": "Norwegian",
     # "ir": "Irish",
     # "fi": "Finnish",
-    "pl": "Polish",
+    # "pl": "Polish",
     # "ca" : "Catalan",
-    "lu": "Luxembourgish",
+    # "lu": "Luxembourgish",
+    
     ## CEUX - CI N ' ONT PAS DE CATEGORIE SUR AMAZON KDP
     # # "tk": "Turkish",
     # # "ru": "Russian",
@@ -29,6 +30,7 @@ lang_dict = {
     # # "bs": "Bosnian",
     # # "bu": "Bulgarian",
     # # "sl": "Slovak"
+    
     ## CEUX - CI DONNAIENT DE MAUVAIS RESULTATS
     # # "ar": "Arabic",
     # # "hi": "Hindi",
@@ -42,7 +44,6 @@ lang_dict = {
 }
 
 langs = list(lang_dict.keys())
-
 
 promptLang = "fr"
 

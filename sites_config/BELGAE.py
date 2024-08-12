@@ -6,9 +6,7 @@ urls = [
 ]
 langs = ["en", "fr", "nl", "de"]
 langs = ["fr", "nl", "de"]
-# categories  --> 39 = Belgium  -  37 = Trends & Lifestyle  -  38 = Look & Style
-categoriesName = ["Belgium", "Trends & Lifestyle", "Look & Style"]
-cateforiesId = [39, 37, 38]
+
 imageHolderUrl = "https://www.belgae.be/imageHolder/wp-json/wp/v2"
 baseUrl = "https://www.belgae.be/"
 
@@ -21,7 +19,6 @@ hasToTalkAboutBrand = True
 featuredProductHasOverlay = False
 
 promptLang = "en"
-
 
 # imageStyle = "belgian comics, comic-book, style. Ne représente pas de mots sur l'image."
 imageStyle = (

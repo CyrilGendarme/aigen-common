@@ -1,31 +1,36 @@
 # urls = ["https://www.belgae.be/fr/wp-json/wp/v2", "https://www.belgae.be/en/wp-json/wp/v2", "https://www.belgae.be/nl/wp-json/wp/v2", "https://www.belgae.be/de/wp-json/wp/v2"]
 urls = ["https://www.galleryminimalist.com/wp-json/wp/v2"]
 
-
-# langs = ['en', 'ko', 'lt', 'es', 'ru', 'lv', 'fr', 'ua', 'hu', 'de', 'tr', 'no', 'pt', 'za', 'pl', 'it', 'id', 'ro', 'nl', 'ct', 'sk', 'zh', 'da', 'fi', 'ja', 'hr', 'sv']
-
-# DONE FOR ALL
-# langs = ['en']
-
-# DONE FOR 3 FIRST
-# langs = [ 'ko', 'lt', 'es']
-# langs = ['lv', 'fr', 'hu', 'de', 'tr']
-
-# langs = [ 'no', 'pt', 'za', 'pl', 'it']
-langs = ["id", "ua", "ru", "sk", "ro", "nl"]
-# langs = [ 'ct', 'zh', 'da', 'fi', 'ja', 'hr', 'sv']
-
-
-# categories  --> 39 = Belgium  -  37 = Trends & Lifestyle  -  38 = Look & Style
-categoriesName = [
-    "Clothing",
-    "Decoration / Art",
-    "Furniture",
-    "Mindset",
-    "Self-care",
-    "Travel",
+langs = [
+    "en",
+    "ko",
+    "lt",
+    "es",
+    "ru",
+    "lv",
+    "fr",
+    "ua",
+    "hu",
+    "de",
+    "tr",
+    "no",
+    "pt",
+    "za",
+    "pl",
+    "it",
+    "id",
+    "ro",
+    "nl",
+    "ct",
+    "sk",
+    "zh",
+    "da",
+    "fi",
+    "ja",
+    "hr",
+    "sv",
 ]
-cateforiesId = [68, 66, 65, 70, 67, 69]
+
 imageHolderUrl = "https://www.galleryminimalist.com/imageHolder/wp-json/wp/v2"
 baseUrl = "https://www.galleryminimalist.com/"
 
@@ -40,13 +45,11 @@ featuredProductSlug = "/wp-content/uploads/sites/2/2023/10/overlay-3.jpg"
 
 promptLang = "en"
 
-
 # imageStyle = "belgian comics, comic-book, style. Ne représente pas de mots sur l'image."
 imageStyle = "Style :  minimal, minimalism, flat, illustration. The result must be an image, an illustration, a painting or a drawing. "
 # txtAuthorStyle = "You are a minimalist designer. You are also highly skilled in SEO writing and content optimization for the web. Take on an informative and energetic tone in your responses. Try to add factual facts and informtions. Do not talk about yourself in the text."
 txtAuthorStyle = "You are highly skilled in SEO writing and content optimization for the web. Take on an informative, positive and energetic tone in your responses. Try to add factual facts and informtions. Do not talk about yourself in the text."
 lang = "en-EN"  # used for languageTool api call : linkedList_textParts
-
 
 titlePrompt = 'Write a title for a blog post, between 45 and 60 characters long, on this theme: "$$$"'
 

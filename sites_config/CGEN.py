@@ -3,15 +3,7 @@ urls = [
     "https://www.cgen-web-developpement.com/en/wp-json/wp/v2",
 ]
 langs = ["en", "fr"]
-categoriesName = [
-    "App Dev",
-    "WordPress Dev",
-    "UI/UX",
-    "SEO",
-    "Copywriting",
-    "Good practices",
-]
-categoriesId = [14, 15, 16, 17, 18, 19]
+
 imageHolderUrl = "https://www.cgen-web-developpement.com//imageHolder/wp-json/wp/v2"
 baseUrl = "https://www.cgen-web-developpement.com/"
 
@@ -28,7 +20,6 @@ promptLang = "en"
 imageStyle = "Style : 3D Blended, 3D isometric."
 txtAuthorStyle = "You are highly skilled in SEO writing and content optimization for the web. Take on an informative, positive and energetic tone in your responses. Try to add factual facts and informtions. Do not talk about yourself in the text."
 lang = "en-EN"  # used for languageTool api call : linkedList_textParts
-
 
 titlePrompt = 'Write a title for a blog post, between 45 and 60 characters long, on this theme: "$$$"'
 
