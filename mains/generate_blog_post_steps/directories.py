@@ -9,14 +9,8 @@ import shutil
 import content_publishing.wordpress_mgmt as wordpress_mgmt
 import mains.mains_vars as mains_vars
 import sites_config.actual_config as actual_config
-
-# from content_creation.linkedList_textParts import *
 from content_creation.topic import aTopic
-
-# from content_publishing.shopify_mgmt import *
 from helpers.files_mgmt import *
-
-# from ui import *
 
 
 def doTasks():
@@ -57,94 +51,99 @@ def doTasks():
             pass
 
         if actual_config.isScheduled:
+            scheduled_steps_folder_exists = False
             try:
                 path2 = os.path.join(
                     actual_config.mainPath, str(cnt), "scheduled_steps"
                 )
                 os.mkdir(path2)
             except:
-                pass
+                scheduled_steps_folder_exists = True
 
-            try:
-                with open(
-                    os.path.join(
-                        actual_config.mainPath,
-                        str(cnt),
-                        "scheduled_steps",
-                        "1_chapters.txt",
-                    ),
-                    "x",
-                ) as f:
+            if not scheduled_steps_folder_exists:
+                try:
+                    with open(
+                        os.path.join(
+                            actual_config.mainPath,
+                            str(cnt),
+                            "scheduled_steps",
+                            "1_chapters.txt",
+                        ),
+                        "x",
+                    ) as f:
+                        pass
+                except:
                     pass
-            except:
-                pass
 
-            try:
-                with open(
-                    os.path.join(
-                        actual_config.mainPath,
-                        str(cnt),
-                        "scheduled_steps",
-                        "2_base_text.txt",
-                    ),
-                    "x",
-                ) as f:
+                try:
+                    with open(
+                        os.path.join(
+                            actual_config.mainPath,
+                            str(cnt),
+                            "scheduled_steps",
+                            "2_base_text.txt",
+                        ),
+                        "x",
+                    ) as f:
+                        pass
+                except:
                     pass
-            except:
-                pass
 
-            try:
-                with open(
-                    os.path.join(
-                        actual_config.mainPath,
-                        str(cnt),
-                        "scheduled_steps",
-                        "3_translations.txt",
-                    ),
-                    "x",
-                ) as f:
+                try:
+                    with open(
+                        os.path.join(
+                            actual_config.mainPath,
+                            str(cnt),
+                            "scheduled_steps",
+                            "3_translations.txt",
+                        ),
+                        "x",
+                    ) as f:
+                        pass
+                except:
                     pass
-            except:
-                pass
 
-            try:
-                with open(
-                    os.path.join(
-                        actual_config.mainPath,
-                        str(cnt),
-                        "scheduled_steps",
-                        "4_vignette",
-                    ),
-                    "x",
-                ) as f:
+                try:
+                    with open(
+                        os.path.join(
+                            actual_config.mainPath,
+                            str(cnt),
+                            "scheduled_steps",
+                            "4_vignette",
+                        ),
+                        "x",
+                    ) as f:
+                        pass
+                except:
                     pass
-            except:
-                pass
 
-            try:
-                with open(
-                    os.path.join(
-                        actual_config.mainPath, str(cnt), "scheduled_steps", "5_images"
-                    ),
-                    "x",
-                ) as f:
+                try:
+                    with open(
+                        os.path.join(
+                            actual_config.mainPath,
+                            str(cnt),
+                            "scheduled_steps",
+                            "5_images",
+                        ),
+                        "x",
+                    ) as f:
+                        pass
+                except:
                     pass
-            except:
-                pass
 
-            try:
-                with open(
-                    os.path.join(
-                        actual_config.mainPath,
-                        str(cnt),
-                        "scheduled_steps",
-                        "6_outboundLinks",
-                    ),
-                    "x",
-                ) as f:
+                try:
+                    with open(
+                        os.path.join(
+                            actual_config.mainPath,
+                            str(cnt),
+                            "scheduled_steps",
+                            "6_outboundLinks",
+                        ),
+                        "x",
+                    ) as f:
+                        pass
+                except:
                     pass
-            except:
-                pass
         try:
             path2 = os.path.join(actual_config.mainPath, str(cnt), "mainImage")
             os.mkdir(path2)
