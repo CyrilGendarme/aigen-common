@@ -64,7 +64,7 @@ def doTasks():
                 os.mkdir(path2)
             except:
                 pass
-            
+
             try:
                 with open(
                     os.path.join(
@@ -192,7 +192,7 @@ def doTasks():
 
         try:
             chaptersStaticFile = os.path.join(
-                actual_config.mainPath, +str(cnt), "chapters.txt"
+                actual_config.mainPath, str(cnt), "chapters.txt"
             )
 
             with open(chaptersStaticFile, "x") as f:
