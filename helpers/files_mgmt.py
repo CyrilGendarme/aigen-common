@@ -1,6 +1,8 @@
 import os
 import sys
 
+from helpers.debugging import log_error
+
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
 sys.path.insert(1, baseApp_dir)
@@ -116,8 +118,10 @@ def is_step_achieved(directory, integer):
     for filename in os.listdir(directory):
         # Check if the file name matches the pattern
         if pattern.match(filename):
+            log_error(f"step nb{integer} not achieved")
             return False
 
+    log_error(f"step nb{integer} achieved")
     return True
 
 
@@ -126,51 +130,6 @@ def are_all_steps_achieved(directory):
     for file in os.listdir(directory):
         return False
     return True
-
-
-def update_step_achievement(directory, integer):
-    # The goal here is to add '_' at the end of a step .txt (ex: foo.txt -> foo_.txt)
-    if not os.path.exists(directory):
-        print(f"Directory '{directory}' does not exist.")
-        return
-
-    pattern = re.compile(rf"^{integer}.*\.txt$")
-    exclude_pattern = re.compile(rf"^{integer}.*_\.txt$")
-
-    for filename in os.listdir(directory):
-        # Check if the file name matches the pattern and does not match the exclude pattern
-        if pattern.match(filename) and not exclude_pattern.match(filename):
-            # Create the new file name
-            base_name = os.path.splitext(filename)[0]
-            new_filename = f"{base_name}_"
-
-            # Full path of the original and new files
-            original_file_path = os.path.join(directory, filename)
-            new_file_path = os.path.join(directory, new_filename)
-
-            # Rename the file
-            os.rename(original_file_path, new_file_path)
-            # print(f"Renamed '{original_file_path}' to '{new_file_path}'")
-
-
-def step_has_been_done_recently(directory, integer):
-    # The goal here is to check if a step .txt file ends with "_.txt"
-    if not os.path.exists(directory):
-        print(f"Directory '{directory}' does not exist.")
-        return True  # return True bring the more secured / less error-source scenario
-
-    pattern = re.compile(rf"^{integer}.*\.txt$")
-
-    for filename in os.listdir(directory):
-        # Check if the file name matches the pattern and does not match the exclude pattern
-        if pattern.match(filename):
-            # Create the new file name
-            base_name = os.path.splitext(filename)[0]
-
-            if base_name[:-1] == "_":
-                return True
-
-    return False
 
 
 def all_steps_achieved(directory):
