@@ -69,12 +69,27 @@ def thread_traductionThenAddToGoodLinkedList(
         case = "p"
 
     # create the outbound links section - ok if not working everytime
-    # if (case=="1" and mains_vars.bookDoc == None and openAI_config.blogName != "INVITE"):
-    #     try:
-    #         getgoogle_results(text, lang, cnt)
-    #     except:
-    #         log_error("error in getgoogle_results for " + lang, 3, 0)
-    #         pass
+    # check the number of outbound links already created
+    pathOutboundLinks = os.path.join(
+        actual_config.mainPath, str(cnt), "outboundLinks_" + lang + ".txt"
+    )
+    if os.path.exists(pathOutboundLinks):
+        with open(pathOutboundLinks, "r") as file:
+            line_count = sum(1 for line in file)
+    else:
+        line_count = 0
+    # multiple conditions: no content yet, not a book or specific blogs/websites
+    if (
+        line_count != 0
+        and case == "1"
+        and mains_vars.bookDoc == None
+        and openAI_config.blogName != "INVITE"
+    ):
+        try:
+            getgoogle_results(text, lang, cnt)
+        except:
+            log_error("error in getgoogle_results for " + lang, 3, 0)
+            pass
 
     if mains_vars.bookDoc != None:
         debugCntTradTasks_minus()
