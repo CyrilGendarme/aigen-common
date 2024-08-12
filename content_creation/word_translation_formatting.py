@@ -6,8 +6,10 @@ from docx.shared import Inches
 
 from content_creation.openAI.openAI_text import *
 
-mainPath = "C:\\Users\\cyril\\Desktop\\livres\\EN COURS\\AI translated\\"
-imagePath = "C:\\Users\\cyril\\Desktop\\livres\\EN COURS\\AI translated\\images\\"
+from mains.mains_vars import appContentDir, pathToBoodDir
+
+mainPath = pathToBoodDir
+imagePath = os.path.join(pathToBoodDir, "images")
 
 tousDroitsReserves_dict = {
     "en": "All rights reserved",

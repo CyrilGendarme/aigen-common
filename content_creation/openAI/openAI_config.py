@@ -1,10 +1,12 @@
-import sys
+import sys, os
+
+current_dir = os.path.dirname(os.path.realpath(__file__))
+baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
+sys.path.insert(1, baseApp_dir)
 
 import openai
 
-from helpers.debugging import log_error
-
-sys.path.insert(1, "C:\Programmation\projets\BlogArticleAiGen")
+from mains.mains_vars import appContentDir
 
 
 # Configure API Key with value read from locally-stored file
@@ -13,7 +15,7 @@ openai.api_key = ""
 
 def readConfigFile():
     with open(
-        "C:\\Users\\cyril\Desktop\\articles de blog\\AiGen\\_config.txt", "r"
+        os.path.join(appContentDir, "_config.txt"), "r"
     ) as file:
         config_data = file.readlines()
     for line in config_data:

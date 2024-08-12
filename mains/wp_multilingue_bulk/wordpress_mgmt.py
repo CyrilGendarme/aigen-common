@@ -8,7 +8,9 @@ from content_creation.topic import *
 from helpers.files_mgmt import *
 from helpers.strings_magnifier import *
 
-sys.path.insert(1, "C:\Programmation\projets\BlogArticleAiGen")
+current_dir = os.path.dirname(os.path.realpath(__file__))
+baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
+sys.path.insert(1, baseApp_dir)
 from unidecode import unidecode
 
 from content_creation.openAI.openAI_text import *

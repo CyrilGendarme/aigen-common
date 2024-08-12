@@ -1,5 +1,9 @@
-import os
-import sys
+import sys, os
+
+current_dir = os.path.dirname(os.path.realpath(__file__))
+baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
+sys.path.insert(1, baseApp_dir)
+
 import urllib.request
 from threading import Thread
 
@@ -13,7 +17,6 @@ from content_publishing.shopify_mgmt import addImageAsAsset_and_getPublicURL
 from content_publishing.wordpress_mgmt import cgenWp_publishImageAndGetUrlSlug
 from helpers.files_mgmt import *
 
-sys.path.insert(1, "C:\Programmation\projets\BlogArticleAiGen")
 from helpers.debugging import *
 from helpers.strings_magnifier import *
 from sites_config.actual_config import *

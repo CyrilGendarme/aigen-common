@@ -1,6 +1,8 @@
 import sys
 
-sys.path.insert(1, "C:\Programmation\projets\BlogArticleAiGen")
+current_dir = os.path.dirname(os.path.realpath(__file__))
+baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
+sys.path.insert(1, baseApp_dir)
 import mains.generate_blog_post_steps.chose_website as chose_website
 import mains.generate_blog_post_steps.create_content as create_content
 import mains.mains_vars as mains_vars

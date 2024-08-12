@@ -1,8 +1,12 @@
-import base64
-import os
-import sys
+import sys, os
+
+current_dir = os.path.dirname(os.path.realpath(__file__))
+baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
+sys.path.insert(1, baseApp_dir)
+
 from tempfile import NamedTemporaryFile
 
+import base64
 import requests
 from bs4 import BeautifulSoup
 
@@ -11,7 +15,6 @@ from content_creation.topic import *
 from helpers.files_mgmt import *
 from helpers.strings_magnifier import *
 
-sys.path.insert(1, "C:\Programmation\projets\BlogArticleAiGen")
 from unidecode import unidecode
 
 from content_creation.openAI.openAI_text import *

@@ -5,14 +5,15 @@ from docx.enum.text import WD_BREAK
 from docx.shared import Inches
 
 from content_creation.openAI.openAI_text import *
+from mains.mains_vars import appContentDir
 
 ################################################################
 # Deprecated : all that logic is now in
 # content_creation/word_translation_formatting.py
 ################################################################
 
-basePath = "C:\\Users\\cyril\\Desktop\\temp\\books\\"
-imagePath = "C:\\Users\\cyril\\Desktop\\temp\\books\\images\\"
+basePath = ""
+imagePath = ""
 lang = "se"
 
 contentDocx = ""

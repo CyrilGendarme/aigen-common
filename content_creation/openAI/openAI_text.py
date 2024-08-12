@@ -1,12 +1,15 @@
-import os
+import sys, os
+
+current_dir = os.path.dirname(os.path.realpath(__file__))
+baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
+sys.path.insert(1, baseApp_dir)
+
 import random
-import sys
 
 import openai
 
 import mains.mains_vars as mains_vars
 
-sys.path.insert(1, "C:\Programmation\projets\BlogArticleAiGen")
 import content_creation.openAI.openAI_config as openAI_config
 from helpers.debugging import *
 from helpers.langs_dictionnaries import *

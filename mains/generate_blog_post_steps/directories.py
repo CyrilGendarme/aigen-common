@@ -1,7 +1,9 @@
 import os
 import sys
 
-sys.path.insert(1, "C:\Programmation\projets\BlogArticleAiGen")
+current_dir = os.path.dirname(os.path.realpath(__file__))
+baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
+sys.path.insert(1, baseApp_dir)
 import shutil
 
 import content_publishing.wordpress_mgmt as wordpress_mgmt

@@ -3,6 +3,7 @@ import docx
 import content_creation.openAI.openAI_config as openAI_config
 import content_publishing.wordpress_mgmt as wordpress_mgmt
 import mains.mains_vars as mains_vars
+from mains.mains_vars import appContentDir
 import sites_config.BELGAE as BELGAE
 import sites_config.CGEN as CGEN
 import sites_config.INVITE as INVITE
@@ -35,9 +36,7 @@ def doTasks(website):
         mains_vars.hasToTalkAboutBrand = LPDB.hasToTalkAboutBrand
 
     elif website == "BELGAE":
-        pathToConfigFile = (
-            "C:\\Users\\cyril\Desktop\\articles de blog\\AiGen\\BELGAE\\_config.txt"
-        )
+        pathToConfigFile = os.path.join(appContentDir, "BELGAE", "_config.txt")
         openAI_config.imageStyle = BELGAE.imageStyle
         openAI_config.txtAuthorStyle = BELGAE.txtAuthorStyle
         openAI_config.lang = BELGAE.lang
@@ -63,9 +62,7 @@ def doTasks(website):
         mains_vars.promptLang = BELGAE.promptLang
 
     elif website == "CGEN":
-        pathToConfigFile = (
-            "C:\\Users\\cyril\Desktop\\articles de blog\\AiGen\\CGEN\\_config.txt"
-        )
+        pathToConfigFile = os.path.join(appContentDir, "CGEN", "_config.txt")
         openAI_config.imageStyle = CGEN.imageStyle
         openAI_config.txtAuthorStyle = CGEN.txtAuthorStyle
         openAI_config.lang = CGEN.lang
@@ -91,9 +88,7 @@ def doTasks(website):
         mains_vars.promptLang = CGEN.promptLang
 
     elif website == "MINIMAL":
-        pathToConfigFile = (
-            "C:\\Users\\cyril\Desktop\\articles de blog\\AiGen\\MINIMAL\\_config.txt"
-        )
+        pathToConfigFile = os.path.join(appContentDir, "MINIMAL", "_config.txt")
         openAI_config.imageStyle = MINIMAL.imageStyle
         openAI_config.txtAuthorStyle = MINIMAL.txtAuthorStyle
         openAI_config.lang = MINIMAL.lang
@@ -150,7 +145,7 @@ def doTasks(website):
     elif website == "LIVRE TRAD":
         # Find the first .docx file in the book src dir
 
-        directory_path = mains_vars.pathToBoodDir + "src\\"
+        directory_path = os.path.join(mains_vars.pathToBoodDir, "src")
         files_in_directory = os.listdir(directory_path)
         docx_file = None
         for file in files_in_directory:

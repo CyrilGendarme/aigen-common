@@ -1,7 +1,9 @@
-import os
-import sys
+import sys,os
 
-sys.path.insert(1, "C:\Programmation\projets\BlogArticleAiGen")
+current_dir = os.path.dirname(os.path.realpath(__file__))
+baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
+sys.path.insert(1, baseApp_dir)
+
 import base64
 import json
 import shutil
@@ -21,6 +23,8 @@ from helpers.files_mgmt import *
 from helpers.images_mgmt import *
 from helpers.langs_dictionnaries import *
 from helpers.strings_magnifier import *
+
+from mains.mains_vars import appContentDir
 
 # Configure with values read from locally-stored file
 API_KEY = ""
@@ -47,7 +51,7 @@ def readConfigFile():
     global assetsApiUrl
     global BLOG_ID
     with open(
-        "C:\\Users\\cyril\Desktop\\articles de blog\\AiGen\\_config.txt", "r"
+        os.path.join(appContentDir, "_config.txt"), "r"
     ) as file:
         config_data = file.readlines()
     for line in config_data:

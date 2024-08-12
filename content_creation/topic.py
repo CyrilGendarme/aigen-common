@@ -1,5 +1,9 @@
-import os
-import sys
+import sys, os
+
+current_dir = os.path.dirname(os.path.realpath(__file__))
+baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
+sys.path.insert(1, baseApp_dir)
+
 from threading import Thread
 
 from content_creation.linkedList_textParts import *
@@ -7,7 +11,6 @@ from content_creation.topic import *
 from content_publishing.shopify_mgmt import *
 from helpers.files_mgmt import *
 
-sys.path.insert(1, "C:\Programmation\projets\BlogArticleAiGen")
 import content_creation.openAI.openAI_config as openAI_config
 import content_publishing.wordpress_mgmt as wordpress_mgmt
 import mains.mains_vars as mains_vars
