@@ -55,7 +55,7 @@ def thread_function_createParagraphs(paragraph, h2, valNodeCnt, aTopic):
     aTopic.launchTextNode(paragraph + "\n", "p", valNodeCnt)
 
 
-def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, cnt):
+def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
 
     testPassed = False
     wordDocPath = actual_config.mainPath + topicTitle + ".docx"
@@ -68,13 +68,13 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, cnt):
         hasToRegenerate = True
         
     elif is_step_achieved(
-            os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
+            os.path.join(actual_config.mainPath, str(topicCnt), "scheduled_steps"),
             2,  # step 2 = main content generatipn
         ):
         hasToRegenerate = False
         
     elif step_has_been_done_recently(
-            os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
+            os.path.join(actual_config.mainPath, str(topicCnt), "scheduled_steps"),
             2,  # step 2 = main content generatipn
         ) :
         hasToRegenerate = False
@@ -141,7 +141,7 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, cnt):
             # FIXME : carefull, not sure of the logic (idea : at this point, for a scheduled, I just want main txt generation)
             if actual_config.isScheduled:
                 update_step_achievement(
-                    os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
+                    os.path.join(actual_config.mainPath, str(topicCnt), "scheduled_steps"),
                     2,  # step 2 = main content generatipn
                 )
                 return
@@ -267,6 +267,17 @@ def doTasks():
         )
         mains_vars.contentThreads.append(thread)
         thread.start()
+        
+        # We launch main (=english) text, then we launch translations
+        thread = Thread(
+            target=thread_tasks_whole_post_content, args=(topic, _topic, chaptersList, cnt)
+        )
+        imageCnt += 1
+        thread.name = _topic
+        # listOfLocalThreads.append(thread)
+        mains_vars.contentThreads.append(thread)
+        thread.start()
+        time.sleep(0.1)
 
         # We launch images and main content text generation
         if mains_vars.hasImages == True:
@@ -279,16 +290,7 @@ def doTasks():
                 mains_vars.contentThreads.append(thread)
                 thread.start()
                 time.sleep(0.2)
-
-        thread = Thread(
-            target=thread_tasks_whole_post_content, args=(topic, _topic, chaptersList, cnt)
-        )
         imageCnt += 1
-        thread.name = _topic
-        # listOfLocalThreads.append(thread)
-        mains_vars.contentThreads.append(thread)
-        thread.start()
-        time.sleep(0.1)
 
     # some time to be sure that all quick jobs needed before launching API call threads are achieved before waiting for them to be finished
     time.sleep(5)
