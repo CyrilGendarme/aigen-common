@@ -46,5 +46,3 @@ lang_dict = {
 langs = list(lang_dict.keys())
 
 promptLang = "fr"
-
-lang = "fr-FR"  # used for languageTool api call : linkedList_textParts

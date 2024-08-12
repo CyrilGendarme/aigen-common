@@ -26,7 +26,6 @@ imageStyle = (
 )
 # txtAuthorStyle = "You are an artist, designer, and clothing creator. You are also highly skilled in SEO writing and content optimization for the web. Take on a contemporary, young, artistic, and energetic tone in your responses. Do not talk about yourself in the text."
 txtAuthorStyle = "You are highly skilled in SEO writing and content optimization for the web. Take on an informative, positive and artistic tone in your responses. Try to add factual facts and informations. Do not talk about yourself in the text."
-lang = "en-EN"  # used for languageTool api call : linkedList_textParts
 
 
 titlePrompt = 'Write a title for a blog post, between 45 and 60 characters long, on this theme: "$$$"'

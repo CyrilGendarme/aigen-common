@@ -19,7 +19,6 @@ promptLang = "en"
 
 imageStyle = "Style : 3D Blended, 3D isometric."
 txtAuthorStyle = "You are highly skilled in SEO writing and content optimization for the web. Take on an informative, positive and energetic tone in your responses. Try to add factual facts and informtions. Do not talk about yourself in the text."
-lang = "en-EN"  # used for languageTool api call : linkedList_textParts
 
 titlePrompt = 'Write a title for a blog post, between 45 and 60 characters long, on this theme: "$$$"'
 

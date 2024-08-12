@@ -27,4 +27,4 @@ Still, you can reach me to chat privately about dev, prompt engineering or any t
 ## Techs implied
 
 Multi-threaded Python desktop application
-OpenAI, LanguageTool, WordPress and Shopify API's are interfaces
+OpenAI, WordPress and Shopify API's are interfaces

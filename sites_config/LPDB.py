@@ -1,6 +1,5 @@
 imageStyle = "Style : oil painting. "
 txtAuthorStyle = "Tu es un voyant spécialiste en ésotérisme, en spiritualité et en énergies. Tu es aussi un expert en rédaction SEO. Prends un ton informative, énergique et positif dans tes réponses. Ne parle pas de toi dans le texte. "
-lang = "fr-FR"  # used for languageTool api call : linkedList_textParts
 titlePrompt = 'Trouve un titre pour un article de blog, d\'une longueur entre 45 et 60 charactères et sur ce thème : "$$$"'
 introPrompt = 'Écris une introduction d\'environ $$$ mots pour un article sur ce thème : "$$$". Critères : le texte ne doit pas dépasser 75 mots.\nDivisez le texte en paragraphes de 10 à 30 mots.'
 chapterPrompt = "Trouve $$$ sous-titres pour un article de blog sur ce thème : $$$. Chaque sous-titre doit recouvrir un sujet spécifique et différent des autres sémantiquement. Chaque sous-titre doit faire maximum 55 charactères. Le résultat doit être en Français."
