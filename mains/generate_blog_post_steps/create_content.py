@@ -142,8 +142,6 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
     ):
         return
 
-    print("step 2 has been validated")
-
     # Delegate then translation task to a Topic obj
     contentCnt = 0
     nodeCnt = 3  # start at two because Title, intro and TOC have already been added
@@ -298,14 +296,8 @@ def doTasks():
         topic = mains_vars.topic_list[cnt]
         cnt += 1
 
-        if not all_steps_achieved(
-            os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps")
-        ):
-            continue
-
         cntLang = 0
         for lang in wordpress_mgmt.langs:
-
             while not (topic.linked_list_ListLangs[cntLang].allShitDone):
                 topic.linked_list_ListLangs[cntLang].removeAllRemovableNodes()
                 time.sleep(0.2)

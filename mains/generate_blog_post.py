@@ -33,21 +33,22 @@ for website in websites:
         directories.doTasks()
 
         if not noTopicHaveStaticChapters:
-            if (not actual_config.isScheduled):
+            if not actual_config.isScheduled:
                 createBlockingPopUp_static_chapters()
             if mains_vars.hasCollectionImage and not actual_config.isScheduled:
                 createBlockingPopUp_willHaveCollectionImages()
 
         create_content.doTasks()
 
-        if (not actual_config.isScheduled):
+        if not actual_config.isScheduled:
             createBlockingPopUp(
                 "FILE(S) READY  -->",
                 "1) Relire les textes\n2) ajouter les images de la vignette\n3) ajouter les id produits\n4) ajouter les outbound links",
             )
+
         publish_post.doTasks()
 
-        if (not actual_config.isScheduled):
+        if not actual_config.isScheduled:
             createBlockingPopUp_finished(
                 "FINI !",
                 "Il reste à : \n1) Mettre majuscules au titre\n2) Virer les paragraphes foirées \n3) Checker outbound links\n4) Ajouter les listes\n\n\n Ne clic que si tout est ok !",

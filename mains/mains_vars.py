@@ -1,8 +1,10 @@
 import threading
 import time
 
-appContentDir = "/home/gendarmc/Documents/AiGen/"
-pathToBookDir = "/home/gendarmc/Documents/livres/EN COURS/AI translated/"
+# appContentDir = "/home/gendarmc/Documents/AiGen/"
+# pathToBookDir = "/home/gendarmc/Documents/livres/EN COURS/AI translated/"
+appContentDir = "C:/Users/User/Desktop/articles de blog/AiGen"
+pathToBookDir = "C:/Users/User/Desktop/Livres/EN COURS/AI translated"
 
 chaptersList_list = []
 topic_list = []
