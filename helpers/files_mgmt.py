@@ -99,34 +99,32 @@ def file_exists(folder, filename):
     return os.path.exists(file_path)
 
 
+
 def is_step_achieved(directory, integer):
     if not os.path.exists(directory):
         print(f"Directory '{directory}' does not exist.")
         return False
+   
+    # Basically, a step is considered achieved its associated .txt file has been removed.
+    pattern = re.compile(rf"^{integer}.*\.txt$")
     
-    # Pattern to match files starting with the integer and ending with '_.txt'
-    pattern = re.compile(rf"^{integer}.*_\.txt$")
-    
-    # Iterate through files in the directory
     for filename in os.listdir(directory):
         # Check if the file name matches the pattern
         if pattern.match(filename):
-            return True
+            return False
         
-    return False
+    return True
 
 
 def update_step_achievement(directory, integer):
-    # Check if the directory exists
+    # The goal here is to add '_' at the end of a step .txt (ex: foo.txt -> foo_.txt)
     if not os.path.exists(directory):
         print(f"Directory '{directory}' does not exist.")
         return
     
-    # Pattern to match files starting with the integer
     pattern = re.compile(rf"^{integer}.*\.txt$")
     exclude_pattern = re.compile(rf"^{integer}.*_\.txt$")
     
-    # Iterate through files in the directory
     for filename in os.listdir(directory):
         # Check if the file name matches the pattern and does not match the exclude pattern
         if pattern.match(filename) and not exclude_pattern.match(filename):
