@@ -5,6 +5,8 @@ baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
 sys.path.insert(1, baseApp_dir)
 
 from docx import Document
+import shutil
+import re
 
 import sites_config.actual_config as actual_config
 from sites_config.actual_config import *
@@ -43,3 +45,102 @@ def generateTempWord(h2_list, paragraph_list, topicTitle, aTopic, wordDocPath):
     doc.save(wordDocPath)
 
     return doc
+
+
+def copy_directory_recursive(src, dst):
+    # Check if the source directory exists
+    if not os.path.exists(src):
+        print(f"Source directory '{src}' does not exist.")
+        return
+    
+    # Check if the destination directory exists, create it if not
+    if not os.path.exists(dst):
+        os.makedirs(dst)
+    
+    # Copy the contents of the source directory to the destination directory
+    for item in os.listdir(src):
+        s = os.path.join(src, item)
+        d = os.path.join(dst, item)
+        if os.path.isdir(s):
+            shutil.copytree(s, d, dirs_exist_ok=True)
+        else:
+            shutil.copy2(s, d)
+            
+            
+def remove_directory_contents(directory):
+    # Check if the directory exists
+    if not os.path.exists(directory):
+        print(f"directory '{directory}' does not exist.")
+        return
+    
+    # Remove all the contents of the directory
+    for item in os.listdir(directory):
+        item_path = os.path.join(directory, item)
+        if os.path.isdir(item_path):
+            shutil.rmtree(item_path)
+        else:
+            os.remove(item_path)
+            
+            
+def list_first_level_directories(directory):
+    # Check if the directory exists
+    if not os.path.exists(directory):
+        print(f"Directory '{directory}' does not exist.")
+        return []
+    
+    # List first-level elements and filter only directories
+    directories = [name for name in os.listdir(directory) if os.path.isdir(os.path.join(directory, name))]
+    
+    return directories
+
+
+def file_exists(folder, filename):
+    file_path = os.path.join(folder, filename)
+    return os.path.exists(file_path)
+
+
+def is_step_achieved(directory, integer):
+    if not os.path.exists(directory):
+        print(f"Directory '{directory}' does not exist.")
+        return False
+    
+    # Pattern to match files starting with the integer and ending with '_.txt'
+    pattern = re.compile(rf"^{integer}.*_\.txt$")
+    
+    # Iterate through files in the directory
+    for filename in os.listdir(directory):
+        # Check if the file name matches the pattern
+        if pattern.match(filename):
+            return True
+        
+    return False
+
+
+def update_step_achievement(directory, integer):
+    # Check if the directory exists
+    if not os.path.exists(directory):
+        print(f"Directory '{directory}' does not exist.")
+        return
+    
+    # Pattern to match files starting with the integer
+    pattern = re.compile(rf"^{integer}.*\.txt$")
+    exclude_pattern = re.compile(rf"^{integer}.*_\.txt$")
+    
+    # Iterate through files in the directory
+    for filename in os.listdir(directory):
+        # Check if the file name matches the pattern and does not match the exclude pattern
+        if pattern.match(filename) and not exclude_pattern.match(filename):
+            # Create the new file name
+            base_name = os.path.splitext(filename)[0]
+            new_filename = f"{base_name}_.txt"
+            
+            # Full path of the original and new files
+            original_file_path = os.path.join(directory, filename)
+            new_file_path = os.path.join(directory, new_filename)
+            
+            # Rename the file
+            os.rename(original_file_path, new_file_path)
+            print(f"Renamed '{original_file_path}' to '{new_file_path}'")
+    
+    
+    
