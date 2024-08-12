@@ -145,13 +145,6 @@ def doTasks():
                     pass
             except:
                 pass
-
-        try:
-            path2 = os.path.join(actual_config.mainPath, str(cnt), "mainImage")
-            os.mkdir(path2)
-        except:
-            pass
-
         try:
             path2 = os.path.join(actual_config.mainPath, str(cnt), "mainImage")
             os.mkdir(path2)
