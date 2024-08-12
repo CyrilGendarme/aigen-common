@@ -14,9 +14,6 @@ import sites_config.actual_config as actual_config
 from helpers.files_mgmt import *
 from ui import *
 
-hasCollectionImage = False
-
-
 websites = ["INVITE", "LPDB", "BELGAE", "INVESTSENSEI", "CGEN", "MINIMAL"]
 
 for website in websites:
@@ -36,22 +33,25 @@ for website in websites:
         directories.doTasks()
 
         if not noTopicHaveStaticChapters:
-            createBlockingPopUp_static_chapters()
-            if mains_vars.hasCollectionImage:
+            if (not actual_config.isScheduled):
+                createBlockingPopUp_static_chapters()
+            if mains_vars.hasCollectionImage and not actual_config.isScheduled:
                 createBlockingPopUp_willHaveCollectionImages()
 
         create_content.doTasks()
 
-        createBlockingPopUp(
-            "FILE(S) READY  -->",
-            "1) Relire les textes\n2) ajouter les images de la vignette\n3) ajouter les id produits\n4) ajouter les outbound links",
-        )
+        if (not actual_config.isScheduled):
+            createBlockingPopUp(
+                "FILE(S) READY  -->",
+                "1) Relire les textes\n2) ajouter les images de la vignette\n3) ajouter les id produits\n4) ajouter les outbound links",
+            )
         publish_post.doTasks()
 
-        createBlockingPopUp_finished(
-            "FINI !",
-            "Il reste à : \n1) Mettre majuscules au titre\n2) Virer les paragraphes foirées \n3) Checker outbound links\n4) Ajouter les listes\n\n\n Ne clic que si tout est ok !",
-        )
+        if (not actual_config.isScheduled):
+            createBlockingPopUp_finished(
+                "FINI !",
+                "Il reste à : \n1) Mettre majuscules au titre\n2) Virer les paragraphes foirées \n3) Checker outbound links\n4) Ajouter les listes\n\n\n Ne clic que si tout est ok !",
+            )
 
     else:
         print("NOTHING FOR WEBSITE : " + website + "\n")
