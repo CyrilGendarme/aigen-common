@@ -13,6 +13,7 @@ imagesCollectionPath = ""
 themeTxtFile = ""
 productsListTxtFile = ""
 productsDoc = ""
+isScheduled = False
 
 # FIXME : for now, osef. To manage when needed
 productsListTxtFile = "C:\\Users\\cyril\\Desktop\\produits\\AIGEN list.txt"
@@ -22,12 +23,14 @@ site = ""
 livresPath = pathToBookDir
 
 
-def setPaths(website):
+def setPaths(website, _isScheduled=False):
     global mainPath
     global imagesCollectionPath
     global themeTxtFile
     global site
-
+    global isScheduled
+        
+    isScheduled = _isScheduled
     site = website
     mainPath = os.path.join(baseApp_dir, website)
     imagesCollectionPath = os.path.join(mainPath, "imagesCollection")
