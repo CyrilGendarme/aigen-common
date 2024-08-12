@@ -1,9 +1,15 @@
+
+- remove all popups (ui.py)
+
+- split image uploading and generation
 - correct use of all_steps_achieved
 - set use of step 6 (outbound links)
 - checker all steps mgmt without creating any actual content (todo on a specific branch)
 - reset outbound links generation
 - try for a minimal post on 2 languages, step by step
 - same test as before, but run through script launch with task Scheduler
+- replace all print bu log_error()
 - set up of a cloud shared folder
+- change model used for latest, and do validation check
 
 - others ?

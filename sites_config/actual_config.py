@@ -10,7 +10,7 @@ from mains.mains_vars import appContentDir, pathToBookDir
 ########## Config vars ##########
 
 noTopicHaveStaticChapters = False
-isScheduled = False
+isScheduled = True
 
 
 mainPath = ""

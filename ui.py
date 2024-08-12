@@ -1,4 +1,5 @@
-import sys, os
+import os
+import sys
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
