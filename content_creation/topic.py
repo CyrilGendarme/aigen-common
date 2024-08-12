@@ -68,6 +68,16 @@ def thread_traductionThenAddToGoodLinkedList(
         text = removeFirstCharBlanc_and_ListFormatting(text)
         case = "p"
 
+    if mains_vars.bookDoc != None:
+        debugCntTradTasks_minus()
+
+    # text = removeUndeziredHtmlFormatting(text)
+
+    new_node = Node(nodeCnt, text, linked_list, case)
+    linked_list.addNode(new_node)
+
+
+def thread_outboundLinks(lang, title, cnt):
     # create the outbound links section - ok if not working everytime
     # check the number of outbound links already created
     pathOutboundLinks = os.path.join(
@@ -81,23 +91,14 @@ def thread_traductionThenAddToGoodLinkedList(
     # multiple conditions: no content yet, not a book or specific blogs/websites
     if (
         line_count != 0
-        and case == "1"
         and mains_vars.bookDoc == None
         and openAI_config.blogName != "INVITE"
     ):
         try:
-            getgoogle_results(text, lang, cnt)
+            getgoogle_results(title, lang, cnt)
         except:
             log_error("error in getgoogle_results for " + lang, 3, 0)
             pass
-
-    if mains_vars.bookDoc != None:
-        debugCntTradTasks_minus()
-
-    # text = removeUndeziredHtmlFormatting(text)
-
-    new_node = Node(nodeCnt, text, linked_list, case)
-    linked_list.addNode(new_node)
 
 
 class aTopic:
@@ -134,18 +135,10 @@ class aTopic:
 
         cntLinkedList = 0
         for lang in wordpress_mgmt.langs:
+            # Check if the docx file doesn't exist or is empty -> if so, create it with translation
             wordDocPath = os.path.join(
                 actual_config.mainPath, str(self.cnt), getLangLonger(lang) + ".docx"
             )
-
-            # doc = docx.Document(wordDocPath)
-            # content_length = len(
-            #     " ".join([paragraph.text for paragraph in doc.paragraphs])
-            # )
-            # print("content_length: ", content_length)
-            # os._exit(1)
-
-            # if not os.path.exists(wordDocPath):
             if (
                 not os.path.exists(wordDocPath)
                 or len(
@@ -166,6 +159,22 @@ class aTopic:
                         text,
                         self.linked_list_ListLangs[cntLinkedList],
                         case,
+                        self.cnt,
+                    ),
+                )
+                mains_vars.contentThreads.append(thread)
+                thread.start()
+
+            # Create the outbound links section with the title as search query
+            if case == "1" and not is_step_achieved(
+                os.path.join(actual_config.mainPath, str(self.cnt), "scheduled_steps"),
+                6,  # step 6 = outbound links
+            ):
+                thread = Thread(
+                    target=thread_outboundLinks,
+                    args=(
+                        lang,
+                        text,
                         self.cnt,
                     ),
                 )

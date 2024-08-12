@@ -138,7 +138,7 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
     # Create multilingue content
     if not is_step_achieved(
         os.path.join(actual_config.mainPath, str(topicCnt), "scheduled_steps"),
-        2,  # step 2 = main content generatipn
+        2,  # step 2 = main content generation
     ):
         return
 
