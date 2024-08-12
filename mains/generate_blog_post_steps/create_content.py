@@ -63,7 +63,7 @@ def thread_function_createParagraphs(paragraph, h2, valNodeCnt, aTopic):
 
 def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
 
-    wordDocPath = actual_config.mainPath + topicTitle + ".docx"
+    wordDocPath = os.path.join(actual_config.mainPath, topicTitle + ".docx")
     paragraph_list = []
     h2_list = []
 
