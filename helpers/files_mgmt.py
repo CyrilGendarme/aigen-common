@@ -1,12 +1,14 @@
-import sys, os
+import os
+import sys
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
 sys.path.insert(1, baseApp_dir)
 
-from docx import Document
-import shutil
 import re
+import shutil
+
+from docx import Document
 
 import sites_config.actual_config as actual_config
 from sites_config.actual_config import *
@@ -119,6 +121,13 @@ def is_step_achieved(directory, integer):
     return True
 
 
+def are_all_steps_achieved(directory):
+    # All steps have been achieved if there are no .txt files in the directory
+    for file in os.listdir(directory):
+        return False
+    return True
+
+
 def update_step_achievement(directory, integer):
     # The goal here is to add '_' at the end of a step .txt (ex: foo.txt -> foo_.txt)
     if not os.path.exists(directory):
@@ -133,7 +142,7 @@ def update_step_achievement(directory, integer):
         if pattern.match(filename) and not exclude_pattern.match(filename):
             # Create the new file name
             base_name = os.path.splitext(filename)[0]
-            new_filename = f"{base_name}_.txt"
+            new_filename = f"{base_name}_"
 
             # Full path of the original and new files
             original_file_path = os.path.join(directory, filename)
@@ -141,7 +150,7 @@ def update_step_achievement(directory, integer):
 
             # Rename the file
             os.rename(original_file_path, new_file_path)
-            print(f"Renamed '{original_file_path}' to '{new_file_path}'")
+            # print(f"Renamed '{original_file_path}' to '{new_file_path}'")
 
 
 def step_has_been_done_recently(directory, integer):
