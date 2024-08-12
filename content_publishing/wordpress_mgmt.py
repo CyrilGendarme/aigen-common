@@ -1,26 +1,24 @@
-import sys, os
+import os
+import sys
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
 sys.path.insert(1, baseApp_dir)
 
+import base64
 from tempfile import NamedTemporaryFile
 
-import base64
 import requests
 from bs4 import BeautifulSoup
-
-from content_creation.linkedList_textParts import *
-from content_creation.topic import *
-from helpers.files_mgmt import *
-from helpers.strings_magnifier import *
-
 from unidecode import unidecode
 
+from content_creation.linkedList_textParts import *
 from content_creation.openAI.openAI_text import *
+from content_creation.topic import *
 
 # import content_publishing.publish_common as publish_common
 from content_publishing.publish_common import *
+from helpers.files_mgmt import *
 from helpers.strings_magnifier import *
 
 user = ""
@@ -375,3 +373,8 @@ class articleMgmt(articleMgmt):
             toAdd += "</section><br>"
 
         self.body_html += toAdd
+
+    def postImageAndRetrieveUrl(self, imageName, imagePath):
+        image_url_pulished = cgenWp_publishImageAndGetUrlSlug(
+            imageName, imagePath, True
+        )
