@@ -1,10 +1,12 @@
-import sys, os
+import os
+import sys
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
 sys.path.insert(1, baseApp_dir)
 
 from docx import Document
+
 import content_creation.openAI.openAI_config as prompt_vars
 import content_creation.word_translation_formatting as word_translation_formatting
 import mains.mains_vars as mains_vars
@@ -44,7 +46,7 @@ class LinkedList:
             self.wordDocPath = os.path.join(pathTrad, "trad.docx")
         else:
             self.wordDocPath = os.path.join(
-                actual_config.mainPath, str(cnt),getLangLonger(lang) + ".docx"
+                actual_config.mainPath, str(cnt), getLangLonger(lang) + ".docx"
             )
 
         self.allShitDone = False
@@ -138,12 +140,23 @@ class LinkedList:
         return None
 
     def closeDoc(self):
-        if os.path.exists(self.wordDocPath):
-            return
+        # Only save if content is required, otherwise it would erase the .docx file with empty content
+        if (
+            not os.path.exists(self.wordDocPath)
+            or len(
+                " ".join(
+                    [
+                        paragraph.text
+                        for paragraph in Document(self.wordDocPath).paragraphs
+                    ]
+                )
+            )
+            == 0
+        ):
 
-        self.doc.save(self.wordDocPath)
-        if mains_vars.bookDoc != None:
-            word_translation_formatting.do_tasks(self.lang, self.wordDocPath)
+            self.doc.save(self.wordDocPath)
+            if mains_vars.bookDoc != None:
+                word_translation_formatting.do_tasks(self.lang, self.wordDocPath)
 
     def removeAllRemovableNodes(self):
         listSize = self.length()

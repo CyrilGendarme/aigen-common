@@ -7,6 +7,8 @@ sys.path.insert(1, baseApp_dir)
 
 from threading import Thread
 
+import docx
+
 import content_creation.openAI.openAI_config as openAI_config
 import content_publishing.wordpress_mgmt as wordpress_mgmt
 import mains.mains_vars as mains_vars
@@ -118,10 +120,29 @@ class aTopic:
         cntLinkedList = 0
         for lang in wordpress_mgmt.langs:
             wordDocPath = os.path.join(
-                actual_config.mainPath, str(self.cnt), lang + ".docx"
+                actual_config.mainPath, str(self.cnt), getLangLonger(lang) + ".docx"
             )
 
-            if not os.path.exists(wordDocPath):
+            # doc = docx.Document(wordDocPath)
+            # content_length = len(
+            #     " ".join([paragraph.text for paragraph in doc.paragraphs])
+            # )
+            # print("content_length: ", content_length)
+            # os._exit(1)
+
+            # if not os.path.exists(wordDocPath):
+            if (
+                not os.path.exists(wordDocPath)
+                or len(
+                    " ".join(
+                        [
+                            paragraph.text
+                            for paragraph in docx.Document(wordDocPath).paragraphs
+                        ]
+                    )
+                )
+                == 0
+            ):
                 thread = Thread(
                     target=thread_traductionThenAddToGoodLinkedList,
                     args=(
