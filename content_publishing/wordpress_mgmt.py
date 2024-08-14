@@ -256,6 +256,7 @@ class articleMgmt(articleMgmt):
     def publish(self):
         self.createFeaturedProductsSection()
         self.createOutboundLinksSection()
+
         cgen_wp_publishPost(
             self.title,
             self.body_html,
@@ -378,3 +379,4 @@ class articleMgmt(articleMgmt):
         image_url_pulished = cgenWp_publishImageAndGetUrlSlug(
             imageName, imagePath, True
         )
+        return image_url_pulished
