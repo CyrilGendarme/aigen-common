@@ -206,16 +206,18 @@ class aTopic:
         self.launchTextNode(title, "1", 0)
         return title
 
-    def getImageUrlAndRemove_atPos(self, pos):
+    def getImageDataAndRemove_atPos(self, pos):
 
         # Wait for all images to be generated
         while self.nbOfImageThreadRunning > 0:
             time.sleep(0.2)
 
         i = 0
-        url = ""
+        path = ""
+        name = ""
         while i < len(self.imagePosList):
             if self.imagePosList[i] == pos:
-                url = self.imagePathsList[i]
-                return url
+                name = self.imageNamesList[i]
+                path = self.imagePathsList[i]
+                return [name, path]
             i += 1

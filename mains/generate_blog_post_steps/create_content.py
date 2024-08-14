@@ -262,7 +262,7 @@ def doTasks():
             target=thread_tasks_whole_post_content,
             args=(topic, _topic, chaptersList, cnt),
         )
-        imageCnt += 1
+        # imageCnt += 1
         thread.name = _topic
         # listOfLocalThreads.append(thread)
         mains_vars.contentThreads.append(thread)
@@ -280,7 +280,7 @@ def doTasks():
                 mains_vars.contentThreads.append(thread)
                 thread.start()
                 time.sleep(0.2)
-        imageCnt += 1
+        # imageCnt += 1
 
     # some time to be sure that all quick jobs needed before launching API call threads are achieved before waiting for them to be finished
     time.sleep(5)

@@ -85,11 +85,6 @@ def doTasks():
             if actual_config.site != "LPDB":
                 article.initProdImgsList()
 
-            log_error(
-                os.path.join(
-                    actual_config.mainPath, str(cnt + 1), getLangLonger(lang) + ".docx"
-                )
-            )
             doc = Document(
                 os.path.join(
                     actual_config.mainPath, str(cnt + 1), getLangLonger(lang) + ".docx"
@@ -101,6 +96,7 @@ def doTasks():
                 and mains_vars.hasCollectionImages == True
                 and actual_config.site == "LPDB"
                 and not (mains_vars.hasToUseTemplate == True and collectionImgsSelected)
+                and not actual_config.isScheduled
             ):
                 mains_vars.listOfSelectedCollections = []
                 ui.createComboBox_numSelect(
@@ -164,12 +160,11 @@ def doTasks():
                             article.addContentToHTML(imageUrl, "c")
                         else:
                             imageName, imagePath = (
-                                upperLevelTopic.getImageUrlAndRemove_atPos(h2Cnt)
+                                upperLevelTopic.getImageDataAndRemove_atPos(h2Cnt)
                             )
                             imageUrl = article.postImageAndRetrieveUrl(
                                 imageName, imagePath
                             )
-                            # upperLevelTopic.getImageUrlAndRemove_atPos(h2Cnt)
                             article.addContentToHTML(imageUrl, "i")
 
                     paragraph.text = removeLastCharIfPeriod(paragraph.text)
@@ -288,7 +283,7 @@ def doTasks():
 #                         #     TODO
 #                         article.addContentToHTML(imageUrl, 'c')
 #                     else :
-#                         imageUrl = upperLevelTopic.getImageUrlAndRemove_atPos(h2Cnt)
+#                         imageUrl = upperLevelTopic.getImageDataAndRemove_atPos(h2Cnt)
 #                         article.addContentToHTML(imageUrl, 'i')
 
 #                 paragraph.text = removeLastCharIfPeriod(paragraph.text)
