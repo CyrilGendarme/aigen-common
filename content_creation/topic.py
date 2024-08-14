@@ -212,6 +212,8 @@ class aTopic:
         while self.nbOfImageThreadRunning > 0:
             time.sleep(0.2)
 
+        print(self.imagePosList)
+
         i = 0
         path = ""
         name = ""
@@ -221,3 +223,12 @@ class aTopic:
                 path = self.imagePathsList[i]
                 return [name, path]
             i += 1
+
+    def generateListOfImagesForPublishing(self):
+        while self.nbOfImageThreadRunning > 0:
+            time.sleep(0.2)
+
+        for i in range(len(self.imagePosList)):
+            name = self.imageNamesList[i]
+            path = self.imagePathsList[i]
+            yield [name, path]

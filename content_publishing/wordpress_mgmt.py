@@ -374,9 +374,3 @@ class articleMgmt(articleMgmt):
             toAdd += "</section><br>"
 
         self.body_html += toAdd
-
-    def postImageAndRetrieveUrl(self, imageName, imagePath):
-        image_url_pulished = cgenWp_publishImageAndGetUrlSlug(
-            imageName, imagePath, True
-        )
-        return image_url_pulished

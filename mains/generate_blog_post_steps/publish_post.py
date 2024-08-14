@@ -63,6 +63,21 @@ def doTasks():
 
         wordpress_mgmt.vignetteHasBeenDone = False
 
+        # Post the images and store the urls
+        img_urls = []
+        imgs_name_and_path = upperLevelTopic.generateListOfImagesForPublishing()
+        for img_data in imgs_name_and_path:
+            if actual_config.site == "LPDB":
+                # TODO
+                pass
+            else:
+                img_urls.append(
+                    wordpress_mgmt.cgenWp_publishImageAndGetUrlSlug(
+                        img_data[0], img_data[1], True
+                    )
+                )
+            time.sleep(0.2)
+
         cntLang = 0
         for lang in wordpress_mgmt.langs:
 
@@ -144,8 +159,6 @@ def doTasks():
                 if paragraph.style.name == "Heading 1":
                     pass
                 elif paragraph.style.name == "Heading 2":
-                    h2Cnt += 1
-
                     if mains_vars.hasImages == True:
                         if h2Cnt in mains_vars.listOfSelectedChapters:
                             if actual_config.site == "LPDB":
@@ -159,16 +172,12 @@ def doTasks():
                             #     TODO
                             article.addContentToHTML(imageUrl, "c")
                         else:
-                            imageName, imagePath = (
-                                upperLevelTopic.getImageDataAndRemove_atPos(h2Cnt)
-                            )
-                            imageUrl = article.postImageAndRetrieveUrl(
-                                imageName, imagePath
-                            )
-                            article.addContentToHTML(imageUrl, "i")
+                            article.addContentToHTML(img_urls[h2Cnt], "i")
 
                     paragraph.text = removeLastCharIfPeriod(paragraph.text)
                     article.addContentToHTML(paragraph.text, "2")
+
+                    h2Cnt += 1
                 else:
                     paragraph.text = sublimeParagraph(paragraph.text)
                     article.addContentToHTML(paragraph.text, "p")

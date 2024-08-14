@@ -425,7 +425,7 @@ class articleMgmt(articleMgmt):
 
         self.body_html += toAdd
 
-    def postImageAndRetrieveUrl(self, imageName, imagePath):
-        image_url_pulished = addImageAsAsset_and_getPublicURL(
-            imageName, imagePath, True
-        )
+    # def postImageAndRetrieveUrl(self, imageName, imagePath):
+    #     image_url_pulished = addImageAsAsset_and_getPublicURL(
+    #         imageName, imagePath, True
+    #     )

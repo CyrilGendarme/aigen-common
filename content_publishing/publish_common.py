@@ -253,5 +253,5 @@ class articleMgmt:
     def createFeaturedProductsSection(self):
         return getListOfProdIds(self.directoryCnt)
 
-    def postImageAndRetrieveUrl(self, imageName, imagePath):
-        pass
+    # def postImageAndRetrieveUrl(self, imageName, imagePath):
+    #     pass

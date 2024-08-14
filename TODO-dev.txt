@@ -1,5 +1,5 @@
 
-- try for a minimal post on 2 languages, step by step
+
 - same test as before, but run through script launch with task Scheduler
 - replace all print but log_error()
 - set up of a cloud shared folder
