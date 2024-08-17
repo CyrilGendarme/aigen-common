@@ -14,7 +14,7 @@ import sites_config.actual_config as actual_config
 from helpers.files_mgmt import *
 from ui import *
 
-websites = ["INVITE", "LPDB", "BELGAE", "INVESTSENSEI", "CGEN", "MINIMAL"]
+websites = ["INVITE", "LPDB", "BELGAE", "INVESTSENSEI", "CGEN", "MINIMAL", "SENSEI_EDITIONS"]
 
 for website in websites:
 

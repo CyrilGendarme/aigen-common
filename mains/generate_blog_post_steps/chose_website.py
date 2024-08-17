@@ -9,6 +9,7 @@ import sites_config.INVITE as INVITE
 import sites_config.LIVRE_TRAD as LIVRE_TRAD
 import sites_config.LPDB as LPDB
 import sites_config.MINIMAL as MINIMAL
+import sites_config.SENSEI_EDITIONS as SENSEI_EDITIONS
 import sites_config.VIN as VIN
 from mains.mains_vars import appContentDir
 from ui import *
@@ -109,6 +110,31 @@ def doTasks(website):
         mains_vars.featuredProductSlug = MINIMAL.featuredProductSlug
 
         mains_vars.promptLang = MINIMAL.promptLang
+        
+    elif website == "SENSEI_EDITIONS":
+        pathToConfigFile = os.path.join(appContentDir, "SENSEI_EDITIONS", "_config.txt")
+        openAI_config.imageStyle = SENSEI_EDITIONS.imageStyle
+        openAI_config.txtAuthorStyle = SENSEI_EDITIONS.txtAuthorStyle
+        openAI_config.titlePrompt = SENSEI_EDITIONS.titlePrompt
+        openAI_config.introPrompt = SENSEI_EDITIONS.introPrompt
+        openAI_config.chapterPrompt = SENSEI_EDITIONS.chapterPrompt
+        openAI_config.chapterContentPrompt = SENSEI_EDITIONS.chapterContentPrompt
+        openAI_config.addListPrompt = SENSEI_EDITIONS.addListPrompt
+        openAI_config.tableOfContent = SENSEI_EDITIONS.tableOfContent
+        openAI_config.textOptimization = SENSEI_EDITIONS.textOptimization
+        openAI_config.blogName = SENSEI_EDITIONS.blogName
+
+        wordpress_mgmt.urls = SENSEI_EDITIONS.urls
+        wordpress_mgmt.langs = SENSEI_EDITIONS.langs
+        wordpress_mgmt.imageHolderUrl = SENSEI_EDITIONS.imageHolderUrl
+        wordpress_mgmt.baseUrl = SENSEI_EDITIONS.baseUrl
+
+        mains_vars.hasCollectionImage = SENSEI_EDITIONS.hasCollectionImage
+        mains_vars.hasImages = SENSEI_EDITIONS.hasImages
+        mains_vars.hasToTalkAboutBrand = SENSEI_EDITIONS.hasToTalkAboutBrand
+        mains_vars.featuredProductHasOverlay = SENSEI_EDITIONS.featuredProductHasOverlay
+        
+        mains_vars.promptLang = SENSEI_EDITIONS.promptLang
 
     elif website == "INVITE":
         openAI_config.imageStyle = INVITE.imageStyle
