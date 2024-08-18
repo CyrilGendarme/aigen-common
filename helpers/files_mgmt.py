@@ -153,20 +153,3 @@ def are_all_steps_achieved(directory):
     for file in os.listdir(directory):
         return False
     return True
-
-
-def all_steps_achieved(directory):
-    # The goal here is to check if a topic is ready to be published
-
-    if not os.path.exists(directory):
-        print(f"Directory '{directory}' does not exist.")
-        return (
-            False  # return False brings the more secured / less error-source scenario
-        )
-
-    for filename in os.listdir(directory):
-        base_name = os.path.splitext(filename)[0]
-
-        return True
-
-    return False
