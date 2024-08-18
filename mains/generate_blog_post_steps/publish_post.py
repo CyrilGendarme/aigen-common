@@ -1,7 +1,11 @@
 import os
 import sys
 
-from helpers.files_mgmt import are_all_steps_achieved
+from helpers.files_mgmt import (
+    are_all_steps_achieved,
+    create_file_if_inexistant,
+    is_step_achieved,
+)
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
@@ -53,9 +57,12 @@ def doTasks():
     cnt = 0
     for _topic in mains_vars.topics:
 
-        if not are_all_steps_achieved(
-            os.path.join(actual_config.mainPath, str(cnt + 1), "scheduled_steps")
-        ):
+        myStepsDir = os.path.join(
+            actual_config.mainPath, str(cnt + 1), "scheduled_steps"
+        )
+
+        # A content creation step is not acheived, or the 7_publishing step token is present -> continue
+        if actual_config.isScheduled and not are_all_steps_achieved(myStepsDir):
             continue
 
         upperLevelTopic = mains_vars.topic_list[cnt]
@@ -187,6 +194,18 @@ def doTasks():
             time.sleep(0.5)
 
             cntLang += 1
+
+        # We are creating two new step tokens : check if publication has been done correclty before removing content
+        if actual_config.isScheduled:
+            create_file_if_inexistant(
+                os.path.join(
+                    actual_config.mainPath,
+                    str(cnt),
+                    "scheduled_steps",
+                    "7_published__to_remove_if_republishing_needed",
+                ),
+                "x",
+            )
 
         cnt += 1
 

@@ -117,11 +117,13 @@ def create_file_if_inexistant(path):
     except:
         pass
 
+
 def try_create_dir(path):
     try:
         os.mkdir(path)
     except:
         pass
+
 
 def is_step_achieved(directory, integer):
     if not os.path.exists(directory):
@@ -142,6 +144,11 @@ def is_step_achieved(directory, integer):
 
 
 def are_all_steps_achieved(directory):
+    if not os.path.exists(directory):
+        print(f"Directory '{directory}' does not exist.")
+        return (
+            False  # return False brings the more secured / less error-source scenario
+        )
     # All steps have been achieved if there are no .txt files in the directory
     for file in os.listdir(directory):
         return False
