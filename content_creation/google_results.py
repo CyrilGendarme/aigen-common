@@ -4,7 +4,7 @@ import time
 
 import requests
 from bs4 import BeautifulSoup
-from googlesearch import get_random_user_agent, search
+from googlesearch import search
 
 import sites_config.actual_config as actual_config
 from helpers.debugging import log_error
