@@ -68,8 +68,7 @@ def doTasks():
                         str(cnt),
                         "scheduled_steps",
                         "1_chapters",
-                    ),
-                    "x",
+                    )
                 )
 
                 create_file_if_inexistant(
@@ -78,8 +77,7 @@ def doTasks():
                         str(cnt),
                         "scheduled_steps",
                         "2_base_text",
-                    ),
-                    "x",
+                    )
                 )
 
                 create_file_if_inexistant(
@@ -88,8 +86,7 @@ def doTasks():
                         str(cnt),
                         "scheduled_steps",
                         "3_translations",
-                    ),
-                    "x",
+                    )
                 )
 
                 create_file_if_inexistant(
@@ -98,8 +95,7 @@ def doTasks():
                         str(cnt),
                         "scheduled_steps",
                         "4_vignette",
-                    ),
-                    "x",
+                    )
                 )
 
                 create_file_if_inexistant(
@@ -108,8 +104,7 @@ def doTasks():
                         str(cnt),
                         "scheduled_steps",
                         "5_images",
-                    ),
-                    "x",
+                    )
                 )
 
                 create_file_if_inexistant(
@@ -118,8 +113,7 @@ def doTasks():
                         str(cnt),
                         "scheduled_steps",
                         "6_outboundLinks",
-                    ),
-                    "x",
+                    )
                 )
         try_create_dir(os.path.join(actual_config.mainPath, str(cnt), "mainImage"))
 

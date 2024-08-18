@@ -203,7 +203,8 @@ def doTasks():
                     str(cnt),
                     "scheduled_steps",
                     "7_published__to_remove_if_republishing_needed",
-                )
+                ),
+                "x",
             )
 
         cnt += 1
