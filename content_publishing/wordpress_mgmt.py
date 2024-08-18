@@ -201,25 +201,25 @@ class articleMgmt(articleMgmt):
                     toAdd += prodContent
                 else:
                     toAdd = (
-                        '<br><p id="balise_'
+                        '<br><div id="balise_'
                         + str(self.imageAddedCnt)
-                        + '"><img decoding="async"  class="articleImageSquare_CGEN" height="400" width="400"  src="'
+                        + '" class="articleImageSquare_CGEN--parent"><img decoding="async"  class="articleImageSquare_CGEN" height="400" width="400"  src="'
                         + content
                         + '" alt="'
                         + self.chaptersList[self.imageAddedCnt]
-                        + '" /></p>'
+                        + '" /></div>'
                     )
                 self.prods.append(tempProd)
                 toAdd += "</section>"
             else:
                 toAdd = (
-                    '<br><p id="balise_'
+                    '<br><div id="balise_'
                     + str(self.imageAddedCnt)
-                    + '"><img decoding="async"  class="articleImageSquare_CGEN" height="400" width="400"  src="'
+                    + '" class="articleImageSquare_CGEN--parent"><img decoding="async"  class="articleImageSquare_CGEN" height="400" width="400"  src="'
                     + content
                     + '" alt="'
                     + self.chaptersList[self.imageAddedCnt]
-                    + '" /></p>'
+                    + '" /></div>'
                 )
             self.cntImg += 1
 
@@ -230,11 +230,6 @@ class articleMgmt(articleMgmt):
                 '<h2 id="balise_' + str(self.imageAddedCnt) + '">' + content + "</h2>"
             )
             self.imageAddedCnt += 1  # done here to manage inner page scroll mgmt on Wordpress  #FIXME : what the fuck have I wroten there
-
-        elif case == "2":
-            if content.startswith("x "):
-                content = content[2:]
-            toAdd = "<h2>" + content + "</h2>"
 
         self.body_html += toAdd
 
@@ -256,6 +251,9 @@ class articleMgmt(articleMgmt):
     def publish(self):
         self.createFeaturedProductsSection()
         self.createOutboundLinksSection()
+
+        print("\n\n\n")
+        print(self.body_html)
 
         cgen_wp_publishPost(
             self.title,
