@@ -13,6 +13,9 @@ pip install ttkthemes
 pip install openai==0.28.1
 pip install langchain==0.0.330
 
+## Run it as a CRON job
+0 * * * * /pathToPythonInterpeter (typically, /usr/bin/python3) /path/to/project/aigen-content-generator/mains/generate_blog_post.py
+
 
 ## What it does?
 
