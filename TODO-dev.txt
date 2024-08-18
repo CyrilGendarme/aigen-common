@@ -1,8 +1,6 @@
 
+- when published, remove all content, if everything went well
 
-- same test as before, but run through script launch with task Scheduler
 - replace all print but log_error()
-- set up of a cloud shared folder
-- change model used for latest, and do validation check
 
-- others ?
+- change model used for latest, and do validation check
