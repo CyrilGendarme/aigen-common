@@ -1,30 +1,37 @@
 # Automated content generation using OpenAI API
 
+## Installation of the required libs
+pip install python-docx
+pip install bs4
+pip install unidecode
+pip install googlesearch-python
+pip install ShopifyAPI
+sudo apt install python3-tk 
+pip install ttkthemes
+
+***Older versions need to be used untill legacy code (mostly exceptions mgmt). Once it will be ok, will have to upgrade these has been removed***
+pip install openai==0.28.1
+pip install langchain==0.0.330
+
 
 ## What it does?
 
 ### Generation of blog posts
-
-Full content creation from a main keyword/idea : will generate chapters list, content, images
-Posting of the content created
+Full content creation from a main keyword/idea : will generate chapters list, content, images.
+Posting of the content created.
 
 ### Creation of books 
-
-Creation of books that can be multiple hundreds pages long, with perfect spelling
-Tested in 29 different languages with good results
+Creation of books that can be multiple hundreds pages long, with perfect spelling.
+Tested in 29 different languages with good results.
 
 ### Translation of content
-
-Will translate any book or WordPress blog post in the desired language
-
-
-## Why isn't the code public?
-
-The project being used for some of my clients projects, I'd rather keep it personnal :)
-Still, you can reach me to chat privately about dev, prompt engineering or any technical matters!
+Will translate any book or WordPress blog post in the desired language.
 
 
 ## Techs implied
-
-Multi-threaded Python desktop application
-OpenAI, WordPress and Shopify API's are interfaces
+- Multi-threaded Python desktop application
+- OpenAI, WordPress and Shopify API's are interfaces
+- Prompt engineering
+- Linux cron tasks
+- Continuous deployements
+- SysAdmin
