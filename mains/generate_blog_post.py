@@ -63,8 +63,6 @@ try:
                     "1) Relire les textes\n2) ajouter les images de la vignette\n3) ajouter les id produits\n4) ajouter les outbound links",
                 )
 
-            sys.exit()
-
             publish_post.doTasks()
 
             if not actual_config.isScheduled:
