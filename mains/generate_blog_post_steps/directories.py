@@ -61,143 +61,90 @@ def doTasks():
                 scheduled_steps_folder_exists = True
 
             if not scheduled_steps_folder_exists:
-                try:
-                    with open(
-                        os.path.join(
-                            actual_config.mainPath,
-                            str(cnt),
-                            "scheduled_steps",
-                            "1_chapters",
-                        ),
-                        "x",
-                    ) as f:
-                        pass
-                except:
-                    pass
 
-                try:
-                    with open(
-                        os.path.join(
-                            actual_config.mainPath,
-                            str(cnt),
-                            "scheduled_steps",
-                            "2_base_text",
-                        ),
-                        "x",
-                    ) as f:
-                        pass
-                except:
-                    pass
-
-                try:
-                    with open(
-                        os.path.join(
-                            actual_config.mainPath,
-                            str(cnt),
-                            "scheduled_steps",
-                            "3_translations",
-                        ),
-                        "x",
-                    ) as f:
-                        pass
-                except:
-                    pass
-
-                try:
-                    with open(
-                        os.path.join(
-                            actual_config.mainPath,
-                            str(cnt),
-                            "scheduled_steps",
-                            "4_vignette",
-                        ),
-                        "x",
-                    ) as f:
-                        pass
-                except:
-                    pass
-
-                try:
-                    with open(
-                        os.path.join(
-                            actual_config.mainPath,
-                            str(cnt),
-                            "scheduled_steps",
-                            "5_images",
-                        ),
-                        "x",
-                    ) as f:
-                        pass
-                except:
-                    pass
-
-                try:
-                    with open(
-                        os.path.join(
-                            actual_config.mainPath,
-                            str(cnt),
-                            "scheduled_steps",
-                            "6_outboundLinks",
-                        ),
-                        "x",
-                    ) as f:
-                        pass
-                except:
-                    pass
-        try:
-            path2 = os.path.join(actual_config.mainPath, str(cnt), "mainImage")
-            os.mkdir(path2)
-        except:
-            pass
-
-        try:
-            path2 = os.path.join(actual_config.mainPath, str(cnt), "contentImages")
-            os.mkdir(path2)
-        except:
-            pass
-
-        try:
-            with open(
-                os.path.join(actual_config.mainPath, str(cnt), "product.txt"), "x"
-            ) as f:
-                pass
-        except:
-            pass
-
-        try:
-            with open(
-                os.path.join(
-                    actual_config.mainPath, str(cnt), "outboundLinks_common.txt"
-                ),
-                "x",
-            ) as f:
-                pass
-        except:
-            pass
-
-        for lang in wordpress_mgmt.langs:
-            try:
-                with open(
+                create_file_if_inexistant(
                     os.path.join(
                         actual_config.mainPath,
                         str(cnt),
-                        "outboundLinks_" + lang + ".txt",
+                        "scheduled_steps",
+                        "1_chapters",
                     ),
                     "x",
-                ) as f:
-                    pass
-            except:
-                pass
+                )
 
-        try:
-            chaptersStaticFile = os.path.join(
-                actual_config.mainPath, str(cnt), "chapters.txt"
+                create_file_if_inexistant(
+                    os.path.join(
+                        actual_config.mainPath,
+                        str(cnt),
+                        "scheduled_steps",
+                        "2_base_text",
+                    ),
+                    "x",
+                )
+
+                create_file_if_inexistant(
+                    os.path.join(
+                        actual_config.mainPath,
+                        str(cnt),
+                        "scheduled_steps",
+                        "3_translations",
+                    ),
+                    "x",
+                )
+
+                create_file_if_inexistant(
+                    os.path.join(
+                        actual_config.mainPath,
+                        str(cnt),
+                        "scheduled_steps",
+                        "4_vignette",
+                    ),
+                    "x",
+                )
+
+                create_file_if_inexistant(
+                    os.path.join(
+                        actual_config.mainPath,
+                        str(cnt),
+                        "scheduled_steps",
+                        "5_images",
+                    ),
+                    "x",
+                )
+
+                create_file_if_inexistant(
+                    os.path.join(
+                        actual_config.mainPath,
+                        str(cnt),
+                        "scheduled_steps",
+                        "6_outboundLinks",
+                    ),
+                    "x",
+                )
+        try_create_dir(os.path.join(actual_config.mainPath, str(cnt), "mainImage"))
+
+        try_create_dir(os.path.join(actual_config.mainPath, str(cnt), "contentImages"))
+
+        create_file_if_inexistant(
+            os.path.join(actual_config.mainPath, str(cnt), "product.txt")
+        )
+
+        create_file_if_inexistant(
+            os.path.join(actual_config.mainPath, str(cnt), "outboundLinks_common.txt")
+        )
+
+        for lang in wordpress_mgmt.langs:
+            create_file_if_inexistant(
+                os.path.join(
+                    actual_config.mainPath,
+                    str(cnt),
+                    "outboundLinks_" + lang + ".txt",
+                )
             )
 
-            with open(chaptersStaticFile, "x") as f:
-                pass
-        except:
-            pass
+        create_file_if_inexistant(
+            os.path.join(actual_config.mainPath, str(cnt), "chapters.txt")
+        )
 
         # generate topic (custom class)
         topic = aTopic(cnt, _topic, listOfCategoryIds[cnt - 1])

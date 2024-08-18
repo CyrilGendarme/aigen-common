@@ -107,6 +107,22 @@ def file_exists(folder, filename):
     return os.path.exists(file_path)
 
 
+def create_file_if_inexistant(path):
+    try:
+        with open(
+            path,
+            "x",
+        ) as f:
+            pass
+    except:
+        pass
+
+def try_create_dir(path):
+    try:
+        os.mkdir(path)
+    except:
+        pass
+
 def is_step_achieved(directory, integer):
     if not os.path.exists(directory):
         print(f"Directory '{directory}' does not exist.")
