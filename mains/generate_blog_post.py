@@ -14,47 +14,66 @@ import sites_config.actual_config as actual_config
 from helpers.files_mgmt import *
 from ui import *
 
-websites = ["INVITE", "LPDB", "BELGAE", "INVESTSENSEI", "CGEN", "MINIMAL", "SENSEI_EDITIONS"]
+lock_file = "/tmp/aigen-content-generator.lock"
 
-for website in websites:
+websites = [
+    "INVITE",
+    "LPDB",
+    "BELGAE",
+    "INVESTSENSEI",
+    "CGEN",
+    "MINIMAL",
+    "SENSEI_EDITIONS",
+]
 
-    mains_vars.resetmains_vars()
+if os.path.exists(lock_file):
+    print("Another instance is running. Exiting.")
+    sys.exit()
 
-    actual_config.setPaths(website)
+open(lock_file, "w").close()
 
-    if (
-        len(readlLines_inTxtFile(actual_config.themeTxtFile)) > 0
-    ):  # test done to stop here if not post topics in theme.txt
+try:
+    for website in websites:
 
-        print("WILL DO FOR WEBSITE : " + website)
+        mains_vars.resetmains_vars()
 
-        chose_website.doTasks(website)
+        actual_config.setPaths(website)
 
-        directories.doTasks()
+        if (
+            len(readlLines_inTxtFile(actual_config.themeTxtFile)) > 0
+        ):  # test done to stop here if not post topics in theme.txt
 
-        if not noTopicHaveStaticChapters:
+            print("WILL DO FOR WEBSITE : " + website)
+
+            chose_website.doTasks(website)
+
+            directories.doTasks()
+
+            if not noTopicHaveStaticChapters:
+                if not actual_config.isScheduled:
+                    createBlockingPopUp_static_chapters()
+                if mains_vars.hasCollectionImage and not actual_config.isScheduled:
+                    createBlockingPopUp_willHaveCollectionImages()
+
+            create_content.doTasks()
+
             if not actual_config.isScheduled:
-                createBlockingPopUp_static_chapters()
-            if mains_vars.hasCollectionImage and not actual_config.isScheduled:
-                createBlockingPopUp_willHaveCollectionImages()
+                createBlockingPopUp(
+                    "FILE(S) READY  -->",
+                    "1) Relire les textes\n2) ajouter les images de la vignette\n3) ajouter les id produits\n4) ajouter les outbound links",
+                )
 
-        create_content.doTasks()
+            publish_post.doTasks()
 
-        if not actual_config.isScheduled:
-            createBlockingPopUp(
-                "FILE(S) READY  -->",
-                "1) Relire les textes\n2) ajouter les images de la vignette\n3) ajouter les id produits\n4) ajouter les outbound links",
-            )
+            if not actual_config.isScheduled:
+                createBlockingPopUp_finished(
+                    "FINI !",
+                    "Il reste à : \n1) Mettre majuscules au titre\n2) Virer les paragraphes foirées \n3) Checker outbound links\n4) Ajouter les listes\n\n\n Ne clic que si tout est ok !",
+                )
 
-        publish_post.doTasks()
+        else:
+            print("NOTHING FOR WEBSITE : " + website + "\n")
 
-        if not actual_config.isScheduled:
-            createBlockingPopUp_finished(
-                "FINI !",
-                "Il reste à : \n1) Mettre majuscules au titre\n2) Virer les paragraphes foirées \n3) Checker outbound links\n4) Ajouter les listes\n\n\n Ne clic que si tout est ok !",
-            )
-
-    else:
-        print("NOTHING FOR WEBSITE : " + website + "\n")
-
-sys.exit(0)
+finally:
+    os.remove(lock_file)
+    print("Lock file removed.")
