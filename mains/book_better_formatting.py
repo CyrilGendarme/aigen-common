@@ -157,11 +157,11 @@ def get_docx_title(docx_path):
             content_list = content_list[0].split("-")
         else:
             print('No "-" found in the title.')
-            os._exit(0)
+            sys.exit(0)
         del content_list[1]
     else:
         print("len(content_list) is bullshit")
-        os._exit(0)
+        sys.exit(0)
 
     return content_list
 

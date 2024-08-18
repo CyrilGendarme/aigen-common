@@ -77,7 +77,7 @@ def thread_traductionThenAddToGoodLinkedList(
             text = toc_translations[changeSomeExtension(lang)]
         except:
             print("error in toc_translations for " + lang)
-            os._exit(1)
+            sys.exit(1)
 
     # Title
     elif case == "1" or case == "2" or case == "3" or case == "4":

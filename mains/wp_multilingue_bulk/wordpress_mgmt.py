@@ -188,7 +188,7 @@ def update_product(lang, updated_data, id):
 #     api_url = baseUrl + lang + f'/wp-json/wc/v3/products/{product_info["id"]}'
 
 #     # log_error(product_info.keys())
-#     # os._exit(0)
+#     # sys.exit(0)
 
 
 #     # Check if the product is a variable product

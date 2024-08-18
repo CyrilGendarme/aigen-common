@@ -78,7 +78,7 @@ def makeAnApiCall_Image(topic, imageName, cnt):
             log_error("ServiceUnavailableError  :  " + str(e), 3, 2)
         except Exception as e:
             log_error("prompt problématique : " + imageName, 4)
-            os._exit(1)
+            sys.exit(1)
 
     topic.nbOfImageThreadRunning -= 1
     return image_url

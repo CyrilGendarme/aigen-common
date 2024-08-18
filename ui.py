@@ -16,7 +16,7 @@ import sites_config.actual_config as actual_config
 
 
 def on_closing():
-    os._exit(1)
+    sys.exit(1)
 
 
 root = tk.Tk()
@@ -37,7 +37,7 @@ def on_closing():
         publishContent.closeDocument()
     except Exception:
         pass
-    os._exit(1)
+    sys.exit(1)
 
 
 def close_popup():

@@ -144,7 +144,7 @@ def makeAnApiCall(
             log_error("makeAnApiCall - Timeout Error", 3, 5)
         except Exception as e:
             log_error("makeAnApiCall - OTHER ERROR (not handled)" + str(e), 4, 0)
-            os._exit(1)
+            sys.exit(1)
 
 
 def makeAnApiCall_findBestTags(txt, tags):
@@ -191,7 +191,7 @@ def makeAnApiCall_findBestTags(txt, tags):
             log_error("findBestTag -  ServiceUnavailableError -->  sleep 2 sec", 3, 2)
         except Exception as e:
             log_error("findBestTag - OTHER ERROR (not handled)" + str(e), 4, 0)
-            os._exit(1)
+            sys.exit(1)
 
 
 def makeAnApiCall_forContentOptimization(
@@ -206,7 +206,7 @@ def makeAnApiCall_forContentOptimization(
             promptSys = "Tu es le meilleur rédacteur SEO et correcteur de grammaire au monde. Concernant les tâches suivantes, voici une liste de conditions :\nNe parlez pas de toi ou de ta tâche.\nN'ajoute aucun élément de l'énoncé dans ta réponse.\nN'évoque pas la rédaction SEO, le marketing, la création de contenu web ou le référencement.\nN'inclus pas de conclusion dans le texte. \nIl ne doit y avoir aucune faute de grammaire ou d'orthographe. Répète le processus jusqu'à ce que la grammaire et l'orthographe soient parfaites."
             promptUser = "Corrige ce texte \n" + txt
         else:
-            os._exit(1)
+            sys.exit(1)
     else:
         if trueOneOnFourTimes():
             if mains_vars.promptLang == "en":
@@ -224,7 +224,7 @@ def makeAnApiCall_forContentOptimization(
                 )
                 promptUser = "Optimise ce texte \n" + txt
             else:
-                os._exit(1)
+                sys.exit(1)
         else:
             if mains_vars.promptLang == "en":
                 promptSys = "You're the best SEO copywriter in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer. \nDon't include untranslated content in the asnwer.\nImprove the text to optimize its SEO ranking.\nAvoid long sentences, try to keep them short.\nDon't mention SEO, marketing, web content creation or ranking in your answer.\nDon't include a conclusion in your response.\nTry to add factual, relevant and interesting facts in the text.\nThe text must be at least 160 words long.\nYou can rewrite/iterate until these conditions are met.\nDivide the text into paragraphs of 20 to 45 words long.\nOnly proper nouns should be capitalized.\nTheir shouldn't been any grammar or spelling mistakes. Repeat the process untill grammar and spelling are perfects."
@@ -233,7 +233,7 @@ def makeAnApiCall_forContentOptimization(
                 promptSys = "Tu es le meilleur rédacteur SEO au monde. Concernant les tâches suivantes, voici une liste de conditions :\nNe parlez pas de toi ou de ta tâche.\nN'ajoute aucun élément de l'énoncé dans ta réponse.\nNe répète pas le contenu original non traduit dans la réponse.\nAméliore le texte pour optimiser son classement SEO.\nÉvite les phrases longues, essaie de les garder courtes.\nN'évoque pas la rédaction SEO, le marketing, la création de contenu web ou le référencement dans ta réponse.\nN'inclus pas de conclusion dans le text. \nEsssaye de parler de faits intéressants et pertinents par rapport au sujet.\nLe texte doit comporter au moins 160 mots.\nTu peux réécrire/itérer jusqu'à ce que ces conditions soient remplies.\nDivise le texte en paragraphes de 20 à 45 mots.\nSeuls les noms propres doivent être en majuscules.\nIl ne doit y avoir aucune faute de grammaire ou d'orthographe. Répète le processus jusqu'à ce que la grammaire et l'orthographe soient parfaites."
                 promptUser = "Optimise ce texte \n" + txt
             else:
-                os._exit(1)
+                sys.exit(1)
 
     hasBeenDone = False
     while not hasBeenDone:
@@ -303,7 +303,7 @@ def makeAnApiCall_forContentOptimization(
                 4,
                 0,
             )
-            os._exit(1)
+            sys.exit(1)
 
     return txt
 
@@ -436,7 +436,7 @@ def makeAnApiCall_Traduction_simple(
                 4,
                 0,
             )
-            os._exit(1)
+            sys.exit(1)
 
     return txt
 
@@ -525,6 +525,6 @@ def makeAnApiCall_Traduction_wpProduct(
                 4,
                 0,
             )
-            os._exit(1)
+            sys.exit(1)
 
     return txt

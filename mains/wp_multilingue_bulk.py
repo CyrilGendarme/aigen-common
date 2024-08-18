@@ -174,7 +174,7 @@ for website in websites:
 
                 print(term)
 
-                os._exit(0)
+                sys.exit(0)
 
                 term_info = {
                     "id": term["id"],
@@ -217,4 +217,4 @@ for website in websites:
         print("all threads finished for " + website)
 
 
-os._exit(0)
+sys.exit(0)

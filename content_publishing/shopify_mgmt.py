@@ -159,7 +159,7 @@ def addImageAsAsset_and_getPublicURL(imageName, imageURL, isLocalFile=False):
             imageName = imageName[:-2]
             nbOfTrials += 1
             if nbOfTrials == 3:
-                os._exit(1)
+                sys.exit(1)
         else:
             image_src = response.json()["asset"]["public_url"]
             hasBeenDone = True

@@ -57,4 +57,4 @@ for website in websites:
     else:
         print("NOTHING FOR WEBSITE : " + website + "\n")
 
-os._exit(0)
+sys.exit(0)

@@ -138,7 +138,7 @@ def doTasks():
             if actual_config.site == "LPDB":
 
                 print("!!!!!! LPDB vignette system to be reworked")
-                os._exit(1)
+                sys.exit(1)
 
                 # createVignetteImage(
                 #     actual_config.mainPath + str(cnt + 1) + "\\mainImage", _topic

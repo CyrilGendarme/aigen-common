@@ -146,7 +146,7 @@ def cgen_wp_insertImg(imageCaption, imageURL, isLocalFile=False):
                 print(response_data)
             time.sleep(5)
             if pseudoConvergenve >= 10:
-                os._exit(1)
+                sys.exit(1)
 
 
 def cgenWp_publishImageAndGetUrlSlug(imageCaption, imageURL, isLocalFile=False):
