@@ -4,20 +4,20 @@ urls = ["https://www.sensei-editions.com/wp-json/wp/v2"]
 langs = [
     "en",
     "es",
-    # "fr",
-    # "de",
-    # "no",
-    # "pt",
-    # "pl",
-    # "it",
-    # "nl",
-    # "ct",
-    # "zh",
-    # "da",
-    # "fi",
-    # "ja",
-    # "sv",
-    # "lu"
+    "fr",
+    "de",
+    "no",
+    "pt",
+    "pl",
+    "it",
+    "nl",
+    "ct",
+    "zh",
+    "da",
+    "fi",
+    "ja",
+    "sv",
+    "lu"
 ]
 
 imageHolderUrl = "https://www.sensei-editions.com/imageHolder/wp-json/wp/v2"
