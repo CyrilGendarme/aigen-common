@@ -406,7 +406,7 @@ def makeAnApiCall_Traduction_simple(
                 3,
                 10,
             )
-        except openai.error.APIError:
+        except openai.error.APIError as e:
             log_error(
                 "makeAnApiCall_Traduction_simple -  APIError : {e} -->  sleep 10 sec",
                 3,
