@@ -18,9 +18,12 @@ import sites_config.actual_config as actual_config
 def on_closing():
     sys.exit(1)
 
+# Fix to make code work without graphical environment
+root = None
+if (not actual_config.isScheduled):
+    root = tk.Tk()
+    root.withdraw()
 
-root = tk.Tk()
-root.withdraw()
 popup = None
 varImgList = None
 varTagList = None
