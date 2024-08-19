@@ -1,9 +1,11 @@
 
-- when published, remove all content, if everything went well
+
 
 - replace all print but log_error()
 
 - change model used for latest, and do validation check
+
+- mise en place génération de suggestion de chapitres
 
 - make steps file creation with variadic arg ?
 
