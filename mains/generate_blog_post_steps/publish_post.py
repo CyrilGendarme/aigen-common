@@ -99,7 +99,7 @@ def doTasks():
                 article = wordpress_mgmt.articleMgmt()
 
             article.setLang(lang)
-            article.createUrlSlug(topic.getTopic())
+            article.createUrlSlug(topic.getTranslatedTopic())
 
             article.setContentForBestTagsFinding(upperLevelTopic.getIntro())
             article.setDirectoryCnt(cnt + 1)

@@ -52,14 +52,13 @@ class LinkedList:
         self.allShitDone = False
         self.everythingIsFinished = False
         self.lang = lang
+        self.topic = _topic
 
-        if lang != mains_vars.promptLang:
-            self.topic = makeAnApiCall_Traduction_simple(_topic, lang)
+    def getTranslatedTopic(self):
+        if self.lang != mains_vars.promptLang:
+            return makeAnApiCall_Traduction_simple(self.topic, self.lang)
         else:
-            self.topic = _topic
-
-    def getTopic(self):
-        return self.topic
+            return self.topic
 
     def length(self):
         node = self.head
