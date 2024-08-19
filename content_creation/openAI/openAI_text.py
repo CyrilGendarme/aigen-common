@@ -354,8 +354,11 @@ def makeAnApiCall_Traduction_simple(
 
     if mains_vars.bookDoc == None and keepTechnicalEnglsihTerms:
         promptUser = (
-            "(Critical requirement : Keep technic or IT-specific terms in English, don't translate those.) "
-            + promptUser
+            "(Critical requirement : Keep technic or IT-specific terms in English, don't translate those.\n)"
+            + "Translate the following text from English to "
+            + lang
+            + ", making the translation sounds natural for a native speaker : \n\n"
+            + txt
         )
 
     else:
