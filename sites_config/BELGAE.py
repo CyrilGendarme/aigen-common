@@ -4,8 +4,8 @@ urls = [
     "https://www.belgae.be/nl/wp-json/wp/v2",
     "https://www.belgae.be/de/wp-json/wp/v2",
 ]
+
 langs = ["en", "fr", "nl", "de"]
-langs = ["fr", "nl", "de"]
 
 imageHolderUrl = "https://www.belgae.be/imageHolder/wp-json/wp/v2"
 baseUrl = "https://www.belgae.be/"
