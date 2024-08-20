@@ -37,20 +37,7 @@ def thread_image(topic, chapter, topicName, imageCnt, topicCnt):
     topic.imageNamesList.append(imageName)
     topic.imagePathsList.append(imagePath)
     topic.imagePosList.append(imageCnt)
-
-    # # Anyways, (re)publish it on the website (needed to know its url)
-    # if actual_config.site == "LPDB":
-    #     image_url_pulished = addImageAsAsset_and_getPublicURL(
-    #         imageName, imagePath, True
-    #     )
-    # else:
-    #     image_url_pulished = cgenWp_publishImageAndGetUrlSlug(
-    #         imageName, imagePath, True
-    #     )
-
-    # topic.imageUrlsList.append(image_url_pulished)
-    # topic.imagePosList.append(imageCnt)
-
+    
     topic.nbOfImageThreadRunning -= 1
 
 
