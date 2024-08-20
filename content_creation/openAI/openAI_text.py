@@ -195,16 +195,16 @@ def makeAnApiCall_findBestTags(txt, tags):
 
 
 def makeAnApiCall_forContentOptimization(
-    txt, isForTitle=False, tokens=openAI_config.tokenLimit
+    txt, isQA=False
 ):
 
-    if isForTitle:
+    if isQA:
         if mains_vars.promptLang == "en":
             promptSys = "You're the best SEO copywriter in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer. \nDon't mention SEO, marketing, web content creation or ranking in your answer.\nDon't include a conclusion in your response.\nTheir shouldn't been any grammar or spelling mistakes. Repeat the process untill grammar and spelling are perfects."
-            promptUser = "Correct that text : \n" + txt
+            promptUser = "Correct and extend that FAQ (Q/A) : \n" + txt
         elif mains_vars.promptLang == "fr":
             promptSys = "Tu es le meilleur rédacteur SEO et correcteur de grammaire au monde. Concernant les tâches suivantes, voici une liste de conditions :\nNe parlez pas de toi ou de ta tâche.\nN'ajoute aucun élément de l'énoncé dans ta réponse.\nN'évoque pas la rédaction SEO, le marketing, la création de contenu web ou le référencement.\nN'inclus pas de conclusion dans le texte. \nIl ne doit y avoir aucune faute de grammaire ou d'orthographe. Répète le processus jusqu'à ce que la grammaire et l'orthographe soient parfaites."
-            promptUser = "Corrige ce texte \n" + txt
+            promptUser = "Corrige et étends cette FAQ (Q/R) : \n" + txt
         else:
             sys.exit(1)
     else:
