@@ -91,8 +91,12 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
             if len(h2_list) == len(chapters):
                 tempCnt = 0
 
-                for paragraph in paragraph_list:
-                    paragraph = makeAnApiCall_forContentOptimization(paragraph)
+                for i, paragraph in enumerate(paragraph_list):
+                   # If Q/A condition + second to last (=Q/A)  ->   special call to create Q/A section
+                    paragraph = makeAnApiCall_forContentOptimization(
+                        paragraph,
+                        True if i == len(paragraph_list) - 2 else False
+                    )
                     paragraph = makeSureThatLastCharIsPunc(paragraph)
                     paragraph = removeHtmlFormatting(paragraph)
                     paragraph = removeFirstCharBlanc_and_ListFormatting(paragraph)
@@ -130,10 +134,21 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
 
     # If the base content .docx file already exists, load it
     else:
+       # Code made to concatenate text paragraphs related to a subtitle as a common bloc 
         doc = Document(wordDocPath)
-        temp_paragraphs = [p.text for p in doc.paragraphs[1:]]
-        paragraph_list = temp_paragraphs[2::2]
-        h2_list = temp_paragraphs[1::2]
+        concatenate_paragraph = "" 
+        is_intro = True
+        for paragraph in doc.paragraphs[1:]:
+            if "Heading" in paragraph.style.name:
+                h2_list.append(paragraph.text)
+                if is_intro :
+                    is_intro = False
+                else:
+                    paragraph_list.append(concatenate_paragraph)
+                concatenate_paragraph = ""
+            else :
+                concatenate_paragraph += paragraph.text + "\n"
+        paragraph_list.append(concatenate_paragraph)
 
     # Create multilingue content
     if not is_step_achieved(
@@ -177,7 +192,7 @@ def thread_intro(aTopic, _topic, topicTitle):
         )
         condition = ""
         while condition != "a":
-            intro = makeAnApiCall(prompt, True, False, 150)
+            intro = makeAnApiCall(prompt, True, False, 120)
             intro = remove_newline_beginCharacters(intro)
             intro = makeSureThatLastCharIsPunc(intro)
             if debugging:
@@ -252,14 +267,7 @@ def doTasks():
                         mains_vars.chaptersStaticFile,
                         makeAnApiCall(prompt, True, isForLinkTitle=False),
                     )
-
-                chaptersList.append(
-                    "\n" + QA_dict[changeSomeExtension(mains_vars.promptLang)]
-                )
-                chaptersList.append(
-                    "\n" + Conclusion_dict[changeSomeExtension(mains_vars.promptLang)]
-                )
-
+                    
         mains_vars.chaptersList_list.append(chaptersList)
 
         if not is_step_achieved(
