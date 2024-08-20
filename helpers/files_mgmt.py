@@ -25,6 +25,11 @@ def readlLines_inTxtFile(path):
     return lines
 
 
+def putContent_inTxtFile(path, content):
+    with open(path, "w", encoding="utf-8") as file:
+        file.write(content)
+
+
 def readlLines_inTemplateFile_thenReplaceBeacon(topic="TOPIC", regex="$$$"):
     lines2 = []
     path = actual_config.mainPath + "chapters template.txt"

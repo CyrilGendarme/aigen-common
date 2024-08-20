@@ -204,11 +204,12 @@ def doTasks():
         cnt += 1
         imageCnt = 1
 
-        if not is_step_achieved(
-            os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
-            1,  # step 1 = chapters
-        ):
-            continue
+        # generate title
+        if mains_vars.title_list[cnt - 1] != "":
+            title = mains_vars.title_list[cnt - 1]
+            topic.add_title(title)
+        else:
+            mains_vars.title_list[cnt - 1] = title = generate_title(topic, _topic)
 
         # generate chapters list + continue if no chapters
         chaptersList = []
@@ -220,7 +221,17 @@ def doTasks():
             if mains_vars.hasToUseTemplate == False:
                 chaptersList = readlLines_inTxtFile(mains_vars.chaptersStaticFile)
                 if len(chaptersList) == 0:
-                    continue
+                    # Gotta generate chapters
+                    prompt = (
+                        "Find 20 chapters ideas for a blog post titled: "
+                        + _topic
+                        + ". Each subtitle must cover a specific topic that is semantically different from the others. The subtitles must be short (max 40 characters each). Don't give explanation, just a list of raw subtitles."
+                    )
+                    putContent_inTxtFile(
+                        mains_vars.chaptersStaticFile,
+                        makeAnApiCall(prompt, True, isForLinkTitle=False),
+                    )
+
                 chaptersList.append(
                     "\n" + QA_dict[changeSomeExtension(mains_vars.promptLang)]
                 )
@@ -231,7 +242,17 @@ def doTasks():
             else:
                 chaptersList = readlLines_inTemplateFile_thenReplaceBeacon(_topic)
                 if len(chaptersList) == 0:
-                    continue
+                    # Gotta generate chapters
+                    prompt = (
+                        "Find 20 chapters ideas for a blog post titled: "
+                        + _topic
+                        + ". Each subtitle must cover a specific topic that is semantically different from the others. The subtitles must be short (max 40 characters each)."
+                    )
+                    putContent_inTxtFile(
+                        mains_vars.chaptersStaticFile,
+                        makeAnApiCall(prompt, True, isForLinkTitle=False),
+                    )
+
                 chaptersList.append(
                     "\n" + QA_dict[changeSomeExtension(mains_vars.promptLang)]
                 )
@@ -241,12 +262,11 @@ def doTasks():
 
         mains_vars.chaptersList_list.append(chaptersList)
 
-        # generate title
-        if mains_vars.title_list[cnt - 1] != "":
-            title = mains_vars.title_list[cnt - 1]
-            topic.add_title(title)
-        else:
-            mains_vars.title_list[cnt - 1] = title = generate_title(topic, _topic)
+        if not is_step_achieved(
+            os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
+            1,  # step 1 = chapters
+        ):
+            continue
 
         # Generate intro
         thread = threading.Thread(
