@@ -1,4 +1,5 @@
-import sys, os
+import os
+import sys
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
@@ -15,9 +16,8 @@ from content_creation.linkedList_textParts import *
 from content_creation.topic import *
 from content_publishing.shopify_mgmt import addImageAsAsset_and_getPublicURL
 from content_publishing.wordpress_mgmt import cgenWp_publishImageAndGetUrlSlug
-from helpers.files_mgmt import *
-
 from helpers.debugging import *
+from helpers.files_mgmt import *
 from helpers.strings_magnifier import *
 from sites_config.actual_config import *
 
@@ -63,7 +63,10 @@ def makeAnApiCall_Image(topic, imageName, cnt):
     while not hasBeenDone:
         try:
             response = openai.Image.create(
-                model="dall-e-3", prompt=promptTxt, n=1, size=openAI_config.imageSize
+                model=openAI_config.imageModel,
+                prompt=promptTxt,
+                n=1,
+                size=openAI_config.imageSize,
             )
             hasBeenDone = True
             image_url = response["data"][0]["url"]

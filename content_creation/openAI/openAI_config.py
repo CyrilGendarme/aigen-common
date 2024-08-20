@@ -27,11 +27,13 @@ def readConfigFile():
 readConfigFile()
 
 
-# Set the models to use     -->    Doc complète : https://platform.openai.com/docs/models/overview
-model_engine_text = "gpt-4-turbo-preview"
+# Set the models to use     -->    Doc complète : https://platform.openai.com/docs/models/overview  -  https://platform.openai.com/docs/models/gpt-4o
+model_engine_text = "gpt-4o-2024-08-06"
+# model_engine_text = "gpt-4o-mini"
+# Second model used for very simple translation, where cheap model is enough
 model_engine_text_2 = "gpt-3.5-turbo-16k"
+
 instruct_model = "gpt-3.5-turbo-instruct"
-model_engine_edit = "text-davinci-edit-001"  # different endpoint to set up  :  https://platform.openai.com/docs/models/model-endpoint-compatibility
 
 tokenLimit = 3000  # 100 token +/- = 70 mots
 modelTemp = (
@@ -50,7 +52,7 @@ maxChapterSize = 30
 
 imageInstruction = "Create a visual representation of that topic : "
 imageSize = "1024x1024"  # 256x256, 512x512 or 1024x1024 pixels
-
+imageModel = "dall-e-3"
 
 ######### OpenAI Text generation specific ########
 
