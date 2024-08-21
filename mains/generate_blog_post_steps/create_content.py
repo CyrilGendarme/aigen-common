@@ -111,10 +111,21 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
                         + topicTitle
                         + "\nPress any key to continue"
                     )
+                # Code made to concatenate text paragraphs related to a subtitle as a common bloc
                 doc = Document(wordDocPath)
-                temp_paragraphs = [p.text for p in doc.paragraphs[1:]]
-                paragraph_list = temp_paragraphs[2::2]
-                h2_list = temp_paragraphs[1::2]
+                concatenate_paragraph = ""
+                is_intro = True
+                for paragraph in doc.paragraphs[1:]:
+                    if "Heading" in paragraph.style.name:
+                        h2_list.append(paragraph.text)
+                        if is_intro:
+                            is_intro = False
+                        else:
+                            paragraph_list.append(concatenate_paragraph)
+                        concatenate_paragraph = ""
+                    else:
+                        concatenate_paragraph += paragraph.text + "\n"
+                paragraph_list.append(concatenate_paragraph)
 
                 testPassed = True
 
