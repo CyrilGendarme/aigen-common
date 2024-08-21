@@ -88,6 +88,8 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
             # Done to avoid bugs where AI send shitty content
             if len(h2_list) == len(chapters):
 
+                new_paragraph_list = []
+
                 for i, paragraph in enumerate(paragraph_list):
                     # If Q/A condition + second to last (=Q/A)  ->   special call to create Q/A section
                     paragraph = makeAnApiCall_forContentOptimization(
@@ -96,10 +98,10 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
                     paragraph = makeSureThatLastCharIsPunc(paragraph)
                     paragraph = removeHtmlFormatting(paragraph)
                     paragraph = removeFirstCharBlanc_and_ListFormatting(paragraph)
-                    paragraph_list.append(paragraph.split("\n"))
+                    new_paragraph_list.append(paragraph.split("\n"))
 
                 doc = generateTempWord(
-                    h2_list, paragraph_list, topicTitle, aTopic, wordDocPath
+                    h2_list, new_paragraph_list, topicTitle, aTopic, wordDocPath
                 )
 
                 # If not scheduled, allow for real time correction before continuing (making thje generation a little less costly)
