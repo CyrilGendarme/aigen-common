@@ -15,6 +15,7 @@ from content_creation.topic import *
 from helpers.debugging import *
 from helpers.files_mgmt import *
 
+
 # To manage efficient currency on the different tasks, we'll work with threads
 
 
@@ -25,19 +26,29 @@ def thread_image(topic, chapter, topicName, imageCnt, topicCnt):
     imageName = replaceAllShittyCharacters(chapter)
     imageName = imageName.replace("_", " ")
     imageName = topicName + " - " + imageName
-    imagePath = os.path.join(
-        actual_config.mainPath, str(topicCnt), "contentImages", imageName + ".jpg"
+    imagePath_png = os.path.join(
+        actual_config.mainPath, str(topicCnt), "contentImages", imageName + ".png"
+    )
+    imagePath_jpg = os.path.join(
+        actual_config.mainPath, str(topicCnt), "contentImages", imageName + ".png"
     )
 
     # Check if image already exists. If not, create it through API call
-    if not os.path.exists(imagePath):
+    if not os.path.exists(imagePath_png):
         imageUrl = makeAnApiCall_Image(topic, topicName + " - " + chapter, imageCnt)
-        urllib.request.urlretrieve(imageUrl, imagePath)
+        urllib.request.urlretrieve(imageUrl, imagePath_png)
+        # Convert the image from .png ot .jpg
+        with Image.open(imagePath_png) as img:
+            # Convert the image to RGB mode
+            rgb_img = img.convert("RGB")
+            # Save the image as .jpg
+            rgb_img.save(imagePath_jpg, "JPEG")
+            # Remove the original .png file
+            os.remove(imagePath_png)
 
     topic.imageNamesList.append(imageName)
-    topic.imagePathsList.append(imagePath)
+    topic.imagePathsList.append(imagePath_jpg)
     topic.imagePosList.append(imageCnt)
-    
     topic.nbOfImageThreadRunning -= 1
 
 
@@ -78,16 +89,15 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
             if len(h2_list) == len(chapters):
 
                 for i, paragraph in enumerate(paragraph_list):
-                   # If Q/A condition + second to last (=Q/A)  ->   special call to create Q/A section
+                    # If Q/A condition + second to last (=Q/A)  ->   special call to create Q/A section
                     paragraph = makeAnApiCall_forContentOptimization(
-                        paragraph,
-                        True if i == len(paragraph_list) - 2 else False
+                        paragraph, True if i == len(paragraph_list) - 2 else False
                     )
                     paragraph = makeSureThatLastCharIsPunc(paragraph)
                     paragraph = removeHtmlFormatting(paragraph)
                     paragraph = removeFirstCharBlanc_and_ListFormatting(paragraph)
                     paragraph_list.append(paragraph.split("\n"))
-                    
+
                 doc = generateTempWord(
                     h2_list, paragraph_list, topicTitle, aTopic, wordDocPath
                 )
@@ -119,19 +129,19 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
 
     # If the base content .docx file already exists, load it
     else:
-       # Code made to concatenate text paragraphs related to a subtitle as a common bloc 
+        # Code made to concatenate text paragraphs related to a subtitle as a common bloc
         doc = Document(wordDocPath)
-        concatenate_paragraph = "" 
+        concatenate_paragraph = ""
         is_intro = True
         for paragraph in doc.paragraphs[1:]:
             if "Heading" in paragraph.style.name:
                 h2_list.append(paragraph.text)
-                if is_intro :
+                if is_intro:
                     is_intro = False
                 else:
                     paragraph_list.append(concatenate_paragraph)
                 concatenate_paragraph = ""
-            else :
+            else:
                 concatenate_paragraph += paragraph.text + "\n"
         paragraph_list.append(concatenate_paragraph)
 
@@ -252,7 +262,7 @@ def doTasks():
                         mains_vars.chaptersStaticFile,
                         makeAnApiCall(prompt, True, isForLinkTitle=False),
                     )
-                    
+
         mains_vars.chaptersList_list.append(chaptersList)
 
         if not is_step_achieved(
