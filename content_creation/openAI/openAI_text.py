@@ -194,9 +194,7 @@ def makeAnApiCall_findBestTags(txt, tags):
             sys.exit(1)
 
 
-def makeAnApiCall_forContentOptimization(
-    txt, isQA=False
-):
+def makeAnApiCall_forContentOptimization(txt, isQA=False):
 
     if isQA:
         if mains_vars.promptLang == "en":
