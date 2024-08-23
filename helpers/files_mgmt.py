@@ -49,7 +49,8 @@ def generateTempWord(h2_list, paragraph_list, topicTitle, aTopic, wordDocPath):
     for h2 in h2_list:
         doc.add_heading(h2, 2)
         paragraph = paragraph_list.pop(0)
-        doc.add_paragraph(paragraph)
+        for paragraph_part in paragraph:
+            doc.add_paragraph(paragraph_part)
 
     doc.save(wordDocPath)
 
