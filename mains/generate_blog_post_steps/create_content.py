@@ -30,11 +30,11 @@ def thread_image(topic, chapter, topicName, imageCnt, topicCnt):
         actual_config.mainPath, str(topicCnt), "contentImages", imageName + ".png"
     )
     imagePath_jpg = os.path.join(
-        actual_config.mainPath, str(topicCnt), "contentImages", imageName + ".png"
+        actual_config.mainPath, str(topicCnt), "contentImages", imageName + ".jpg"
     )
 
     # Check if image already exists. If not, create it through API call
-    if not os.path.exists(imagePath_png):
+    if not os.path.exists(imagePath_jpg):
         imageUrl = makeAnApiCall_Image(topic, topicName + " - " + chapter, imageCnt)
         urllib.request.urlretrieve(imageUrl, imagePath_png)
         # Convert the image from .png ot .jpg
