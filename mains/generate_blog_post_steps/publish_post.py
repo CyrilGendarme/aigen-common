@@ -61,7 +61,7 @@ def doTasks():
             actual_config.mainPath, str(cnt + 1), "scheduled_steps"
         )
 
-        # A content creation step is not acheived, or the 7_publishing step token is present -> continue
+        # A content creation step is not acheieved, or the 7_publishing step token is present -> continue
         if actual_config.isScheduled and not are_all_steps_achieved(myStepsDir):
             continue
 
@@ -200,7 +200,7 @@ def doTasks():
             create_file_if_inexistant(
                 os.path.join(
                     actual_config.mainPath,
-                    str(cnt),
+                    str(cnt + 1),
                     "scheduled_steps",
                     "7_published__to_remove_if_republishing_needed",
                 )
