@@ -15,7 +15,7 @@ pip install langchain==0.0.330
 
 ## Run it as a CRON job
 in CLi: crontab e
-* * * * * /usr/bin/python3 /pathToProject/aigen-content-generator/mains/generate_blog_post.py >> /pathToProjects/aigen-content-generator/log.txt
+* * * * * /usr/bin/python3 /pathToProject/aigen-content-generator/mains/generate_blog_post.py >> /pathToProjects/aigen-content-generator/log.txt 2>&1
 
 ## What it does?
 
