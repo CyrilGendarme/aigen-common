@@ -59,6 +59,11 @@ def thread_function_createParagraphs(paragraph, h2, valNodeCnt, aTopic):
     aTopic.launchTextNode(paragraph + "\n", "p", valNodeCnt)
 
 
+# Launch a title or a paragraph content
+def thread_function_createOneTextualContent(content, case, valNodeCnt, aTopic):
+    aTopic.launchTextNode(content, case, valNodeCnt)
+
+
 def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
 
     wordDocPath = os.path.join(actual_config.mainPath, topicTitle + ".docx")
@@ -145,14 +150,14 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
         # Code made to concatenate text paragraphs related to a subtitle as a common bloc
         doc = Document(wordDocPath)
         concatenate_paragraph = ""
-        is_intro = True
+        # is_intro = True
         for paragraph in doc.paragraphs[1:]:
             if "Heading" in paragraph.style.name:
                 h2_list.append(paragraph.text)
-                if is_intro:
-                    is_intro = False
-                else:
-                    paragraph_list.append(concatenate_paragraph)
+                # if is_intro:
+                #     is_intro = False
+                # else:
+                paragraph_list.append(concatenate_paragraph)
                 concatenate_paragraph = ""
             else:
                 concatenate_paragraph += paragraph.text + "\n"
@@ -165,21 +170,32 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
     ):
         return
 
-    # Delegate then translation task to a Topic obj
-    contentCnt = 0
-    nodeCnt = 3  # start at two because Title, intro and TOC have already been added
+    # Delegate the translation task to a Topic obj, the work being executed in a thread
+
+    nodeCnt = 1  # start at 1 because Title
     for paragraph in paragraph_list:
         paragraph = removeHtmlFormatting(paragraph)
-        valNodeCnt = nodeCnt
         thread = threading.Thread(
-            target=thread_function_createParagraphs,
-            args=(paragraph, h2_list[contentCnt], valNodeCnt, aTopic),
-            name="thread_function_createParagraphs",
+            target=thread_function_createOneTextualContent,
+            args=(paragraph, "p", nodeCnt, aTopic),
+            name="thread_function_createOneTextualContent - paragraph",
         )
         mains_vars.contentThreads.append(thread)
         thread.start()
         nodeCnt += 2
-        contentCnt += 1
+        time.sleep(0.2)
+
+    nodeCnt = 2  # start at 2 because Title + intro
+    for h2 in h2_list:
+        h2 = removeHtmlFormatting(h2)
+        thread = threading.Thread(
+            target=thread_function_createOneTextualContent,
+            args=(h2, "2", nodeCnt, aTopic),
+            name="thread_function_createOneTextualContent - paragraph",
+        )
+        mains_vars.contentThreads.append(thread)
+        thread.start()
+        nodeCnt += 2
         time.sleep(0.2)
 
 
@@ -289,14 +305,18 @@ def doTasks():
         ):
             continue
 
-        # Generate intro
-        thread = threading.Thread(
-            target=thread_intro,
-            args=(topic, _topic, title),
-            name="thread_intro (createContent)",
-        )
-        mains_vars.contentThreads.append(thread)
-        thread.start()
+        # Generate intro, if not already done (savec in base .docx file)
+        if not is_step_achieved(
+            os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
+            2,  # step 2 = main content generation
+        ):
+            thread = threading.Thread(
+                target=thread_intro,
+                args=(topic, _topic, title),
+                name="thread_intro (createContent)",
+            )
+            mains_vars.contentThreads.append(thread)
+            thread.start()
 
         # We launch main (=english) text, then we launch translations
         thread = Thread(
