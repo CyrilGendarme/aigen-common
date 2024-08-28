@@ -230,7 +230,12 @@ def doTasks():
         # generate title
         if mains_vars.title_list[cnt - 1] != "":
             title = mains_vars.title_list[cnt - 1]
-            topic.add_title(title)
+            # topic.add_title() means launching content generation for the final .docx
+            if is_step_achieved(
+                os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
+                2,  # step 2 = main content generation
+            ):
+                topic.add_title(title)
         else:
             mains_vars.title_list[cnt - 1] = title = generate_title(topic, _topic)
 
