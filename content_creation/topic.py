@@ -86,6 +86,7 @@ def thread_traductionThenAddToGoodLinkedList(
         text = removeLastCharIfPeriod(text)
         # text = text.replace("\n", " ")
         text = removeFirstCharBlanc_and_ListFormatting(text)
+        text = custom_capitalize_text(text, lang)
 
     # chapter text
     elif case == "p" and not isToc:

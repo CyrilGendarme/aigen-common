@@ -1,6 +1,15 @@
+import os
+import sys
 import re
 
 from bs4 import BeautifulSoup
+from docx import Document
+
+current_dir = os.path.dirname(os.path.realpath(__file__))
+baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
+sys.path.insert(1, baseApp_dir)
+
+from helpers.langs_dictionnaries import *
 
 
 # used for images generation
@@ -399,3 +408,55 @@ def replaceBeaconsInString(stringWithBeacons, tokens, cnt=0):
         stringWithBeacons = stringWithBeacons.replace("$$$", valeur, 1)
 
     return stringWithBeacons
+
+
+def custom_capitalize_text(text, slug):
+
+    if slug == "ca":
+        slug = "ct"
+
+    if slug == "uk":
+        slug = "ua"
+        
+    # For Q-A sections, make sure to keep the same capitalization
+    if QA_dict[slug].lower() in text.lower():
+        return QA_dict[slug]
+    # Otherwise, apply custom capitalization
+    else:
+        words_not_to_capitalize = dict_wordsNotToCapitalize[slug]
+
+        # Case of the lang not ot be modified (asians, German)
+        if len(words_not_to_capitalize) == 0:
+            return
+
+        words = text.split()
+        modified_words = []
+        cnt = 0
+        for word in words:
+            if word.lower() not in words_not_to_capitalize or cnt == 0:
+                modified_words.append(word.capitalize())
+            else:
+                modified_words.append(word)
+            cnt += 1
+
+        return " ".join(modified_words)
+
+
+def custom_capitalize_docx(docx_path):
+    doc = Document(docx_path)
+
+    lang = docx_path.split("/")[-1].split(".")[0]
+
+    #  If base .docx, lang is "en"
+    if (" ") in lang:
+        lang = "English"
+
+    inv_lang_dict = {v: k for k, v in dict_langs_longer.items()}
+
+    slug = changeSomeExtension_inverted(inv_lang_dict.get(lang))
+
+    for paragraph in doc.paragraphs:
+        if paragraph.style.name in ["Heading 1", "Heading 2"]:
+            paragraph.text = custom_capitalize_text(paragraph.text, slug)
+
+    doc.save(docx_path)

@@ -1,136 +1,95 @@
+import os
+from docx import Document
+
+
 # Used because some projects have been merged in this one, using different langs identifiers
 def changeSomeExtension(ext):
-    if ext == "lt":
-        ext = "li"
-    elif ext == "tr":
-        ext = "tk"
-    elif ext == "lv":
-        ext = "la"
-    elif ext == "sk":
-        ext = "sl"
-    elif ext == "da":
-        ext = "dk"
-    elif ext == "ca":
-        ext = "ct"
-    return ext
+    if ext in dict_extension_changes:
+        return dict_extension_changes[ext]
+    else:
+        return ext
+
+
+def changeSomeExtension_inverted(ext):
+    dict_inverted = {v: k for k, v in dict_extension_changes.items()}
+    if ext in dict_inverted:
+        return dict_inverted[ext]
+    else:
+        return ext
+
+
+dict_extension_changes = {
+    "lt": "li",
+    "tr": "tk",
+    "lv": "la",
+    "sk": "sl",
+    "da": "dk",
+    "ca": "ct",
+}
 
 
 def getLangLonger(lang):
     lang = changeSomeExtension(lang)
+    return dict_langs_longer[lang]
 
-    if lang == "en":
-        lang = "English"
-    elif lang == "nl":
-        lang = "Dutch"
-    elif lang == "de":
-        lang = "German"
-    elif lang == "fr":
-        lang = "French"
-    elif lang == "es":
-        lang = "Spanish"
-    elif lang == "it":
-        lang = "Italian"
-    elif lang == "pt":
-        lang = "Portuguese"
-    elif lang == "ja":
-        lang = "Japanese"
-    elif lang == "zh":
-        lang = "Chinese"
-    elif lang == "ar":
-        lang = "Arabic"
-    elif lang == "hi":
-        lang = "Hindi"
-    elif lang == "ma":
-        lang = "Marathi"
-    elif lang == "tm":
-        lang = "Tamil"
-    elif lang == "gu":
-        lang = "Gujarati"
-    elif lang == "se":
-        lang = "Swedish"
-    elif lang == "sv":
-        lang = "Swedish"
-    elif lang == "dk":
-        lang = "Danish"
-    elif lang == "no":
-        lang = "Norwegian"
-    elif lang == "ir":
-        lang = "Irish"
-    elif lang == "fi":
-        lang = "Finnish"
-    elif lang == "tk":
-        lang = "Turkish"
-    elif lang == "pl":
-        lang = "Polish"
-    elif lang == "ru":
-        lang = "Russian"
-    elif lang == "ro":
-        lang = "Romanian"
-    elif lang == "hu":
-        lang = "Hungarian"
-    elif lang == "cz":
-        lang = "Czech"
-    elif lang == "he":
-        lang = "Hebrew"
-    elif lang == "sh":
-        lang = "Serbo-Croatian"
-    elif lang == "lu":
-        lang = "Luxembourgish"
-    elif lang == "la":
-        lang = "Latvian"
-    elif lang == "li":
-        lang = "Lithuanian"
-    elif lang == "bs":
-        lang = "Bosnian"
-    elif lang == "gk":
-        lang = "Greek"
-    elif lang == "ua":
-        lang = "Ukrainian"
-    elif lang == "bu":
-        lang = "Bulgarian"
-    elif lang == "sl":
-        lang = "Slovak"
-    elif lang == "hr":
-        lang = "Croatian"
-    elif lang == "ct":
-        lang = "Catalan"
-    elif lang == "is":
-        lang = "Icelandic"
-    elif lang == "si":
-        lang = "Slovenian"
-    elif lang == "ko":
-        lang = "Korean"
-    elif lang == "ee":
-        lang = "Estonian"
-    elif lang == "rs":
-        lang = "Serbian"
-    elif lang == "za":
-        lang = "Afrikaans"
-    if lang == "ceb":
-        lang = "Cebuano"
-    elif lang == "id":
-        lang = "Indonesian"
-    elif lang == "jv":
-        lang = "Javanese"
-    elif lang == "km":
-        lang = "Khmer"
-    elif lang == "th":
-        lang = "Thai"
-    elif lang == "mr":
-        lang = "Marathi"
-    elif lang == "ms":
-        lang = "Malay"
-    elif lang == "my":
-        lang = "Burmese"
-    elif lang == "tl":
-        lang = "Tagalog"
-    elif lang == "uk":
-        lang = "Ukrainian"
-    elif lang == "sr":
-        lang = "Serbian"
 
-    return lang
-
+dict_langs_longer = {
+    "en": "English",
+    "nl": "Dutch",
+    "de": "German",
+    "fr": "French",
+    "es": "Spanish",
+    "it": "Italian",
+    "pt": "Portuguese",
+    "ja": "Japanese",
+    "zh": "Chinese",
+    "ar": "Arabic",
+    "hi": "Hindi",
+    "ma": "Marathi",
+    "tm": "Tamil",
+    "gu": "Gujarati",
+    "se": "Swedish",
+    "sv": "Swedish",
+    "dk": "Danish",
+    "no": "Norwegian",
+    "ir": "Irish",
+    "fi": "Finnish",
+    "tk": "Turkish",
+    "pl": "Polish",
+    "ru": "Russian",
+    "ro": "Romanian",
+    "hu": "Hungarian",
+    "cz": "Czech",
+    "he": "Hebrew",
+    "sh": "Serbo-Croatian",
+    "lu": "Luxembourgish",
+    "la": "Latvian",
+    "li": "Lithuanian",
+    "bs": "Bosnian",
+    "gk": "Greek",
+    "ua": "Ukrainian",
+    "bu": "Bulgarian",
+    "sl": "Slovak",
+    "hr": "Croatian",
+    "ct": "Catalan",
+    "is": "Icelandic",
+    "si": "Slovenian",
+    "ko": "Korean",
+    "ee": "Estonian",
+    "rs": "Serbian",
+    "za": "Afrikaans",
+    "ceb": "Cebuano",
+    "id": "Indonesian",
+    "jv": "Javanese",
+    "km": "Khmer",
+    "th": "Thai",
+    "mr": "Marathi",
+    "ms": "Malay",
+    "my": "Burmese",
+    "tl": "Tagalog",
+    "uk": "Ukrainian",
+    "sr": "Serbian",
+}
 
 toc_translations = {
     "en": "Table of contents:",
@@ -210,10 +169,12 @@ QA_dict = {
     "gu": "સામાન્ય પ્રશ્નો",
     "sv": "Vanliga frågor",
     "dk": "Ofte stillede spørgsmål",
+    "da": "Ofte stillede spørgsmål",
     "no": "Ofte stilte spørsmål",
     "ir": "پرسش‌های متداول (س-ج)",
     "fi": "Usein kysytyt kysymykset",
     "tk": "Sıkça Sorulan Sorular",
+    "tr": "Sıkça Sorulan Sorular",
     "pl": "Najczęściej zadawane pytania",
     "ru": "Часто задаваемые вопросы",
     "ro": "Întrebări frecvente",
@@ -224,6 +185,7 @@ QA_dict = {
     "lu": "Häufig gestallte Froen",
     "la": "Saepe interrogata",
     "li": "Dažniausiai užduodami klausimai",
+    "lt": "Dažniausiai užduodami klausimai",
     "bs": "Često postavljana pitanja",
     "gk": "Συχνές Ερωτήσεις (Σ-Ε)",
     "ua": "Часті питання",
@@ -248,6 +210,8 @@ QA_dict = {
     "tl": "Madalas Itanong (MI)",
     "uk": "Поширені питання",
     "sr": "Честа питања",
+    "sk": "Často kladené otázky (Q-A)",
+    "lv": "Bieži uzdotie jautājumi (Q-A)"
 }
 
 Conclusion_dict = {
@@ -506,4 +470,1008 @@ dict_outboundLinksSection = {
     "ja": "<h2>テーマを深める</h2><p>いくつかのソース、リソース、および参照：</p>",
     "hr": "<h2>Za produbljivanje teme</h2><p>Neki izvori, resursi i reference:</p>",
     "sv": "<h2>För att fördjupa ämnet</h2><p>Några källor, resurser och referenser:</p>",
+}
+
+dict_wordsNotToCapitalize = {
+    "en": list(
+        set(
+            [
+                "a",
+                "the",
+                "an",
+                "of",
+                "by",
+                "for",
+                "and",
+                "but",
+                "or",
+                "nor",
+                "so",
+                "yet",
+                "as",
+                "at",
+                "in",
+                "on",
+                "to",
+                "with",
+                "from",
+                "into",
+                "onto",
+                "upon",
+                "out",
+                "about",
+                "after",
+                "before",
+                "during",
+                "under",
+                "over",
+                "between",
+                "among",
+            ]
+        )
+    ),
+    "nl": list(
+        set(
+            [
+                "een",
+                "de",
+                "het",
+                "van",
+                "door",
+                "voor",
+                "en",
+                "maar",
+                "of",
+                "noch",
+                "dus",
+                "toch",
+                "als",
+                "bij",
+                "in",
+                "op",
+                "naar",
+                "met",
+                "uit",
+                "over",
+                "tussen",
+                "onder",
+                "boven",
+                "a",
+                "an",
+                "the",
+                "by",
+                "for",
+                "and",
+                "but",
+                "or",
+                "nor",
+                "so",
+                "yet",
+                "as",
+                "at",
+                "into",
+                "onto",
+                "upon",
+                "out",
+                "about",
+                "into",
+                "onto",
+                "voor",
+                "tijdens",
+                "onder",
+                "over",
+                "tussen",
+                "tussen",
+            ]
+        )
+    ),
+    "fr": list(
+        set(
+            [
+                "un",
+                "une",
+                "le",
+                "la",
+                "les",
+                "de",
+                "du",
+                "des",
+                "à",
+                "au",
+                "aux",
+                "et",
+                "mais",
+                "ou",
+                "ni",
+                "donc",
+                "encore",
+                "comme",
+                "à",
+                "in",
+                "on",
+                "à",
+                "avec",
+                "de",
+                "dans",
+                "sur",
+                "sur",
+                "out",
+                "à propos",
+                "après",
+                "avant",
+                "pendant",
+                "sous",
+                "sur",
+                "entre",
+                "parmi",
+            ]
+        )
+    ),
+    "es": list(
+        set(
+            [
+                "un",
+                "una",
+                "unos",
+                "unas",
+                "el",
+                "la",
+                "los",
+                "las",
+                "de",
+                "del",
+                "a",
+                "ante",
+                "bajo",
+                "cabe",
+                "con",
+                "contra",
+                "de",
+                "desde",
+                "en",
+                "entre",
+                "hacia",
+                "hasta",
+                "para",
+                "por",
+                "según",
+                "sin",
+                "so",
+                "sobre",
+                "tras",
+                "versus",
+                "vía",
+                "a",
+                "el",
+                "un",
+                "de",
+                "por",
+                "para",
+                "y",
+                "pero",
+                "o",
+                "ni",
+                "entonces",
+                "sin",
+                "como",
+                "en",
+                "en",
+                "en",
+                "a",
+                "con",
+                "de",
+                "en",
+                "sobre",
+                "sobre",
+                "fuera",
+                "sobre",
+                "después",
+                "antes",
+                "durante",
+                "bajo",
+                "sobre",
+                "entre",
+                "entre",
+            ]
+        )
+    ),
+    "it": list(
+        set(
+            [
+                "un",
+                "una",
+                "uno",
+                "un'",
+                "il",
+                "lo",
+                "la",
+                "i",
+                "gli",
+                "le",
+                "di",
+                "del",
+                "dello",
+                "della",
+                "dei",
+                "degli",
+                "delle",
+                "a",
+                "ad",
+                "al",
+                "allo",
+                "alla",
+                "ai",
+                "agli",
+                "alle",
+                "da",
+                "dal",
+                "dallo",
+                "dalla",
+                "dai",
+                "dagli",
+                "dalle",
+                "in",
+                "nel",
+                "nello",
+                "nella",
+                "nei",
+                "negli",
+                "nelle",
+                "con",
+                "col",
+                "coi",
+                "su",
+                "sul",
+                "sullo",
+                "sulla",
+                "sui",
+                "sugli",
+                "sulle",
+                "per",
+                "tra",
+                "fra",
+            ]
+        )
+    ),
+    "pt": list(
+        set(
+            [
+                "um",
+                "uma",
+                "uns",
+                "umas",
+                "o",
+                "a",
+                "os",
+                "as",
+                "de",
+                "do",
+                "da",
+                "dos",
+                "das",
+                "à",
+                "ao",
+                "às",
+                "aos",
+                "e",
+                "mas",
+                "ou",
+                "nem",
+                "por",
+                "para",
+                "pelo",
+                "pela",
+                "pelos",
+                "pelas",
+                "com",
+                "sem",
+                "sob",
+                "sobre",
+                "sobres",
+                "entre",
+                "entre",
+                "a",
+                "o",
+                "um",
+                "de",
+                "por",
+                "para",
+                "e",
+                "mas",
+                "ou",
+                "nem",
+                "assim",
+                "ainda",
+                "como",
+                "em",
+                "em",
+                "em",
+                "para",
+                "com",
+                "de",
+                "em",
+                "onto",
+                "sobre",
+                "fora",
+                "sobre",
+                "depois",
+                "antes",
+                "durante",
+                "sob",
+                "sobre",
+                "entre",
+                "entre",
+            ]
+        )
+    ),
+    "lt": list(
+        set(
+            [
+                "a",
+                "the",
+                "an",
+                "iš",
+                "iki",
+                "už",
+                "ir",
+                "bet",
+                "arba",
+                "nei",
+                "taip",
+                "tačiau",
+                "kaip",
+                "kaip",
+                "į",
+                "ant",
+                "į",
+                "su",
+                "nuo",
+                "į",
+                "ant",
+                "ant",
+                "iš",
+                "apie",
+                "po",
+                "prieš",
+                "per",
+                "pagal",
+                "per",
+                "tarp",
+                "tarp",
+            ]
+        )
+    ),
+    "ru": list(
+        set(
+            [
+                "a",
+                "the",
+                "an",
+                "of",
+                "by",
+                "for",
+                "and",
+                "but",
+                "or",
+                "nor",
+                "so",
+                "yet",
+                "as",
+                "at",
+                "in",
+                "on",
+                "to",
+                "с",
+                "from",
+                "в",
+                "onto",
+                "на",
+                "out",
+                "about",
+                "после",
+                "до",
+                "во время",
+                "под",
+                "над",
+                "между",
+                "среди",
+            ]
+        )
+    ),
+    "lv": list(
+        set(
+            [
+                "a",
+                "the",
+                "an",
+                "no",
+                "pie",
+                "par",
+                "un",
+                "bet",
+                "vai",
+                "ne",
+                "tā",
+                "vēl",
+                "kā",
+                "pie",
+                "iekšā",
+                "ieslēgts",
+                "uz",
+                "ar",
+                "no",
+                "iekšā",
+                "uz",
+                "uz",
+                "ārā",
+                "par",
+                "pēc",
+                "pirms",
+                "laikā",
+                "zem",
+                "pāri",
+                "starp",
+                "starp",
+            ]
+        )
+    ),
+    "ua": list(
+        set(
+            [
+                "а",
+                "the",
+                "an",
+                "з",
+                "від",
+                "за",
+                "і",
+                "але",
+                "або",
+                "ні",
+                "так",
+                "ще",
+                "як",
+                "при",
+                "в",
+                "увімкнено",
+                "до",
+                "з",
+                "від",
+                "в",
+                "на",
+                "на",
+                "назовні",
+                "про",
+                "після",
+                "раніше",
+                "протягом",
+                "під",
+                "над",
+                "між",
+                "серед",
+            ]
+        )
+    ),
+    "hu": list(
+        set(
+            [
+                "a",
+                "a",
+                "an",
+                "of",
+                "által",
+                "for",
+                "és",
+                "de",
+                "vagy",
+                "sem",
+                "így",
+                "még",
+                "mint",
+                "at",
+                "benn",
+                "on",
+                "hoz",
+                "vel",
+                "tól",
+                "ba",
+                "ra",
+                "rá",
+                "ki",
+                "körülbelül",
+                "után",
+                "előtt",
+                "alatt",
+                "alatt",
+                "felett",
+                "között",
+                "között",
+            ]
+        )
+    ),
+    "tr": list(
+        set(
+            [
+                "a",
+                "o",
+                "an",
+                "of",
+                "tarafından",
+                "için",
+                "ve",
+                "ama",
+                "veya",
+                "nor",
+                "Yani",
+                "Henüz",
+                "gibi",
+                "at",
+                "içinde",
+                "açık",
+                "için",
+                "ile",
+                "kimden",
+                "içine",
+                "üzerine",
+                "üzerine",
+                "Dışarı",
+                "Hakkında",
+                "sonra",
+                "önce",
+                "sırasında",
+                "altında",
+                "üzerine",
+                "arasında",
+                "arasında",
+            ]
+        )
+    ),
+    "no": list(
+        set(
+            [
+                "a",
+                "the",
+                "an",
+                "av",
+                "av",
+                "for",
+                "og",
+                "men",
+                "eller",
+                "heller",
+                "så",
+                "ennå",
+                "som",
+                "at",
+                "i",
+                "på",
+                "til",
+                "med",
+                "fra",
+                "inn i",
+                "på",
+                "på",
+                "ut",
+                "om",
+                "etter",
+                "før",
+                "under",
+                "under",
+                "over",
+                "mellom",
+                "blant",
+            ]
+        )
+    ),
+    "za": list(
+        set(
+            [
+                "a",
+                "die",
+                "'n",
+                "van",
+                "deur",
+                "vir",
+                "en",
+                "maar",
+                "of",
+                "nog nie",
+                "so",
+                "nog",
+                "soos",
+                "by",
+                "in",
+                "aan",
+                "aan",
+                "met",
+                "van",
+                "in",
+                "op",
+                "op",
+                "uit",
+                "oor",
+                "na",
+                "voor",
+                "tydens",
+                "onder",
+                "oor",
+                "tussen",
+                "onder",
+            ]
+        )
+    ),
+    "pl": list(
+        set(
+            [
+                "a",
+                "the",
+                "an",
+                "of",
+                "by",
+                "for",
+                "i",
+                "ale",
+                "lub",
+                "ani",
+                "więc",
+                "jeszcze",
+                "as",
+                "w",
+                "w",
+                "na",
+                "do",
+                "z",
+                "od",
+                "do",
+                "na",
+                "na",
+                "na zewnątrz",
+                "około",
+                "po",
+                "przed",
+                "podczas",
+                "pod",
+                "nad",
+                "pomiędzy",
+                "wśród",
+            ]
+        )
+    ),
+    "id": list(
+        set(
+            [
+                "a",
+                "yang",
+                "sebuah",
+                "dari",
+                "oleh",
+                "untuk",
+                "dan",
+                "tapi",
+                "atau",
+                "maupun",
+                "jadi",
+                "namun",
+                "sebagai",
+                "di",
+                "dalam",
+                "pada",
+                "untuk",
+                "dengan",
+                "dari",
+                "ke",
+                "ke",
+                "pada",
+                "keluar",
+                "tentang",
+                "setelah",
+                "sebelum",
+                "selama",
+                "bawah",
+                "atas",
+                "antara",
+                "antara",
+            ]
+        )
+    ),
+    "ro": list(
+        set(
+            [
+                "a",
+                "the",
+                "an",
+                "de",
+                "de",
+                "pentru",
+                "și",
+                "dar",
+                "or",
+                "nici",
+                "so",
+                "yet",
+                "as",
+                "at",
+                "in",
+                "on",
+                "to",
+                "cu",
+                "de la",
+                "în",
+                "pe",
+                "pe",
+                "afară",
+                "despre",
+                "după",
+                "înainte",
+                "în timpul",
+                "sub",
+                "peste",
+                "între",
+                "între",
+            ]
+        )
+    ),
+    "ct": list(
+        set(
+            [
+                "a",
+                "el",
+                "la",
+                "un",
+                "de",
+                "per",
+                "per",
+                "i",
+                "però",
+                "o",
+                "ni",
+                "així",
+                "encara",
+                "com",
+                "a",
+                "en",
+                "activat",
+                "a",
+                "amb",
+                "de",
+                "en",
+                "amunt",
+                "sobre",
+                "fora",
+                "sobre",
+                "després",
+                "abans",
+                "durant",
+                "a sota",
+                "sobre",
+                "entre",
+                "entre",
+            ]
+        )
+    ),
+    "sk": list(
+        set(
+            [
+                "a",
+                "ten",
+                "an",
+                "z",
+                "by",
+                "pre",
+                "a",
+                "ale",
+                "alebo",
+                "ani",
+                "tak",
+                "zatiaľ",
+                "ako",
+                "at",
+                "v",
+                "zapnuté",
+                "do",
+                "s",
+                "od",
+                "do",
+                "na",
+                "na",
+                "von",
+                "o",
+                "po",
+                "pred",
+                "počas",
+                "pod",
+                "pre",
+                "medzi",
+                "medzi",
+            ]
+        )
+    ),
+    "da": list(
+        set(
+            [
+                "en",
+                "de",
+                "en",
+                "af",
+                "ved",
+                "for",
+                "og",
+                "men",
+                "eller",
+                "heller",
+                "så",
+                "endnu",
+                "som",
+                "på",
+                "i",
+                "på",
+                "til",
+                "med",
+                "fra",
+                "til",
+                "på",
+                "på",
+                "ud",
+                "om",
+                "efter",
+                "før",
+                "under",
+                "under",
+                "over",
+                "mellem",
+                "blandt",
+            ]
+        )
+    ),
+    "fi": list(
+        set(
+            [
+                "a",
+                "the",
+                "an",
+                "of",
+                "tekijä",
+                "for",
+                "ja",
+                "mutta",
+                "tai",
+                "ei",
+                "niin",
+                "vielä",
+                "kuten",
+                "at",
+                "sisään",
+                "päällä",
+                "to",
+                "kanssa",
+                "alkaen",
+                "sisään",
+                "päälle",
+                "päälle",
+                "ulos",
+                "noin",
+                "jälkeen",
+                "ennen",
+                "aikana",
+                "alla",
+                "yli",
+                "välillä",
+                "joukossa",
+            ]
+        )
+    ),
+    "hr": list(
+        set(
+            [
+                "a",
+                "the",
+                "an",
+                "od",
+                "po",
+                "za",
+                "i",
+                "ali",
+                "ili",
+                "ni",
+                "tako",
+                "još",
+                "kao",
+                "na",
+                "u",
+                "na",
+                "do",
+                "s",
+                "iz",
+                "u",
+                "na",
+                "na",
+                "van",
+                "oko",
+                "nakon",
+                "prije",
+                "tijekom",
+                "pod",
+                "nad",
+                "između",
+                "među",
+            ]
+        )
+    ),
+    "sv": list(
+        set(
+            [
+                "a",
+                "the",
+                "an",
+                "od",
+                "by",
+                "za",
+                "in",
+                "ampak",
+                "ali",
+                "niti",
+                "torej",
+                "še",
+                "kot",
+                "pri",
+                "v",
+                "vklopljeno",
+                "do",
+                "z",
+                "od",
+                "v",
+                "na",
+                "ob",
+                "ven",
+                "približno",
+                "po",
+                "prej",
+                "med",
+                "pod",
+                "čez",
+            ]
+        )
+    ),
+    # "lu": list(
+    #     set(
+    #         [
+    #             "a",
+    #             "den",
+    #             "an",
+    #             "vun",
+    #             "vun",
+    #             "fir",
+    #             "an",
+    #             "awer",
+    #             "oder",
+    #             "net",
+    #             "sou",
+    #             "nach",
+    #             "wéi",
+    #             "an",
+    #             "an",
+    #             "op",
+    #             "zu",
+    #             "mat",
+    #             "vun",
+    #             "an",
+    #             "op",
+    #             "op",
+    #             "aus",
+    #             "iwwer",
+    #             "nach",
+    #             "virdrun",
+    #             "während",
+    #             "ënner",
+    #             "iwwer",
+    #             "tëscht",
+    #             "ënnert",
+    #         ]
+    #     )
+    # ),
+    "lu": [],
+    "de": [],
+    "ja": [],
+    "ko": [],
+    "zh": [],
 }
