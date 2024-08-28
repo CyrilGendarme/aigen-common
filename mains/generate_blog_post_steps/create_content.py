@@ -181,7 +181,6 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
     nodeCnt = 2  # start at 2 because Title + intro
     for h2 in h2_list:
         h2 = removeHtmlFormatting(h2)
-        print(h2)
         thread = threading.Thread(
             target=thread_function_createOneTextualContent,
             args=(h2, "2", nodeCnt, aTopic),

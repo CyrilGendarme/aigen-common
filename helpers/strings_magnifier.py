@@ -417,7 +417,7 @@ def custom_capitalize_text(text, slug):
 
     if slug == "uk":
         slug = "ua"
-        
+
     # For Q-A sections, make sure to keep the same capitalization
     if QA_dict[slug].lower() in text.lower():
         return QA_dict[slug]

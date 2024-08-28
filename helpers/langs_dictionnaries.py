@@ -211,7 +211,7 @@ QA_dict = {
     "uk": "Поширені питання",
     "sr": "Честа питања",
     "sk": "Často kladené otázky (Q-A)",
-    "lv": "Bieži uzdotie jautājumi (Q-A)"
+    "lv": "Bieži uzdotie jautājumi (Q-A)",
 }
 
 Conclusion_dict = {
