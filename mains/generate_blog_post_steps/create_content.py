@@ -52,13 +52,6 @@ def thread_image(topic, chapter, topicName, imageCnt, topicCnt):
     topic.nbOfImageThreadRunning -= 1
 
 
-# Launch a chapter (title + content)
-def thread_function_createParagraphs(paragraph, h2, valNodeCnt, aTopic):
-    aTopic.launchTextNode(h2, "2", valNodeCnt)
-    valNodeCnt += 1
-    aTopic.launchTextNode(paragraph + "\n", "p", valNodeCnt)
-
-
 # Launch a title or a paragraph content
 def thread_function_createOneTextualContent(content, case, valNodeCnt, aTopic):
     aTopic.launchTextNode(content, case, valNodeCnt)
@@ -188,6 +181,7 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
     nodeCnt = 2  # start at 2 because Title + intro
     for h2 in h2_list:
         h2 = removeHtmlFormatting(h2)
+        print(h2)
         thread = threading.Thread(
             target=thread_function_createOneTextualContent,
             args=(h2, "2", nodeCnt, aTopic),
