@@ -68,6 +68,8 @@ def makeAnApiCall(
     useModel_2=False,
 ):
 
+    mains_vars.hasCreatedContent = True
+
     timeToSleep = 5
 
     presence_penalty_toUse = openAI_config.presence_penalty
@@ -149,6 +151,8 @@ def makeAnApiCall(
 
 def makeAnApiCall_findBestTags(txt, tags):
 
+    mains_vars.hasCreatedContent = True
+
     promptTxt = f"Associe des mots-clés pertinents (très haut niveau de collération) à ce texte en utilisant la liste suivante :  \n{', ' .join(tags)}\n\nSélectionne au maximum 2 mots-clés réellement pertinents (c'est ok si tu en proposes 0, 1 ou 2) de la liste pour les associer au texte suivant : \n\"{txt}\""
 
     hasBeenDone = False
@@ -195,6 +199,8 @@ def makeAnApiCall_findBestTags(txt, tags):
 
 
 def makeAnApiCall_forContentOptimization(txt, isQA=False):
+
+    mains_vars.hasCreatedContent = True
 
     if isQA:
         if mains_vars.promptLang == "en":
@@ -313,6 +319,8 @@ def makeAnApiCall_Traduction_simple(
     tokens=openAI_config.tokenLimit,
     isForShopifyBulkTrad=False,
 ):
+
+    mains_vars.hasCreatedContent = True
 
     keepTechnicalEnglsihTerms = False
     if openAI_config.blogName == "CGEN Web Development":

@@ -337,7 +337,8 @@ def doTasks():
         # imageCnt += 1
 
     # some time to be sure that all quick jobs needed before launching API call threads are achieved before waiting for them to be finished
-    time.sleep(10)
+    if (mains_vars.hasCreatedContent):
+        time.sleep(10)
 
     # Waiting for all threads and jobs to be finished
     for thread in mains_vars.contentThreads:

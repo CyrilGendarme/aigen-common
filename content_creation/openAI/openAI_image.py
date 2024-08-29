@@ -46,6 +46,7 @@ def avoidForbiddenWord(imageName):
 
 
 def makeAnApiCall_Image(topic, imageName, cnt):
+    mains_vars.hasCreatedContent = True
     hasBeenDone = False
     imageName = removeXbeforeChapterTitle(imageName)
     imageName = optimizePrompt(imageName)

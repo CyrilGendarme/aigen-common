@@ -37,6 +37,7 @@ promptLang = "en"
 
 bookDoc = None
 
+hasCreatedContent = False
 
 def resetmains_vars():
     global chaptersList_list
