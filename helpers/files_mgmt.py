@@ -131,19 +131,20 @@ def try_create_dir(path):
         pass
 
 
-def is_step_achieved(directory, integer):
+def is_step_achieved(directory, *integers):
     if not os.path.exists(directory):
         print(f"Directory '{directory}' does not exist.")
         return False
+    
+    for integer in integers:
+        # Basically, a step is considered achieved its associated .txt file has been removed.
+        pattern = re.compile(rf"^{integer}.*$")
 
-    # Basically, a step is considered achieved its associated .txt file has been removed.
-    pattern = re.compile(rf"^{integer}.*$")
-
-    for filename in os.listdir(directory):
-        # Check if the file name matches the pattern
-        if pattern.match(filename):
-            # log_error(f"step nb{integer} not achieved")
-            return False
+        for filename in os.listdir(directory):
+            # Check if the file name matches the pattern
+            if pattern.match(filename):
+                # log_error(f"step nb{integer} not achieved")
+                return False
 
     # log_error(f"step nb{integer} achieved")
     return True
