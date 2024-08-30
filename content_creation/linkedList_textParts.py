@@ -57,10 +57,11 @@ class LinkedList:
         self.translationsAlreadyDone = True
         if not os.path.exists(self.wordDocPath):
             self.translationsAlreadyDone = False
-            custom_log("Creating " + self.wordDocPath)
+            custom_log("Creating " + self.wordDocPath, 3)
+            
         # Gotta split the check, because if word doesn't exist, throw PackageNotFoundError
         elif (
-            not len(
+            len(
                 " ".join(
                     [
                         paragraph.text
@@ -71,6 +72,7 @@ class LinkedList:
             == 0
         ):
             self.translationsAlreadyDone = False
+            custom_log("Not enough content in " + self.wordDocPath, 3)
 
     def getTranslationsAlreadyDone(self):
         return self.translationsAlreadyDone
