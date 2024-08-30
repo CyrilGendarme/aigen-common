@@ -54,6 +54,27 @@ class LinkedList:
         self.lang = lang
         self.topic = _topic
 
+        self.translationsAlreadyDone = True
+        if not os.path.exists(self.wordDocPath):
+            self.translationsAlreadyDone = False
+            print("Creating " + self.wordDocPath)
+        # Gotta split the check, because if word doesn't exist, throw PackageNotFoundError
+        elif (
+            not len(
+                " ".join(
+                    [
+                        paragraph.text
+                        for paragraph in Document(self.wordDocPath).paragraphs
+                    ]
+                )
+            )
+            == 0
+        ):
+            self.translationsAlreadyDone = False
+
+    def getTranslationsAlreadyDone(self):
+        return self.translationsAlreadyDone
+
     def getTranslatedTopic(self):
         if self.lang != mains_vars.promptLang:
             return makeAnApiCall_Traduction_simple(self.topic, self.lang)
@@ -140,19 +161,7 @@ class LinkedList:
 
     def closeDoc(self):
         # Only save if content is required, otherwise it would erase the .docx file with empty content
-        if (
-            not os.path.exists(self.wordDocPath)
-            or len(
-                " ".join(
-                    [
-                        paragraph.text
-                        for paragraph in Document(self.wordDocPath).paragraphs
-                    ]
-                )
-            )
-            == 0
-        ):
-
+        if not self.translationsAlreadyDone:
             self.doc.save(self.wordDocPath)
             if mains_vars.bookDoc != None:
                 word_translation_formatting.do_tasks(self.lang, self.wordDocPath)
