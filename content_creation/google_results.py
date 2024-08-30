@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 from googlesearch import search
 
 import sites_config.actual_config as actual_config
-from helpers.debugging import log_error
+from helpers.debugging import custom_log
 
 # Done to avoid too much unrelated websites
 nb_domains_to_check = 15
@@ -190,14 +190,14 @@ def getgoogle_results(query, lang, cnt):
         actual_config.mainPath, str(cnt), "outboundLinks_" + lang + ".txt"
     )
 
-    log_error("S - google results started for : " + lang)
+    custom_log("S - google results started for : " + lang)
 
     line_count = 0
     with open(pathOutboundLinks, "r") as file:
         for line in file:
             line_count += 1
     if line_count > 2:
-        log_error("F - google results finished for : " + lang)
+        custom_log("F - google results finished for : " + lang)
         return
 
     user_agent = getRandomUserAgent(lang)
@@ -244,4 +244,4 @@ def getgoogle_results(query, lang, cnt):
         with open(pathOutboundLinks, "a") as file:
             file.write(good_result + "\n")
 
-    log_error("F - google results finished for : " + lang)
+    custom_log("F - google results finished for : " + lang)

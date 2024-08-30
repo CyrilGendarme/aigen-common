@@ -144,7 +144,7 @@ def doTasks():
 
             if actual_config.site == "LPDB":
 
-                print("!!!!!! LPDB vignette system to be reworked")
+                custom_log("!!!!!! LPDB vignette system to be reworked", 4)
                 sys.exit(1)
 
                 # createVignetteImage(

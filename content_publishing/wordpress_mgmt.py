@@ -66,7 +66,7 @@ def get_image_url_from_url(url):
             return None
 
     except Exception as e:
-        print(f"An error occurred get_image_from_url: {e}")
+        custom_log(f"An error occurred get_image_from_url: {e}", 4)
         return None
 
 
@@ -109,7 +109,7 @@ def cgen_wp_insertImg(imageCaption, imageURL, isLocalFile=False):
             files = None  # Initialize files variable
 
             if isLocalFile:
-                print("\n\n\n\n" + imageURL)
+                custom_log(imageURL)
                 with open(imageURL, "rb") as file:
                     file_content = file.read()  # Read file content
                     files = {
@@ -136,14 +136,11 @@ def cgen_wp_insertImg(imageCaption, imageURL, isLocalFile=False):
             return resp
         except Exception as e:
             pseudoConvergenve += 1
-            print(
-                "$$$$$$$$$$$$$$ ERROR UPLAODING IMG TO WORDPRESS...... "
-                + imageURL
-                + " "
-                + str(e)
+            custom_log(
+                f"$$$$$$$$$$$$$$ ERROR UPLAODING IMG TO WORDPRESS...... \n{imageURL}\n{str(e)}"
             )
             if response_data != None:
-                print(response_data)
+                custom_log(response_data, 4)
             time.sleep(5)
             if pseudoConvergenve >= 10:
                 sys.exit(1)
@@ -252,9 +249,6 @@ class articleMgmt(articleMgmt):
         self.createFeaturedProductsSection()
         self.createOutboundLinksSection()
 
-        print("\n\n\n")
-        print(self.body_html)
-
         cgen_wp_publishPost(
             self.title,
             self.body_html,
@@ -327,15 +321,14 @@ class articleMgmt(articleMgmt):
                         url,
                         show_more_dict[changeSomeExtension(self.lang)],
                     )
-                    # print(toAdd)
                     return toAdd
             else:
-                print(
-                    f"Failed to retrieve products. Status code: {response.status_code}"
+                custom_log(
+                    f"Failed to retrieve products. Status code: {response.status_code}", 4
                 )
 
         except Exception as e:
-            print(f"An error occurred: {e}")
+            custom_log(f"An error occurred in getFeaturedProdSectionMainHtml() : {e}", 4)
 
     def createFeaturedProductsSection(self, prodId=None):
 

@@ -128,7 +128,7 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
                 testPassed = True
 
             else:
-                log_error(
+                custom_log(
                     " AI sent shitty all post content $$$$$$$$$$$$$  "
                     + str(len(h2_list))
                     + "  "
@@ -136,7 +136,7 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
                     4,
                     0,
                 )
-                log_error(content, 0, 0)
+                custom_log(content, 0, 0)
 
     # If the base content .docx file already exists, load it
     else:
@@ -344,7 +344,7 @@ def doTasks():
         for thread in mains_vars.contentThreads:
             thread.join()
 
-        log_error("All conthent threads finished", 3, 0)
+        custom_log("All conthent threads finished", 3, 0)
 
         cnt = 0
         for _topic in mains_vars.topics:
@@ -360,13 +360,13 @@ def doTasks():
     else:
         time.sleep(5)
 
-        log_error(
-            "!!!!!!!! "
-            + _topic
-            + " finished !!!!!!!!!!!!   (threading. active_count()  = "
-            + str(threading.active_count())
-            + ")"
-        )
+    custom_log(
+        "!!!!!!!! "
+        + _topic
+        + " finished !!!!!!!!!!!!   (threading. active_count()  = "
+        + str(threading.active_count())
+        + ")"
+    )
 
 
 def doTasks_livreTrad(topic):
@@ -464,7 +464,7 @@ def doTasks_livreTrad(topic):
             topic.linked_list_ListLangs[cntLang].removeAllRemovableNodes()
         cntLang += 1
 
-    log_error(
+    custom_log(
         "!!!!!!!!  finished !!!!!!!!!!!!   (threading. active_count()  = "
         + str(threading.active_count())
         + ")"

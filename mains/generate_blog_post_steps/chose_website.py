@@ -160,7 +160,6 @@ def doTasks(website):
         mains_vars.promptLang = INVITE.promptLang
 
     elif website == "VIN":
-        print("TODO ChoseWebsite.py")
         return False
 
     elif website == "LIVRE TRAD":

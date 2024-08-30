@@ -59,12 +59,12 @@ def getAllProducts(lang):
             products = response.json()
             return products
         else:
-            log_error(
+            custom_log(
                 f"Failed to retrieve products. Status code: {response.status_code}"
             )
             return None
     except Exception as e:
-        log_error(f"An error occurred: {e}")
+        custom_log(f"An error occurred: {e}")
         return None
 
 
@@ -82,12 +82,12 @@ def getProductCategories(lang):
             categories = response.json()
             return categories
         else:
-            log_error(
+            custom_log(
                 f"Failed to retrieve product categories. Status code: {response.status_code}"
             )
             return None
     except Exception as e:
-        log_error(f"An error occurred: {e}")
+        custom_log(f"An error occurred: {e}")
         return None
 
 
@@ -105,12 +105,12 @@ def getPostCategories(lang):
             categories = response.json()
             return categories
         else:
-            log_error(
+            custom_log(
                 f"Failed to retrieve post categories. Status code: {response.status_code}"
             )
             return None
     except Exception as e:
-        log_error(f"An error occurred: {e}")
+        custom_log(f"An error occurred: {e}")
         return None
 
 
@@ -128,10 +128,10 @@ def getPages(lang):
             pages = response.json()
             return pages
         else:
-            log_error(f"Failed to retrieve pages. Status code: {response.status_code}")
+            custom_log(f"Failed to retrieve pages. Status code: {response.status_code}")
             return None
     except Exception as e:
-        log_error(f"An error occurred: {e}")
+        custom_log(f"An error occurred: {e}")
         return None
 
 
@@ -149,7 +149,7 @@ def get_yoast_meta_description(lang, category_id):
             return yoast_data["meta"]["description"]
 
     except Exception as e:
-        log_error(f"An error occurred while retrieving Yoast meta description: {e}")
+        custom_log(f"An error occurred while retrieving Yoast meta description: {e}")
 
     return None
 
@@ -165,29 +165,29 @@ def update_product(lang, updated_data, id):
     while not hasBeenDone:
         try:
 
-            log_error("api_url : " + api_url)
-            log_error("updated_data : ")
-            log_error(updated_data)
+            custom_log("api_url : " + api_url)
+            custom_log("updated_data : ")
+            custom_log(updated_data)
 
             response = requests.put(api_url, json=updated_data, headers=headers)
 
             # Check if the update was successful (status code 200)
             if response.status_code == 200:
-                log_error(f"Product {id} updated successfully.")
+                custom_log(f"Product {id} updated successfully.")
                 hasBeenDone = True
             else:
-                log_error(
+                custom_log(
                     f"Failed to update product {id}. Status code: {response.status_code}"
                 )
         except Exception as e:
-            log_error(f"An error occurred trying to update product: {e}")
+            custom_log(f"An error occurred trying to update product: {e}")
 
 
 # def update_variable_product(lang, product_info):
 
 #     api_url = baseUrl + lang + f'/wp-json/wc/v3/products/{product_info["id"]}'
 
-#     # log_error(product_info.keys())
+#     # custom_log(product_info.keys())
 #     # sys.exit(0)
 
 
@@ -227,12 +227,12 @@ def update_product(lang, updated_data, id):
 
 #             # Check if the update was successful (status code 200)
 #             if update_variations_response.status_code == 200:
-#                 log_error(f"Variations updated successfully.")
+#                 custom_log(f"Variations updated successfully.")
 #             else:
-#                 log_error(f"Failed to update variations. Status code: {update_variations_response.status_code}")
+#                 custom_log(f"Failed to update variations. Status code: {update_variations_response.status_code}")
 
 #         except Exception as e:
-#             log_error(f"An error occurred trying to update variable product: {e}")
+#             custom_log(f"An error occurred trying to update variable product: {e}")
 
 
 def update_attributes(lang, attribute_id, data):
@@ -240,7 +240,7 @@ def update_attributes(lang, attribute_id, data):
     response = requests.put(url, json=data, headers=headers)
 
     if response.status_code != 200:
-        log_error(f"Failed to update attribute. Status code: {response.status_code}")
+        custom_log(f"Failed to update attribute. Status code: {response.status_code}")
 
     return response.json()
 
@@ -253,14 +253,14 @@ def update_variation(lang, product_id, variation_id, data):
     )
     response = requests.delete(url, json=data, headers=headers)
     if response.status_code == 200:
-        log_error(f"Variations deleted successfully.")
+        custom_log(f"Variations deleted successfully.")
     else:
-        log_error(f"Failed to deleted variations. Status code: {response.status_code}")
+        custom_log(f"Failed to deleted variations. Status code: {response.status_code}")
 
     url = baseUrl + lang + f"/wp-json/wc/v3/products/{product_id}/variations"
     response = requests.post(url, json=data, headers=headers)
     if response.status_code != 200:
-        log_error(f"Failed to create variations. Status code: {response.status_code}")
+        custom_log(f"Failed to create variations. Status code: {response.status_code}")
 
     return response.json()
 
@@ -278,7 +278,7 @@ def update_variable_product_1_attributes(lang, api_url, product_info):
         options_list = []
         for option in options:
             # colorTrad = makeAnApiCall_Traduction_simple(option, lang)
-            # log_error(colorTrad)
+            # custom_log(colorTrad)
             options_list.append(makeAnApiCall_Traduction_simple(option, lang, True))
 
         attribute = {
@@ -296,9 +296,9 @@ def update_variable_product_1_attributes(lang, api_url, product_info):
     response = requests.put(api_url, json=attributes, headers=headers)
 
     if response.status_code == 200:
-        log_error(f"attributes updated successfully.")
+        custom_log(f"attributes updated successfully.")
     else:
-        log_error(f"Failed to update attributes. Status code: {response.status_code}")
+        custom_log(f"Failed to update attributes. Status code: {response.status_code}")
 
     return attributes
 
@@ -352,9 +352,9 @@ def update_variable_product_2_variations(
             )
             response = requests.delete(url, headers=headers)
             # if response.status_code == 200:
-            #     log_error(f"Variations deleted successfully.")
+            #     custom_log(f"Variations deleted successfully.")
             # else:
-            #     log_error(f"Failed to deleted variations. Status code: {response.status_code}")
+            #     custom_log(f"Failed to deleted variations. Status code: {response.status_code}")
 
     for i in range(totalNumberOfVariations):
 
@@ -386,9 +386,9 @@ def update_variable_product_2_variations(
         )
         response = requests.post(url, json=data_json, headers=headers)
         if response.status_code == 201:
-            log_error(f"Variations created successfully.")
+            custom_log(f"Variations created successfully.")
         else:
-            log_error(
+            custom_log(
                 f"Failed to create variations. Status code: {response.status_code}"
             )
 
@@ -410,7 +410,7 @@ def update_variable_product(lang, product_info):
         )
 
         # except Exception as e:
-        #     log_error(f"An error occurred trying to update variable product: {e}")
+        #     custom_log(f"An error occurred trying to update variable product: {e}")
 
 
 def update_product_category(lang, updated_data):
@@ -428,14 +428,14 @@ def update_product_category(lang, updated_data):
 
             # Check if the update was successful (status code 200)
             if response.status_code == 200:
-                log_error(f"Product category {category_id} updated successfully.")
+                custom_log(f"Product category {category_id} updated successfully.")
                 hasBeenDone = True
             else:
-                log_error(
+                custom_log(
                     f"Failed to update product category {category_id}. Status code: {response.status_code}"
                 )
         except Exception as e:
-            log_error(f"An error occurred trying to update product category: {e}")
+            custom_log(f"An error occurred trying to update product category: {e}")
 
 
 def update_post_category(lang, updated_data):
@@ -453,14 +453,14 @@ def update_post_category(lang, updated_data):
 
             # Check if the update was successful (status code 200)
             if response.status_code == 200:
-                log_error(f"Post category {category_id} updated successfully.")
+                custom_log(f"Post category {category_id} updated successfully.")
                 hasBeenDone = True
             else:
-                log_error(
+                custom_log(
                     f"Failed to update post category {category_id}. Status code: {response.status_code}"
                 )
         except Exception as e:
-            log_error(f"An error occurred trying to update post category: {e}")
+            custom_log(f"An error occurred trying to update post category: {e}")
 
 
 def update_page(lang, updated_data):
@@ -478,11 +478,11 @@ def update_page(lang, updated_data):
 
             # Check if the update was successful (status code 200)
             if response.status_code == 200:
-                log_error(f"Page {page_id} updated successfully.")
+                custom_log(f"Page {page_id} updated successfully.")
                 hasBeenDone = True
             else:
-                log_error(
+                custom_log(
                     f"Failed to update page {page_id}. Status code: {response.status_code}"
                 )
         except Exception as e:
-            log_error(f"An error occurred trying to update page: {e}")
+            custom_log(f"An error occurred trying to update page: {e}")

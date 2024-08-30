@@ -57,7 +57,7 @@ class LinkedList:
         self.translationsAlreadyDone = True
         if not os.path.exists(self.wordDocPath):
             self.translationsAlreadyDone = False
-            log_error("Creating " + self.wordDocPath)
+            custom_log("Creating " + self.wordDocPath)
         # Gotta split the check, because if word doesn't exist, throw PackageNotFoundError
         elif (
             not len(
@@ -204,7 +204,7 @@ class LinkedList:
                                 try:
                                     self.doc.add_paragraph(line)
                                 except:
-                                    log_error(
+                                    custom_log(
                                         "Error while adding paragraph for lang : "
                                         + self.lang,
                                         4,

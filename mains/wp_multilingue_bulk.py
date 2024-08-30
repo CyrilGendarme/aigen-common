@@ -44,7 +44,7 @@ def createSlugFromTitle(baseSlug, title):
 
 def myTasks_products(termInfo, lang, desc, title=None):
 
-    print("Will be launched for : " + termInfo["name"] + " - " + lang)
+    custom_log("Will be launched for : " + termInfo["name"] + " - " + lang)
 
     data = {}
 
@@ -69,12 +69,12 @@ def myTasks_products(termInfo, lang, desc, title=None):
 
     wordpress_mgmt.update_variable_product(lang, termInfo)
 
-    print("Has been published for : " + termInfo["name"] + " - " + lang)
+    custom_log("Has been published for : " + termInfo["name"] + " - " + lang)
 
 
 def myTasks_post_categories(termInfo, lang, desc, title=None):
 
-    print("Will be launched for : " + termInfo["name"] + " - " + lang)
+    custom_log("Will be launched for : " + termInfo["name"] + " - " + lang)
 
     desc = makeAnApiCall_Traduction_simple(desc, lang)
     termInfo["description"] = desc
@@ -88,12 +88,12 @@ def myTasks_post_categories(termInfo, lang, desc, title=None):
     termInfo["wpseo_metadesc"] = create_meta_desc_from_desc(desc)
 
     wordpress_mgmt.update_post_category(lang, termInfo)
-    print("Has been published for : " + termInfo["name"] + " - " + lang)
+    custom_log("Has been published for : " + termInfo["name"] + " - " + lang)
 
 
 def myTasks_product_categories(termInfo, lang, desc, title=None):
 
-    print("Will be launched for : " + termInfo["name"] + " - " + lang)
+    custom_log("Will be launched for : " + termInfo["name"] + " - " + lang)
 
     desc = makeAnApiCall_Traduction_simple(desc, lang)
     termInfo["description"] = desc
@@ -107,12 +107,12 @@ def myTasks_product_categories(termInfo, lang, desc, title=None):
     termInfo["wpseo_metadesc"] = create_meta_desc_from_desc(desc)
 
     wordpress_mgmt.update_product_category(lang, termInfo)
-    print("Has been published for : " + termInfo["name"] + " - " + lang)
+    custom_log("Has been published for : " + termInfo["name"] + " - " + lang)
 
 
 def myTasks_pages(termInfo, lang):
 
-    print("Will be launched for : " + termInfo["title"] + " - " + lang)
+    custom_log("Will be launched for : " + termInfo["title"] + " - " + lang)
 
     title = makeAnApiCall_Traduction_simple(termInfo["title"], lang, True)
     termInfo["title"] = title
@@ -120,10 +120,10 @@ def myTasks_pages(termInfo, lang):
         slug = createSlugFromTitle(termInfo["slug"], title)
         termInfo["slug"] = slug
 
-    print(termInfo)
+    custom_log(termInfo)
 
     wordpress_mgmt.update_page(lang, termInfo)
-    print("Has been published for : " + termInfo["title"] + " - " + lang)
+    custom_log("Has been published for : " + termInfo["title"] + " - " + lang)
 
 
 for website in websites:
@@ -172,7 +172,7 @@ for website in websites:
             terms = wordpress_mgmt.getPostCategories(lang)
             for term in terms:
 
-                print(term)
+                custom_log(term)
 
                 sys.exit(0)
 
@@ -214,7 +214,7 @@ for website in websites:
             if thread != threading.current_thread():
                 thread.join()
 
-        print("all threads finished for " + website)
+        custom_log("all threads finished for " + website)
 
 
 sys.exit(0)

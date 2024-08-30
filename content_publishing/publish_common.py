@@ -28,7 +28,6 @@ def getListOfProdIds(directoryCnt):
     idList = readlLines_inTxtFile(path)
 
     if len(idList) == 0:
-        print(idList)
         return None
 
     return idList

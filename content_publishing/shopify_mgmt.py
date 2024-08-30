@@ -153,9 +153,7 @@ def addImageAsAsset_and_getPublicURL(imageName, imageURL, isLocalFile=False):
             json=dataJson,
         )
         if response.status_code != 200:
-            print(f"Erreur lors du téléchargement de l'image : {response.status_code}")
-            print(response.text)
-            print("image problématique : " + imageName)
+            custom_log(f"Erreur lors du téléchargement de l'image : {response.status_code}\n\n{response.text}\n\nimage problématique : {imageName}", 4)
             imageName = imageName[:-2]
             nbOfTrials += 1
             if nbOfTrials == 3:

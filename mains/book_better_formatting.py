@@ -145,7 +145,7 @@ def get_docx_title(docx_path):
 
     # If there are no paragraphs, return
     if not content_list:
-        print("No content found in the document.")
+        custom_log("No content found in the document.", 1)
         return
 
     if len(content_list) == 3:
@@ -156,11 +156,11 @@ def get_docx_title(docx_path):
         elif "-" in content_list[0]:
             content_list = content_list[0].split("-")
         else:
-            print('No "-" found in the title.')
+            custom_log('No "-" found in the title.', 3)
             sys.exit(0)
         del content_list[1]
     else:
-        print("len(content_list) is bullshit")
+        custom_log("len(content_list) is bullshit", 4)
         sys.exit(0)
 
     return content_list
@@ -221,7 +221,6 @@ def extract_number(filename):
 
 def addImages(contentDocx):
     global imagePath
-    print(imagePath)
     i = []
     images = []
     for (dirpath, dirnames, filenames) in os.walk(imagePath):

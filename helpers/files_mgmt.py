@@ -1,7 +1,7 @@
 import os
 import sys
 
-from helpers.debugging import log_error
+from helpers.debugging import custom_log
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
@@ -60,7 +60,7 @@ def generateTempWord(h2_list, paragraph_list, topicTitle, aTopic, wordDocPath):
 def copy_directory_recursive(src, dst):
     # Check if the source directory exists
     if not os.path.exists(src):
-        print(f"copy_directory_recursive - Source directory '{src}' does not exist.")
+        custom_log(f"copy_directory_recursive - Source directory '{src}' does not exist.", 4)
         return
 
     # Check if the destination directory exists, create it if not
@@ -80,7 +80,7 @@ def copy_directory_recursive(src, dst):
 def remove_directory_contents(directory):
     # Check if the directory exists
     if not os.path.exists(directory):
-        print(f"remove_directory_contents - directory '{directory}' does not exist.")
+        custom_log(f"remove_directory_contents - directory '{directory}' does not exist.", 4)
         return
 
     # Remove all the contents of the directory
@@ -95,7 +95,7 @@ def remove_directory_contents(directory):
 def list_first_level_directories(directory):
     # Check if the directory exists
     if not os.path.exists(directory):
-        print(f"list_first_level_directories - Directory '{directory}' does not exist.")
+        custom_log(f"list_first_level_directories - Directory '{directory}' does not exist.", 4)
         return []
 
     # List first-level elements and filter only directories
@@ -133,7 +133,7 @@ def try_create_dir(path):
 
 def is_step_achieved(directory, *integers):
     if not os.path.exists(directory):
-        print(f"is_step_achieved - Directory '{directory}' does not exist.")
+        custom_log(f"is_step_achieved - Directory '{directory}' does not exist.", 4)
         return False
     
     for integer in integers:
@@ -143,16 +143,16 @@ def is_step_achieved(directory, *integers):
         for filename in os.listdir(directory):
             # Check if the file name matches the pattern
             if pattern.match(filename):
-                # log_error(f"step nb{integer} not achieved")
+                # custom_log(f"step nb{integer} not achieved")
                 return False
 
-    # log_error(f"step nb{integer} achieved")
+    # custom_log(f"step nb{integer} achieved")
     return True
 
 
 def are_all_steps_achieved(directory):
     if not os.path.exists(directory):
-        print(f"are_all_steps_achieved - Directory '{directory}' does not exist.")
+        custom_log(f"are_all_steps_achieved - Directory '{directory}' does not exist.", 4)
         return (
             False  # return False brings the more secured / less error-source scenario
         )

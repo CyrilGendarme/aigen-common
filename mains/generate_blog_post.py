@@ -27,7 +27,7 @@ websites = [
 ]
 
 if os.path.exists(lock_file):
-    print("Another instance is running. Exiting.")
+    custom_log("Another instance is running. Exiting.", 3)
     sys.exit()
 
 open(lock_file, "w").close()
@@ -43,7 +43,7 @@ try:
             len(readlLines_inTxtFile(actual_config.themeTxtFile)) > 0
         ):  # test done to stop here if not post topics in theme.txt
 
-            print("WILL DO FOR WEBSITE : " + website)
+            custom_log("WILL DO FOR WEBSITE : " + website, 3)
 
             chose_website.doTasks(website)
 
@@ -72,8 +72,8 @@ try:
                 )
 
         else:
-            print("NOTHING FOR WEBSITE : " + website + "\n")
+            custom_log("NOTHING FOR WEBSITE : " + website, 3)
 
 finally:
     os.remove(lock_file)
-    print("Lock file removed.")
+    custom_log("Lock file removed.", 4)

@@ -126,7 +126,7 @@ def get_docx_title(docx_path):
 
     # If there are no paragraphs, return
     if not content_list:
-        print("No content found in the document.")
+        custom_log("No content found in the document.", 0)
         return
 
     if len(content_list) == 3:
@@ -137,11 +137,11 @@ def get_docx_title(docx_path):
         elif "-" in content_list[0]:
             content_list = content_list[0].split("-")
         else:
-            print('No "-" found in the title.')
+            custom_log('No "-" found in the title.')
             sys.exit(0)
         del content_list[1]
     else:
-        print("len(content_list) is bullshit")
+        custom_log("len(content_list) is bullshit")
         sys.exit(0)
 
     return content_list
@@ -247,8 +247,6 @@ def addImages(contentDocx):
 
 
 def do_tasks(lang, result_path):
-    print("\n\n ---- " + result_path + " -----\n\n")
-
     # get base path (parent of src folder)     ->   then src path (with only document in it)
     last_backslash_index = result_path.rfind(os.path.sep)
     if last_backslash_index != -1:

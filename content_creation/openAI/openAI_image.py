@@ -74,14 +74,14 @@ def makeAnApiCall_Image(topic, imageName, cnt):
         except openai.error.RateLimitError:
             time.sleep(20)
         except openai.error.APIError:
-            log_error("APIError -->   " + imageName, 3, timeToSleep)
+            custom_log("APIError -->   " + imageName, 3, timeToSleep)
             timeToSleep = timeToSleep + 2
         except openai.error.InvalidRequestError as e:
-            log_error(" InvalidRequestError : " + promptTxt, 4)
+            custom_log(" InvalidRequestError : " + promptTxt, 4)
         except openai.error.ServiceUnavailableError as e:
-            log_error("ServiceUnavailableError  :  " + str(e), 3, 2)
+            custom_log("ServiceUnavailableError  :  " + str(e), 3, 2)
         except Exception as e:
-            log_error("prompt problématique : " + imageName, 4)
+            custom_log("prompt problématique : " + imageName, 4)
             sys.exit(1)
 
     topic.nbOfImageThreadRunning -= 1

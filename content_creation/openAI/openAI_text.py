@@ -107,7 +107,7 @@ def makeAnApiCall(
             return completion.choices[0].message["content"]
 
         except openai.error.RateLimitError:
-            log_error(
+            custom_log(
                 "makeAnApiCall -  RateLimitError nb "
                 + str(nbOfRateLimitError)
                 + " -->  sleep "
@@ -118,7 +118,7 @@ def makeAnApiCall(
             )
             timeToSleep = timeToSleep + 2
         except openai.error.APIError:
-            log_error(
+            custom_log(
                 "makeAnApiCall -  APIError  on : "
                 + promptTxt
                 + "\n -->  sleep "
@@ -129,7 +129,7 @@ def makeAnApiCall(
             )
             timeToSleep = timeToSleep + 2
         except openai.OpenAIError as error:
-            log_error(
+            custom_log(
                 f"makeAnApiCall - OpenAI API Error: {error}"
                 + " on : "
                 + promptTxt
@@ -141,11 +141,11 @@ def makeAnApiCall(
             )
             timeToSleep = timeToSleep + 2
         except openai.error.ServiceUnavailableError as e:
-            log_error("makeAnApiCall - Timeout Error", 3, 2)
+            custom_log("makeAnApiCall - Timeout Error", 3, 2)
         except openai.error.Timeout as e:
-            log_error("makeAnApiCall - Timeout Error", 3, 5)
+            custom_log("makeAnApiCall - Timeout Error", 3, 5)
         except Exception as e:
-            log_error("makeAnApiCall - OTHER ERROR (not handled)" + str(e), 4, 0)
+            custom_log("makeAnApiCall - OTHER ERROR (not handled)" + str(e), 4, 0)
             sys.exit(1)
 
 
@@ -175,7 +175,7 @@ def makeAnApiCall_findBestTags(txt, tags):
             return suggestions
 
         except openai.error.RateLimitError:
-            log_error(
+            custom_log(
                 "findBestTag -  RateLimitError nb "
                 + str(nbOfRateLimitError)
                 + " -->  sleep 20 sec",
@@ -183,18 +183,18 @@ def makeAnApiCall_findBestTags(txt, tags):
                 20,
             )
         except openai.error.APIError:
-            log_error("findBestTag -  APIError -->  sleep 20 sec", 3, 20)
+            custom_log("findBestTag -  APIError -->  sleep 20 sec", 3, 20)
         except openai.error.InvalidRequestError as e:
-            log_error("findBestTag -  InvalidRequestError : \n " + e, 3, 0)
+            custom_log("findBestTag -  InvalidRequestError : \n " + e, 3, 0)
             promptTxt = promptTxt[:-20]
         except AttributeError as e:
-            log_error("findBestTag -  AttributeError  :  " + str(e), 3, 0)
+            custom_log("findBestTag -  AttributeError  :  " + str(e), 3, 0)
         except openai.error.Timeout as e:
-            log_error("findBestTag -  Timeout Error -->  sleep 5 sec", 3, 5)
+            custom_log("findBestTag -  Timeout Error -->  sleep 5 sec", 3, 5)
         except openai.error.ServiceUnavailableError as e:
-            log_error("findBestTag -  ServiceUnavailableError -->  sleep 2 sec", 3, 2)
+            custom_log("findBestTag -  ServiceUnavailableError -->  sleep 2 sec", 3, 2)
         except Exception as e:
-            log_error("findBestTag - OTHER ERROR (not handled)" + str(e), 4, 0)
+            custom_log("findBestTag - OTHER ERROR (not handled)" + str(e), 4, 0)
             sys.exit(1)
 
 
@@ -262,7 +262,7 @@ def makeAnApiCall_forContentOptimization(txt, isQA=False):
             return text
 
         except openai.error.RateLimitError:
-            log_error(
+            custom_log(
                 "makeAnApiCall_forContentOptimization -  RateLimitError nb "
                 + str(nbOfRateLimitError)
                 + " -->  sleep 10 sec",
@@ -270,38 +270,38 @@ def makeAnApiCall_forContentOptimization(txt, isQA=False):
                 10,
             )
         except openai.error.APIError:
-            log_error(
+            custom_log(
                 "makeAnApiCall_forContentOptimization -  APIError -->  sleep 10 sec",
                 3,
                 10,
             )
         except openai.error.InvalidRequestError as e:
-            log_error(
+            custom_log(
                 "makeAnApiCall_forContentOptimization -  InvalidRequestError : \n " + e,
                 3,
                 0,
             )
             txt = txt[:-20]
         except AttributeError as e:
-            log_error(
+            custom_log(
                 "makeAnApiCall_forContentOptimization -  AttributeError  :  " + str(e),
                 3,
                 0,
             )
         except openai.error.Timeout as e:
-            log_error(
+            custom_log(
                 "makeAnApiCall_forContentOptimization -  Timeout Error -->  sleep 5 sec",
                 3,
                 5,
             )
         except openai.error.ServiceUnavailableError as e:
-            log_error(
+            custom_log(
                 "makeAnApiCall_forContentOptimization -  ServiceUnavailableError -->  sleep 2 sec",
                 3,
                 2,
             )
         except Exception as e:
-            log_error(
+            custom_log(
                 "makeAnApiCall_forContentOptimization - OTHER ERROR (not handled)"
                 + str(e),
                 4,
@@ -405,7 +405,7 @@ def makeAnApiCall_Traduction_simple(
             return text
 
         except openai.error.RateLimitError:
-            log_error(
+            custom_log(
                 "makeAnApiCall_Traduction_simple -  RateLimitError nb "
                 + str(nbOfRateLimitError)
                 + " -->  sleep 10 sec",
@@ -413,34 +413,34 @@ def makeAnApiCall_Traduction_simple(
                 10,
             )
         except openai.error.APIError as e:
-            log_error(
+            custom_log(
                 "makeAnApiCall_Traduction_simple -  APIError : {e} -->  sleep 10 sec",
                 3,
                 10,
             )
         except openai.error.InvalidRequestError as e:
-            log_error(
+            custom_log(
                 "makeAnApiCall_Traduction_simple -  InvalidRequestError : \n " + e, 3, 0
             )
             txt = txt[:-20]
         except AttributeError as e:
-            log_error(
+            custom_log(
                 "makeAnApiCall_Traduction_simple -  AttributeError  :  " + str(e), 3, 0
             )
         except openai.error.Timeout as e:
-            log_error(
+            custom_log(
                 "makeAnApiCall_Traduction_simple -  Timeout Error -->  sleep 5 sec",
                 3,
                 5,
             )
         except openai.error.ServiceUnavailableError as e:
-            log_error(
+            custom_log(
                 "makeAnApiCall_Traduction_simple -  ServiceUnavailableError -->  sleep 2 sec",
                 3,
                 2,
             )
         except Exception as e:
-            log_error(
+            custom_log(
                 "makeAnApiCall_Traduction_simple - OTHER ERROR (not handled)" + str(e),
                 4,
                 0,
@@ -489,7 +489,7 @@ def makeAnApiCall_Traduction_wpProduct(
             return text
 
         except openai.error.RateLimitError:
-            log_error(
+            custom_log(
                 "makeAnApiCall_Traduction_wpProduct -  RateLimitError nb "
                 + str(nbOfRateLimitError)
                 + " -->  sleep 10 sec",
@@ -497,38 +497,38 @@ def makeAnApiCall_Traduction_wpProduct(
                 10,
             )
         except openai.error.APIError:
-            log_error(
+            custom_log(
                 "makeAnApiCall_Traduction_wpProduct -  APIError : {e} -->  sleep 10 sec",
                 3,
                 10,
             )
         except openai.error.InvalidRequestError as e:
-            log_error(
+            custom_log(
                 "makeAnApiCall_Traduction_wpProduct -  InvalidRequestError : \n " + e,
                 3,
                 0,
             )
             txt = txt[:-20]
         except AttributeError as e:
-            log_error(
+            custom_log(
                 "makeAnApiCall_Traduction_wpProduct -  AttributeError  :  " + str(e),
                 3,
                 0,
             )
         except openai.error.Timeout as e:
-            log_error(
+            custom_log(
                 "makeAnApiCall_Traduction_wpProduct -  Timeout Error -->  sleep 5 sec",
                 3,
                 5,
             )
         except openai.error.ServiceUnavailableError as e:
-            log_error(
+            custom_log(
                 "makeAnApiCall_Traduction_wpProduct -  ServiceUnavailableError -->  sleep 2 sec",
                 3,
                 2,
             )
         except Exception as e:
-            log_error(
+            custom_log(
                 "makeAnApiCall_Traduction_wpProduct - OTHER ERROR (not handled)"
                 + str(e),
                 4,

@@ -104,4 +104,3 @@ for product in products:
 doc.save(productsDoc)
 
 
-print("\n\n\n\nDONE !!!")

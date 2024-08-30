@@ -1,6 +1,8 @@
 import threading
 import time
 
+from helpers.debugging import custom_log
+
 # appContentDir = "/home/gendarmc/Documents/AiGen/"
 # pathToBookDir = "/home/gendarmc/Documents/livres/EN COURS/AI translated/"
 appContentDir = "/home/rdpuser/Documents/AiGen"
@@ -100,8 +102,8 @@ def thread_debug():
     global contentThreads
     while True:
         for thread in contentThreads:
-            print(thread.name)
-        print("Running threads:", len(contentThreads) + "\n\n\n")
+            custom_log(thread.name, 2)
+        custom_log("Running threads:" + str(len(contentThreads)), 2 )
         time.sleep(5)
 
 

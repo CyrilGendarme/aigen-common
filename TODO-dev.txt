@@ -3,4 +3,4 @@
 
 - log only error in log.txt 
 
-- replace all print but log_error()
+- system de lecture de config from files in a dir only (nothing static in code)  ->  permettre généralisation a d'autres install

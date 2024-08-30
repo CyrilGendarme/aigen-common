@@ -51,7 +51,7 @@ def create_outboundLinks(cnt, lang, text):
             try:
                 getgoogle_results(text, lang, cnt)
             except:
-                log_error("error in getgoogle_results for " + lang, 3, 0)
+                custom_log("error in getgoogle_results for " + lang, 3, 0)
                 pass
 
 
@@ -79,7 +79,7 @@ def thread_traductionThenAddToGoodLinkedList(
         try:
             text = toc_translations[changeSomeExtension(lang)]
         except:
-            print("error in toc_translations for " + lang)
+            custom_log("error in toc_translations for " + lang)
             sys.exit(1)
 
     # Title
@@ -215,12 +215,9 @@ class aTopic:
         return title
 
     def getImageDataAndRemove_atPos(self, pos):
-
         # Wait for all images to be generated
         while self.nbOfImageThreadRunning > 0:
             time.sleep(0.2)
-
-        print(self.imagePosList)
 
         i = 0
         path = ""
