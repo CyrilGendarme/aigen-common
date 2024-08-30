@@ -427,7 +427,7 @@ def custom_capitalize_text(text, slug):
 
         # Case of the lang not ot be modified (asians, German)
         if len(words_not_to_capitalize) == 0:
-            return
+            text
 
         words = text.split()
         modified_words = []
