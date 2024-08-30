@@ -60,7 +60,7 @@ def generateTempWord(h2_list, paragraph_list, topicTitle, aTopic, wordDocPath):
 def copy_directory_recursive(src, dst):
     # Check if the source directory exists
     if not os.path.exists(src):
-        print(f"Source directory '{src}' does not exist.")
+        print(f"copy_directory_recursive - Source directory '{src}' does not exist.")
         return
 
     # Check if the destination directory exists, create it if not
@@ -80,7 +80,7 @@ def copy_directory_recursive(src, dst):
 def remove_directory_contents(directory):
     # Check if the directory exists
     if not os.path.exists(directory):
-        print(f"directory '{directory}' does not exist.")
+        print(f"remove_directory_contents - directory '{directory}' does not exist.")
         return
 
     # Remove all the contents of the directory
@@ -95,7 +95,7 @@ def remove_directory_contents(directory):
 def list_first_level_directories(directory):
     # Check if the directory exists
     if not os.path.exists(directory):
-        print(f"Directory '{directory}' does not exist.")
+        print(f"list_first_level_directories - Directory '{directory}' does not exist.")
         return []
 
     # List first-level elements and filter only directories
@@ -133,7 +133,7 @@ def try_create_dir(path):
 
 def is_step_achieved(directory, *integers):
     if not os.path.exists(directory):
-        print(f"Directory '{directory}' does not exist.")
+        print(f"is_step_achieved - Directory '{directory}' does not exist.")
         return False
     
     for integer in integers:
@@ -152,7 +152,7 @@ def is_step_achieved(directory, *integers):
 
 def are_all_steps_achieved(directory):
     if not os.path.exists(directory):
-        print(f"Directory '{directory}' does not exist.")
+        print(f"are_all_steps_achieved - Directory '{directory}' does not exist.")
         return (
             False  # return False brings the more secured / less error-source scenario
         )
