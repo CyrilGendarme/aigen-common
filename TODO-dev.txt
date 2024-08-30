@@ -4,5 +4,3 @@
 - log only error in log.txt 
 
 - replace all print but log_error()
-
-- make steps file creation with variadic arg ?

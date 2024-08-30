@@ -62,9 +62,12 @@ def thread_outboundLinks(cnt, lang, text):
 def thread_traductionThenAddToGoodLinkedList(
     lang, nodeCnt, text, linked_list, case, cnt
 ):
-    if is_step_achieved(
-        os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
-        3,  # step 3 = translation
+    if (
+        is_step_achieved(
+            os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
+            3,  # step 3 = translation
+        )
+        or linked_list.getTranslationsAlreadyDone()
     ):
         return
 
@@ -112,7 +115,6 @@ def thread_traductionThenAddToGoodLinkedList(
 
     # Require the translated title, so should be done here if the .docx hasn't content yet
     if case == "1":
-        print("CASE 1")
         create_outboundLinks(cnt, lang, text)
 
     # text = removeUndeziredHtmlFormatting(text)
@@ -138,6 +140,11 @@ class aTopic:
 
         for lang in wordpress_mgmt.langs:
             self.linked_list_ListLangs.append(LinkedList(cnt, lang, _topic))
+
+        self.allTranslationsAlreadyDone = True
+        for linked_list in self.linked_list_ListLangs:
+            if not linked_list.getTranslationsAlreadyDone():
+                self.allTranslationsAlreadyDone = False
 
         # self.nodeCnt=3 #1 = title, 2=intro, 3=table des matières
         self.imagePath = os.path.join(mainPath, str(cnt), "images")

@@ -337,26 +337,28 @@ def doTasks():
         # imageCnt += 1
 
     # some time to be sure that all quick jobs needed before launching API call threads are achieved before waiting for them to be finished
-    if (mains_vars.hasCreatedContent):
+    if mains_vars.hasCreatedContent:
         time.sleep(10)
 
-    # Waiting for all threads and jobs to be finished
-    for thread in mains_vars.contentThreads:
-        thread.join()
+        # Waiting for all threads and jobs to be finished
+        for thread in mains_vars.contentThreads:
+            thread.join()
 
-    log_error("All conthent threads finished", 3, 0)
+        log_error("All conthent threads finished", 3, 0)
 
-    cnt = 0
-    for _topic in mains_vars.topics:
-        topic = mains_vars.topic_list[cnt]
-        cnt += 1
+        cnt = 0
+        for _topic in mains_vars.topics:
+            topic = mains_vars.topic_list[cnt]
+            cnt += 1
 
-        cntLang = 0
-        for lang in wordpress_mgmt.langs:
-            while not (topic.linked_list_ListLangs[cntLang].allShitDone):
-                topic.linked_list_ListLangs[cntLang].removeAllRemovableNodes()
-                time.sleep(0.2)
-            cntLang += 1
+            cntLang = 0
+            for lang in wordpress_mgmt.langs:
+                while not (topic.linked_list_ListLangs[cntLang].allShitDone):
+                    topic.linked_list_ListLangs[cntLang].removeAllRemovableNodes()
+                    time.sleep(0.2)
+                cntLang += 1
+    else:
+        time.sleep(5)
 
         log_error(
             "!!!!!!!! "

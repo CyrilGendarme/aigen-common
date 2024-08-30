@@ -57,7 +57,7 @@ class LinkedList:
         self.translationsAlreadyDone = True
         if not os.path.exists(self.wordDocPath):
             self.translationsAlreadyDone = False
-            print("Creating " + self.wordDocPath)
+            log_error("Creating " + self.wordDocPath)
         # Gotta split the check, because if word doesn't exist, throw PackageNotFoundError
         elif (
             not len(
