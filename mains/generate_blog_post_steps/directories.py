@@ -20,6 +20,9 @@ def doTasks():
     mains_vars.topics = []
     mains_vars.topics = readlLines_inTxtFile(actual_config.themeTxtFile)
 
+    # FIXME just added this line (29/08). Any reason why it wasn't there ?
+    mains_vars.topic_list =  []
+
     # if no topics, we stop the process
     if not mains_vars.topics:
         return False
