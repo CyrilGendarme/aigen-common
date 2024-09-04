@@ -433,12 +433,19 @@ def custom_capitalize_text(text, slug):
         modified_words = []
         cnt = 0
         for word in words:
-            if word.lower() not in words_not_to_capitalize or cnt == 0:
+            if cnt == 0:
+                word = word.capitalize()
+                # Manage case of "d'" in latin languages
+                if word.startswith("D'"):
+                    word = word[:2] + word[2].upper() + word[3:]
+            elif word.lower() not in words_not_to_capitalize:
                 word = word.capitalize()
                 # Manage case of "d'" in latin languages
                 if word.startswith("D'"):
                     word = word.replace("D'", "d'")
                     word = word[:2] + word[2].upper() + word[3:]
+            else:
+                word = word.lower()
             modified_words.append(word)
             cnt += 1
 
