@@ -154,12 +154,12 @@ toc_translations = {
 
 QA_dict = {
     "en": "Frequently Asked Questions (Q-A)",
-    "nl": "Veelgestelde vragen",
-    "de": "Häufig gestellte Fragen",
-    "fr": "Foire aux questions",
-    "es": "Preguntas frecuentes",
-    "it": "Domande frequenti",
-    "pt": "Perguntas frequentes",
+    "nl": "Veelgestelde v  Vragen",
+    "de": "Häufig Gestellte Fragen",
+    "fr": "Foire aux Questions",
+    "es": "Preguntas Frecuentes",
+    "it": "Domande Frequenti",
+    "pt": "Perguntas Frequentes",
     "ja": "よくある質問（Q-A）",
     "zh": "常见问题",
     "ar": "الأسئلة الشائعة",
@@ -167,36 +167,36 @@ QA_dict = {
     "ma": "सामयिक प्रश्नहरू",
     "tm": "கேள்விகள்:",
     "gu": "સામાન્ય પ્રશ્નો",
-    "sv": "Vanliga frågor",
-    "dk": "Ofte stillede spørgsmål",
-    "da": "Ofte stillede spørgsmål",
-    "no": "Ofte stilte spørsmål",
+    "sv": "Vanliga Frågor",
+    "dk": "Ofte Stillede Spørgsmål",
+    "da": "Ofte Stillede Spørgsmål",
+    "no": "Ofte Stilte Spørsmål",
     "ir": "پرسش‌های متداول (س-ج)",
-    "fi": "Usein kysytyt kysymykset",
+    "fi": "Usein Kysytyt Kysymykset",
     "tk": "Sıkça Sorulan Sorular",
     "tr": "Sıkça Sorulan Sorular",
-    "pl": "Najczęściej zadawane pytania",
+    "pl": "Najczęściej Zadawane Pytania",
     "ru": "Часто задаваемые вопросы",
-    "ro": "Întrebări frecvente",
+    "ro": "Întrebări Frecvente",
     "hu": "Gyakran Ismételt Kérdések (G-I-K)",
-    "cz": "Často kladené otázky",
+    "cz": "Často Kladené Otázky",
     "he": "שאלות נפוצות",
-    "sh": "Često postavljana pitanja",
-    "lu": "Häufig gestallte Froen",
-    "la": "Saepe interrogata",
-    "li": "Dažniausiai užduodami klausimai",
-    "lt": "Dažniausiai užduodami klausimai",
-    "bs": "Često postavljana pitanja",
+    "sh": "Često Postavljana Pitanja",
+    "lu": "Häufig Gestallte Froen",
+    "la": "Saepe Interrogata",
+    "li": "Dažniausiai Užduodami Klausimai",
+    "lt": "Dažniausiai Užduodami Klausimai",
+    "bs": "Često Postavljana Pitanja",
     "gk": "Συχνές Ερωτήσεις (Σ-Ε)",
     "ua": "Часті питання",
     "bu": "Често задавани въпроси",
-    "sl": "Pogosta vprašanja",
-    "hr": "Često postavljana pitanja",
-    "ct": "Preguntes més freqüents (Q-F)",
-    "is": "Algengar spurningar",
-    "si": "Pogosta vprašanja",
+    "sl": "Pogosta Vprašanja",
+    "hr": "Često Postavljana Pitanja",
+    "ct": "Preguntes Més Freqüents (Q-F)",
+    "is": "Algengar Spurningar",
+    "si": "Pogosta Vprašanja",
     "ko": "자주 묻는 질문 (FAQ)",
-    "ee": "Korduma kippuvad küsimused (KKK)",
+    "ee": "Korduma Kippuvad Küsimused",
     "rs": "Честа питања",
     "za": "Gereelde Vrae (GV)",
     "ceb": "Mga Seryosong Pangutana",
@@ -210,8 +210,8 @@ QA_dict = {
     "tl": "Madalas Itanong (MI)",
     "uk": "Поширені питання",
     "sr": "Честа питања",
-    "sk": "Často kladené otázky (Q-A)",
-    "lv": "Bieži uzdotie jautājumi (Q-A)",
+    "sk": "Často Kladené Otázky (Q-A)",
+    "lv": "Bieži Uzdotie Jautājumi (Q-A)",
 }
 
 Conclusion_dict = {
@@ -568,6 +568,7 @@ dict_wordsNotToCapitalize = {
     "fr": list(
         set(
             [
+                "par",
                 "un",
                 "une",
                 "le",
@@ -678,6 +679,8 @@ dict_wordsNotToCapitalize = {
     "it": list(
         set(
             [
+                "e",
+                "ed",
                 "un",
                 "una",
                 "uno",
@@ -1029,6 +1032,7 @@ dict_wordsNotToCapitalize = {
     "no": list(
         set(
             [
+                "de",
                 "a",
                 "the",
                 "an",
@@ -1103,6 +1107,7 @@ dict_wordsNotToCapitalize = {
     "pl": list(
         set(
             [
+                "o",
                 "a",
                 "the",
                 "an",
@@ -1252,6 +1257,11 @@ dict_wordsNotToCapitalize = {
     "sk": list(
         set(
             [
+                "i",
+                "på",
+                "av",
+                "är",
+                "och",
                 "a",
                 "ten",
                 "an",
@@ -1400,6 +1410,9 @@ dict_wordsNotToCapitalize = {
     "sv": list(
         set(
             [
+                "om",
+                "och",
+                "de",
                 "a",
                 "the",
                 "an",
