@@ -434,9 +434,12 @@ def custom_capitalize_text(text, slug):
         cnt = 0
         for word in words:
             if word.lower() not in words_not_to_capitalize or cnt == 0:
-                modified_words.append(word.capitalize())
-            else:
-                modified_words.append(word)
+                word = word.capitalize()
+                # Manage case of "d'" in latin languages
+                if word.startswith("D'"):
+                    word = word.replace("D'", "d'")
+                    word = word[:2] + word[2].upper() + word[3:]
+            modified_words.append(word)
             cnt += 1
 
         return " ".join(modified_words)
@@ -458,5 +461,5 @@ def custom_capitalize_docx(docx_path):
     for paragraph in doc.paragraphs:
         if paragraph.style.name in ["Heading 1", "Heading 2"]:
             paragraph.text = custom_capitalize_text(paragraph.text, slug)
-
+            
     doc.save(docx_path)
