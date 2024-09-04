@@ -410,15 +410,18 @@ def replaceBeaconsInString(stringWithBeacons, tokens, cnt=0):
     return stringWithBeacons
 
 
-def manage_l_d_latin_languages(word):
+def manage_l_d_latin_languages(word, is_first_word=False):
     if word.startswith("D'"):
+        if not is_first_word:
+            word = word.replace("D'", "d'")
         word = word[:2] + word[2].upper() + word[3:]
     elif word.startswith("L'"):
-        word = word.replace("L'", "l'")
+        if not is_first_word:
+            word = word.replace("L'", "l'")
         word = word[:2] + word[2].upper() + word[3:]
     return word
 
-def capitalize_after_hyphen(word):
+def capitalize_after_special_characters(word):
     result = []
     capitalize_next = False
     
@@ -429,18 +432,18 @@ def capitalize_after_hyphen(word):
         else:
             result.append(char)
         
-        if char == '-':
+        if char in ['-', '¿']:
             capitalize_next = True
     
     return ''.join(result)
 
 # Example usage:
 word = "hello-world-this-is-python"
-capitalized_word = capitalize_after_hyphen(word)
+capitalized_word = capitalize_after_special_characters(word)
 print(capitalized_word)
 
         
-def custom_capitalize_text(text, slug):
+def custom_capitalize_text(text, slug, is_qa = False, is_conclusion = False):
 
     if slug == "ca":
         slug = "ct"
@@ -448,16 +451,19 @@ def custom_capitalize_text(text, slug):
     if slug == "uk":
         slug = "ua"
 
-    # For Q-A sections, make sure to keep the same capitalization
-    if QA_dict[slug].lower() in text.lower():
+    # Q-A and Conclusion sections -> use hardcoded translations
+    if is_qa:
         return QA_dict[slug]
+    elif is_conclusion:
+        return Conclusion_dict[slug]
     # Otherwise, apply custom capitalization
     else:
+    
         words_not_to_capitalize = dict_wordsNotToCapitalize[slug]
 
         # Case of the lang not ot be modified (asians, German)
         if len(words_not_to_capitalize) == 0:
-            text
+           return text
 
         words = text.split()
         modified_words = []
@@ -465,16 +471,21 @@ def custom_capitalize_text(text, slug):
         for word in words:
             if cnt == 0:
                 word = word.capitalize()
-                word = manage_l_d_latin_languages(word)
-                word = capitalize_after_hyphen(word)
+                word = manage_l_d_latin_languages(word, True)
+                word = capitalize_after_special_characters(word)
                 
             elif word.lower() not in words_not_to_capitalize:
                 word = word.capitalize()
                 word = manage_l_d_latin_languages(word)
-                word = capitalize_after_hyphen(word)
+                word = capitalize_after_special_characters(word)
                 
             else:
                 word = word.lower()
+
+            # Special cases management
+            if "est-Ce" in word:
+                word = word.replace("est-Ce", "est-ce")
+
             modified_words.append(word)
             cnt += 1
 
@@ -494,8 +505,33 @@ def custom_capitalize_docx(docx_path):
 
     slug = changeSomeExtension_inverted(inv_lang_dict.get(lang))
 
+    h2_count = 0
+    for paragraph in doc.paragraphs:
+        if paragraph.style.name == "Heading 2":
+            h2_count += 1
+
+    cnt = 0
     for paragraph in doc.paragraphs:
         if paragraph.style.name in ["Heading 1", "Heading 2"]:
-            paragraph.text = custom_capitalize_text(paragraph.text, slug)
-            
+            if cnt == h2_count-1:
+                paragraph.text = custom_capitalize_text(paragraph.text, slug, True, False)
+            elif cnt == h2_count:
+                paragraph.text = custom_capitalize_text(paragraph.text, slug, False, True)
+            else:
+                paragraph.text = custom_capitalize_text(paragraph.text, slug)
+            cnt += 1
+
     doc.save(docx_path)
+
+
+# Used to correct already created titles of translated articles
+if __name__ == "__main__":
+    dir_path = "/home/rdpuser/Documents/AiGen"
+
+    for root, dirs, files in os.walk(dir_path):
+        for file in files:
+            if file.endswith(".docx"):
+                
+                file_path = os.path.join(root, file)
+                print(f"done for : {file_path}")
+                custom_capitalize_docx(file_path)
