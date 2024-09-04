@@ -29,6 +29,10 @@ def doTasks():
 
     cnt = 0
     for _topic in mains_vars.topics:
+
+        # Replace delimiter to handle libreoffice hyphen character
+        _topic = _topic.replace("–", "-")
+
         if " - " in _topic:
             tokens = _topic.split(" - ")
             mains_vars.title_list.append(tokens[1])
@@ -37,7 +41,7 @@ def doTasks():
                 listOfCategoryIds.append(int(tokens[2]))
             else:
                 listOfCategoryIds.append(0)  # for monolingue webstie = LPDB
-
+                
         else:
             mains_vars.title_list.append(_topic)
         cnt += 1
