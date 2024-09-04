@@ -410,6 +410,36 @@ def replaceBeaconsInString(stringWithBeacons, tokens, cnt=0):
     return stringWithBeacons
 
 
+def manage_l_d_latin_languages(word):
+    if word.startswith("D'"):
+        word = word[:2] + word[2].upper() + word[3:]
+    elif word.startswith("L'"):
+        word = word.replace("L'", "l'")
+        word = word[:2] + word[2].upper() + word[3:]
+    return word
+
+def capitalize_after_hyphen(word):
+    result = []
+    capitalize_next = False
+    
+    for char in word:
+        if capitalize_next:
+            result.append(char.upper())
+            capitalize_next = False
+        else:
+            result.append(char)
+        
+        if char == '-':
+            capitalize_next = True
+    
+    return ''.join(result)
+
+# Example usage:
+word = "hello-world-this-is-python"
+capitalized_word = capitalize_after_hyphen(word)
+print(capitalized_word)
+
+        
 def custom_capitalize_text(text, slug):
 
     if slug == "ca":
@@ -435,15 +465,14 @@ def custom_capitalize_text(text, slug):
         for word in words:
             if cnt == 0:
                 word = word.capitalize()
-                # Manage case of "d'" in latin languages
-                if word.startswith("D'"):
-                    word = word[:2] + word[2].upper() + word[3:]
+                word = manage_l_d_latin_languages(word)
+                word = capitalize_after_hyphen(word)
+                
             elif word.lower() not in words_not_to_capitalize:
                 word = word.capitalize()
-                # Manage case of "d'" in latin languages
-                if word.startswith("D'"):
-                    word = word.replace("D'", "d'")
-                    word = word[:2] + word[2].upper() + word[3:]
+                word = manage_l_d_latin_languages(word)
+                word = capitalize_after_hyphen(word)
+                
             else:
                 word = word.lower()
             modified_words.append(word)
