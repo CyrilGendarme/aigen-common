@@ -57,15 +57,17 @@ def doTasks():
     cnt = 0
     for _topic in mains_vars.topics:
 
-        myStepsDir = os.path.join(
-            actual_config.mainPath, str(cnt + 1), "scheduled_steps"
-        )
+        cnt += 1
+
+        myStepsDir = os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps")
 
         # A content creation step is not acheieved, or the 7_publishing step token is present -> continue
         if actual_config.isScheduled and not are_all_steps_achieved(myStepsDir):
+            print("won't do for : " + _topic)
             continue
+        print("will do for : " + _topic)
 
-        upperLevelTopic = mains_vars.topic_list[cnt]
+        upperLevelTopic = mains_vars.topic_list[cnt - 1]
         categoryId = upperLevelTopic.getCategoryId()
 
         wordpress_mgmt.vignetteHasBeenDone = False
@@ -91,7 +93,7 @@ def doTasks():
             chaptersList_withTranslations = []
 
             topic = upperLevelTopic.linked_list_ListLangs[cntLang]
-            chaptersList = mains_vars.chaptersList_list[cnt]
+            chaptersList = mains_vars.chaptersList_list[cnt - 1]
 
             if actual_config.site == "LPDB":
                 article = shopify_mgmt.articleMgmt()
@@ -102,14 +104,14 @@ def doTasks():
             article.createUrlSlug(topic.getTranslatedTopic())
 
             article.setContentForBestTagsFinding(upperLevelTopic.getIntro())
-            article.setDirectoryCnt(cnt + 1)
+            article.setDirectoryCnt(cnt)
 
             if actual_config.site != "LPDB":
                 article.initProdImgsList()
 
             doc = Document(
                 os.path.join(
-                    actual_config.mainPath, str(cnt + 1), getLangLonger(lang) + ".docx"
+                    actual_config.mainPath, str(cnt), getLangLonger(lang) + ".docx"
                 )
             )
 
@@ -122,7 +124,7 @@ def doTasks():
             ):
                 mains_vars.listOfSelectedCollections = []
                 ui.createComboBox_numSelect(
-                    len(chaptersList), mains_vars.title_list[cnt]
+                    len(chaptersList), mains_vars.title_list[cnt - 1]
                 )
                 for chapterNum in mains_vars.listOfSelectedChapters:
                     ui.createComboBox_chapterSelect()
@@ -155,7 +157,7 @@ def doTasks():
                 # )
             else:
                 article.createVignetteUrl(
-                    os.path.join(actual_config.mainPath, str(cnt + 1), "mainImage")
+                    os.path.join(actual_config.mainPath, str(cnt), "mainImage")
                 )
 
             article.setChaptersList(chaptersList_withTranslations)
@@ -200,13 +202,11 @@ def doTasks():
             create_file_if_inexistant(
                 os.path.join(
                     actual_config.mainPath,
-                    str(cnt + 1),
+                    str(cnt),
                     "scheduled_steps",
                     "7_published__to_remove_if_republishing_needed",
                 )
             )
-
-        cnt += 1
 
     if mains_vars.hasToUseTemplate == True:
         for lang in wordpress_mgmt.langs:
