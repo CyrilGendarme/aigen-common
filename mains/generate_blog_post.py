@@ -27,7 +27,7 @@ websites = [
 ]
 
 if os.path.exists(lock_file):
-    custom_log("Another instance is running. Exiting.", 3)
+    custom_log("Another instance is running. Exiting.", 1)
     sys.exit()
 
 open(lock_file, "w").close()
@@ -76,4 +76,4 @@ try:
 
 finally:
     os.remove(lock_file)
-    custom_log("Lock file removed.", 4)
+    custom_log("Lock file removed.", 1)
