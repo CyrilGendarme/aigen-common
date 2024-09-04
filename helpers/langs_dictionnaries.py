@@ -154,7 +154,7 @@ toc_translations = {
 
 QA_dict = {
     "en": "Frequently Asked Questions (Q-A)",
-    "nl": "Veelgestelde v  Vragen",
+    "nl": "Veelgestelde Vragen",
     "de": "Häufig Gestellte Fragen",
     "fr": "Foire aux Questions",
     "es": "Preguntas Frecuentes",
@@ -230,11 +230,14 @@ Conclusion_dict = {
     "tm": "கொடுப்பான்:",
     "gu": "નાંખાર",
     "sv": "Slutsats",
+    "sk": "Slutsats",
     "dk": "Konklusion",
+    "da": "Konklusion",
     "no": "Konklusjon",
     "ir": "نتیجه (ن)",
     "fi": "Johtopäätös",
     "tk": "Sonuç",
+    "tr": "Sonuç",
     "pl": "Wnioski",
     "ru": "Заключение",
     "ro": "Concluzie",
@@ -243,15 +246,17 @@ Conclusion_dict = {
     "he": "סיכום",
     "sh": "Zaključak",
     "lu": "Schlussfolgerung",
-    "la": "Conclusio",
+    "la": "Secinājums",
+    "lv": "Secinājums",
     "li": "Išvados",
+    "lt": "Išvados",
     "bs": "Zaključak",
-    "gk": "Συμπέρασμα (Σ)",
+    "gk": "Συμπέρασμα",
     "ua": "Висновок",
     "bu": "Заключение",
     "sl": "Zaključek",
     "hr": "Zaključak",
-    "ct": "Conclusió (C)",
+    "ct": "Conclusió",
     "is": "Niðurstaða",
     "si": "Zaključek",
     "ko": "결론",
@@ -308,11 +313,11 @@ show_more_dict = {
     "bu": "Показване на повече",
     "sl": "Pokaži več",
     "hr": "Prikaži više",
-    "ct": "Mostra més (MM)",
+    "ct": "Mostra més",
     "is": "Sýndu meira",
     "si": "Pokaži več",
     "ko": "더 보기",
-    "ee": "Näita rohkem (NR)",
+    "ee": "Näita rohkem",
     "rs": "Prikaži više",
     "za": "Wise mei",
     "ceb": "Ipakita pa",
@@ -513,6 +518,7 @@ dict_wordsNotToCapitalize = {
     "nl": list(
         set(
             [
+                "is",
                 "een",
                 "de",
                 "het",
@@ -568,6 +574,7 @@ dict_wordsNotToCapitalize = {
     "fr": list(
         set(
             [
+                "que",
                 "par",
                 "un",
                 "une",
@@ -739,6 +746,10 @@ dict_wordsNotToCapitalize = {
     "pt": list(
         set(
             [
+                "é",
+                "que",
+                "na",
+                "nos",
                 "um",
                 "uma",
                 "uns",
@@ -1032,6 +1043,9 @@ dict_wordsNotToCapitalize = {
     "no": list(
         set(
             [
+                "er",
+                "å",
+                "ved",
                 "de",
                 "a",
                 "the",
@@ -1221,6 +1235,7 @@ dict_wordsNotToCapitalize = {
             [
                 "a",
                 "el",
+                "els",
                 "la",
                 "un",
                 "de",
@@ -1257,6 +1272,9 @@ dict_wordsNotToCapitalize = {
     "sk": list(
         set(
             [
+                "att",
+                "är",
+                "till",
                 "i",
                 "på",
                 "av",
@@ -1299,6 +1317,8 @@ dict_wordsNotToCapitalize = {
     "da": list(
         set(
             [
+                "er",
+                "at",
                 "en",
                 "de",
                 "en",
@@ -1336,6 +1356,7 @@ dict_wordsNotToCapitalize = {
     "fi": list(
         set(
             [
+                "on",
                 "a",
                 "the",
                 "an",
