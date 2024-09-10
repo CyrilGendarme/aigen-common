@@ -1,6 +1,6 @@
 
 - upgrade openai version + refactor to match stuff
 
-- log only error in log.txt 
-
 - system de lecture de config from files in a dir only (nothing static in code)  ->  permettre généralisation a d'autres install
+
+- system pour saved publications not achieved when publicaiton step, and redo untill ok
