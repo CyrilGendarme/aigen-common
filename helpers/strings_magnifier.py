@@ -437,11 +437,6 @@ def capitalize_after_special_characters(word):
     
     return ''.join(result)
 
-# Example usage:
-word = "hello-world-this-is-python"
-capitalized_word = capitalize_after_special_characters(word)
-print(capitalized_word)
-
         
 def custom_capitalize_text(text, slug, is_qa = False, is_conclusion = False):
 

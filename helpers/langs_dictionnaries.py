@@ -9,9 +9,21 @@ def changeSomeExtension(ext):
     else:
         return ext
 
+def changeSomeExtension_2(ext):
+    if ext in dict_extension_changes_2:
+        return dict_extension_changes_2[ext]
+    else:
+        return ext
 
 def changeSomeExtension_inverted(ext):
     dict_inverted = {v: k for k, v in dict_extension_changes.items()}
+    if ext in dict_inverted:
+        return dict_inverted[ext]
+    else:
+        return ext
+
+def changeSomeExtension_inverted_2(ext):
+    dict_inverted = {v: k for k, v in dict_extension_changes_2.items()}
     if ext in dict_inverted:
         return dict_inverted[ext]
     else:
@@ -25,6 +37,13 @@ dict_extension_changes = {
     "sk": "sl",
     "da": "dk",
     "ca": "ct",
+}
+
+dict_extension_changes_2 = {
+    "ct": "ca",
+    "ja": "jp",
+    "zh": "cn",
+    "da": "dk",
 }
 
 
@@ -101,6 +120,7 @@ toc_translations = {
     "pt": "Índice:",
     "ja": "目次：",
     "zh": "目录：",
+    "cn": "目录：",
     "ar": "جدول المحتويات:",
     "hi": "सूची:",
     "ma": "विषयसूची:",
@@ -129,6 +149,7 @@ toc_translations = {
     "sl": "Kazalo:",
     "hr": "Sadržaj:",
     "ct": "Taula de continguts:",
+    "ca": "Taula de continguts:",
     "is": "Efnisyfirlit:",
     "si": "Kazalo vsebine:",
     "ko": "목차:",
