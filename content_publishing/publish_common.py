@@ -81,7 +81,7 @@ class articleMgmt:
         self.categorieId = categorieId
 
     def setLang(self, lang):
-        self.lang = lang
+        self.lang = changeSomeExtension_2(lang)
 
     def getLang(self):
         return self.lang
@@ -127,7 +127,7 @@ class articleMgmt:
 
     def createOutboundLinksSection(self):
         pathBase = os.path.join(actual_config.mainPath, str(self.directoryCnt))
-        path1 = os.path.join(pathBase, "outboundLinks_" + self.lang + ".txt")
+        path1 = os.path.join(pathBase, "outboundLinks_" + changeSomeExtension_inverted_2(self.lang) + ".txt")
         path2 = os.path.join(pathBase, "outboundLinks_common.txt")
         pageUrls = readlLines_inTxtFile(path1) + readlLines_inTxtFile(path2)
 

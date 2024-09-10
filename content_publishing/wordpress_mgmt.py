@@ -90,6 +90,11 @@ def cgen_wp_publishPost(post_title, post_body, categorieId, slugUrl, url):
 
     wp_request = requests.post(url + "/posts", headers=headers, json=post)
 
+    if wp_request.status_code != 201:
+        custom_log(f"Error publishing post - {wp_request.status_code} - {wp_request.text}", 4)
+        # TODO : if doesn't work, try to publish again after
+        # (may need to save that lang in a special file, the load it event if 7_... step token is there)
+
 
 def cgen_wp_insertImg(imageCaption, imageURL, isLocalFile=False):
 
@@ -248,7 +253,6 @@ class articleMgmt(articleMgmt):
     def publish(self):
         self.createFeaturedProductsSection()
         self.createOutboundLinksSection()
-
         cgen_wp_publishPost(
             self.title,
             self.body_html,
