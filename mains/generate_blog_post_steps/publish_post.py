@@ -63,9 +63,7 @@ def doTasks():
 
         # A content creation step is not acheieved, or the 7_publishing step token is present -> continue
         if actual_config.isScheduled and not are_all_steps_achieved(myStepsDir):
-            print("won't do for : " + _topic)
             continue
-        print("will do for : " + _topic)
 
         upperLevelTopic = mains_vars.topic_list[cnt - 1]
         categoryId = upperLevelTopic.getCategoryId()
