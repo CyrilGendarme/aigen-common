@@ -123,8 +123,8 @@ class LinkedList:
     def closeDoc(self):
         # Only save if content is required, otherwise it would erase the .docx file with empty content
         if not self.translationsAlreadyDone:
-            custom_capitalize_docx(self.wordDocPath)
             self.doc.save(self.wordDocPath)
+            custom_capitalize_docx(self.wordDocPath)
             if mains_vars.bookDoc != None:
                 word_translation_formatting.do_tasks(self.lang, self.wordDocPath)
 
