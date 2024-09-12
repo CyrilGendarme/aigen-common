@@ -1,3 +1,7 @@
+################################################################
+# Deprecated for now, but might live back again some day
+################################################################s
+
 import sys
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
@@ -9,7 +13,7 @@ from content_creation.linkedList_textParts import *
 from content_publishing.shopify_mgmt import *
 from docx import Document
 import tkinter as tk
-from ui import *
+
 from content_creation.openAI.openAI_text import *
 from helpers.strings_magnifier import *
 from mains.generate_blog_post_steps.chose_website import *

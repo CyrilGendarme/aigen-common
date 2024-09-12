@@ -10,7 +10,7 @@ from helpers.files_mgmt import *
 from content_creation.linkedList_textParts import *
 from content_publishing.shopify_mgmt import *
 import threading
-from ui import *
+
 import mains.generate_blog_post_steps.chose_website as chose_website
 from content_creation.openAI.openAI_image import *
 from content_creation.openAI.openAI_text import *

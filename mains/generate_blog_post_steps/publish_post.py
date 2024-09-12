@@ -19,7 +19,6 @@ import content_publishing.shopify_mgmt as shopify_mgmt
 import content_publishing.wordpress_mgmt as wordpress_mgmt
 import mains.mains_vars as mains_vars
 import sites_config.actual_config as actual_config
-import ui as ui
 from helpers.debugging import *
 from helpers.langs_dictionnaries import *
 from helpers.strings_magnifier import *
@@ -135,7 +134,6 @@ def doTasks():
                     paragraph.text = removeLastCharIfPeriod(paragraph.text)
                     if mains_vars.hasToUseTemplate == True:
                         bookDocument[lang].add_page_break()
-                        # bookDocument[lang].add_heading(paragraph.text, 1)
                         bookDocument[lang].add_heading(_topic, 1)
                     article.setTitle(paragraph.text)
                 elif paragraph.style.name == "Heading 2":

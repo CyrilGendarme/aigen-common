@@ -41,6 +41,7 @@ bookDoc = None
 
 hasCreatedContent = False
 
+
 def resetmains_vars():
     global chaptersList_list
     global topic_list
@@ -73,7 +74,6 @@ def resetmains_vars():
     topic_list = []
     title_list = []
     chaptersStaticFile = ""
-    # chaptersTemaplateFile = ""
     contentThreads = []
     openAiRequestCnt = 0
     topics = []
@@ -103,7 +103,7 @@ def thread_debug():
     while True:
         for thread in contentThreads:
             custom_log(thread.name, 2)
-        custom_log("Running threads:" + str(len(contentThreads)), 2 )
+        custom_log("Running threads:" + str(len(contentThreads)), 2)
         time.sleep(5)
 
 

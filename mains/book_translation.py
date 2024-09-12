@@ -12,17 +12,11 @@ from content_creation.openAI.openAI_text import *
 from content_creation.topic import *
 from content_publishing.shopify_mgmt import *
 from helpers.files_mgmt import *
-from ui import *
+
 
 hasCollectionImage = False
-
-
 chose_website.doTasks("LIVRE TRAD")
-
-
 doc = mains_vars.bookDoc
-
-
 afterTitle = False
 title = ""
 

@@ -1,4 +1,3 @@
-
 urls = ["https://www.sensei-editions.com/wp-json/wp/v2"]
 
 langs = [
@@ -17,7 +16,7 @@ langs = [
     "fi",
     "ja",
     "sv",
-    "lu"
+    "lu",
 ]
 
 imageHolderUrl = "https://www.sensei-editions.com/imageHolder/wp-json/wp/v2"

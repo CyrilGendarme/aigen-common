@@ -15,8 +15,6 @@ from unidecode import unidecode
 from content_creation.linkedList_textParts import *
 from content_creation.openAI.openAI_text import *
 from content_creation.topic import *
-
-# import content_publishing.publish_common as publish_common
 from content_publishing.publish_common import *
 from helpers.files_mgmt import *
 from helpers.strings_magnifier import *
@@ -142,7 +140,7 @@ def cgen_wp_insertImg(imageCaption, imageURL, isLocalFile=False):
         except Exception as e:
             pseudoConvergenve += 1
             custom_log(
-                f"$$$$$$$$$$$$$$ ERROR UPLAODING IMG TO WORDPRESS...... \n{imageURL}\n{str(e)}"
+                f"ERROR UPLAODING IMG TO WORDPRESS...... \n{imageURL}\n{str(e)}", 4
             )
             if response_data != None:
                 custom_log(response_data, 4)
@@ -160,7 +158,6 @@ def cgenWp_publishImageAndGetId(imageCaption, imageURL, isLocalFile=False):
 
 
 class articleMgmt(articleMgmt):
-
     # Used to put products images/links in place of chapter images
     imgProdRatio = 4  # one prod every 4 images
     chapNb = 8

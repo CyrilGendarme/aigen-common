@@ -87,9 +87,7 @@ def thread_traductionThenAddToGoodLinkedList(
         if lang != mains_vars.promptLang:
             text = makeAnApiCall_Traduction_simple(text, lang)
         text = removeLastCharIfPeriod(text)
-        # text = text.replace("\n", " ")
         text = removeFirstCharBlanc_and_ListFormatting(text)
-        # text = custom_capitalize_text(text, lang)
 
     # chapter text
     elif case == "p" and not isToc:
@@ -97,7 +95,6 @@ def thread_traductionThenAddToGoodLinkedList(
             text = makeAnApiCall_Traduction_simple(text, lang)
         text = makeSureThatLastCharIsPunc(text)
         text = removeHtmlFormatting(text)
-        # text = remove_newline_beginCharacters(text)
         text = removeFirstCharBlanc_and_ListFormatting(text)
 
     # intro (specific be sure to keep it short)
@@ -105,7 +102,6 @@ def thread_traductionThenAddToGoodLinkedList(
         if lang != mains_vars.promptLang:
             text = makeAnApiCall_Traduction_simple(text, lang)
         text = makeSureThatLastCharIsPunc(text)
-        # text = text.replace("\n", " ")
         text = removeHtmlFormatting(text)
         text = removeFirstCharBlanc_and_ListFormatting(text)
         case = "p"
@@ -146,7 +142,7 @@ class aTopic:
             if not linked_list.getTranslationsAlreadyDone():
                 self.allTranslationsAlreadyDone = False
 
-        # self.nodeCnt=3 #1 = title, 2=intro, 3=table des matières
+        # self.nodeCnt=3   -  1=title, 2=intro, 3=table des matières
         self.imagePath = os.path.join(mainPath, str(cnt), "images")
 
     def setIntro(self, intro):  # used to store topic for bestTags finding

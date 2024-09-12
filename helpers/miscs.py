@@ -3,7 +3,6 @@ import mains.mains_vars as mains_vars
 
 
 def trueOneOnFourTimes():
-
     if not mains_vars.hasToTalkAboutBrand:
         return False
 

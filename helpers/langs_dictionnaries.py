@@ -1487,43 +1487,6 @@ dict_wordsNotToCapitalize = {
             ]
         )
     ),
-    # "lu": list(
-    #     set(
-    #         [
-    #             "a",
-    #             "den",
-    #             "an",
-    #             "vun",
-    #             "vun",
-    #             "fir",
-    #             "an",
-    #             "awer",
-    #             "oder",
-    #             "net",
-    #             "sou",
-    #             "nach",
-    #             "wéi",
-    #             "an",
-    #             "an",
-    #             "op",
-    #             "zu",
-    #             "mat",
-    #             "vun",
-    #             "an",
-    #             "op",
-    #             "op",
-    #             "aus",
-    #             "iwwer",
-    #             "nach",
-    #             "virdrun",
-    #             "während",
-    #             "ënner",
-    #             "iwwer",
-    #             "tëscht",
-    #             "ënnert",
-    #         ]
-    #     )
-    # ),
     "lu": [],
     "de": [],
     "ja": [],

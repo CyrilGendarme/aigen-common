@@ -57,12 +57,12 @@ def merge_content_with_style(content_docx, style_docx, output_docx):
     for paragraph in source_doc.paragraphs:
         # Check if the style exists in the source document
         if paragraph.style.name in source_doc.styles:
-            new_paragraph = output_doc.add_paragraph(
+            output_doc.add_paragraph(
                 paragraph.text, style=paragraph.style.name
             )
         else:
             # If the style doesn't exist, use a default style
-            new_paragraph = output_doc.add_paragraph(paragraph.text)
+            output_doc.add_paragraph(paragraph.text)
 
     # Save the modified document
     output_doc.save(output_docx)
@@ -187,7 +187,7 @@ def addFirstPages_spacing(docx_path):
     paragraph = doc.paragraphs[3]
     paragraph.insert_paragraph_before("\n", style=None).runs[0].add_break(WD_BREAK.PAGE)
     paragraph.insert_paragraph_before(
-        "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
     )
 
     paragraph = doc.paragraphs[0]

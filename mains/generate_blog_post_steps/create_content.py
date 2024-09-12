@@ -76,7 +76,7 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
 
             content = makeAnApiCall(prompt, True, True, 16000, True)
             content = remove_newline_beginCharacters(content)
-            content = removeHtmlFormatting_inlineOnly(content)
+            content = removeHtmlFormatting(content, True)
             content = makeAllTitleH2(content)
             h2_list = re.findall(r"<h2>(.*?)</h2>", content, flags=re.DOTALL)
             paragraph_list = re.findall(
@@ -224,9 +224,6 @@ def thread_intro(aTopic, _topic, topicTitle):
 
 def doTasks():
 
-    # global listOfLocalThreads
-    # listOfLocalThreads=[]
-
     cnt = 0
 
     for _topic in mains_vars.topics:
@@ -316,9 +313,8 @@ def doTasks():
             target=thread_tasks_whole_post_content,
             args=(topic, _topic, chaptersList, cnt),
         )
-        # imageCnt += 1
+
         thread.name = _topic
-        # listOfLocalThreads.append(thread)
         mains_vars.contentThreads.append(thread)
         thread.start()
         time.sleep(0.1)
@@ -334,7 +330,6 @@ def doTasks():
                 mains_vars.contentThreads.append(thread)
                 thread.start()
                 time.sleep(0.2)
-        # imageCnt += 1
 
     # some time to be sure that all quick jobs needed before launching API call threads are achieved before waiting for them to be finished
     if mains_vars.hasCreatedContent:

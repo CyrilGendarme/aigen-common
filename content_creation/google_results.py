@@ -190,14 +190,13 @@ def getgoogle_results(query, lang, cnt):
         actual_config.mainPath, str(cnt), "outboundLinks_" + lang + ".txt"
     )
 
-    custom_log("S - google results started for : " + lang)
+    return
 
     line_count = 0
     with open(pathOutboundLinks, "r") as file:
         for line in file:
             line_count += 1
     if line_count > 2:
-        custom_log("F - google results finished for : " + lang)
         return
 
     user_agent = getRandomUserAgent(lang)
@@ -244,4 +243,4 @@ def getgoogle_results(query, lang, cnt):
         with open(pathOutboundLinks, "a") as file:
             file.write(good_result + "\n")
 
-    custom_log("F - google results finished for : " + lang)
+    custom_log("Google results achieved for : " + lang)

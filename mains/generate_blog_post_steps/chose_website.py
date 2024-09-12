@@ -1,5 +1,5 @@
 import docx
-
+import os
 import content_creation.openAI.openAI_config as openAI_config
 import content_publishing.wordpress_mgmt as wordpress_mgmt
 import mains.mains_vars as mains_vars
@@ -12,7 +12,7 @@ import sites_config.MINIMAL as MINIMAL
 import sites_config.SENSEI_EDITIONS as SENSEI_EDITIONS
 import sites_config.VIN as VIN
 from mains.mains_vars import appContentDir
-from ui import *
+
 
 
 def doTasks(website):

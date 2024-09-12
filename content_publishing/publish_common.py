@@ -231,20 +231,8 @@ class articleMgmt:
                 )
             content += "</section>"
 
-        # FIXME - modif done 03/01/2024 --> à tester si formatage toujours ok
-        # content = content.replace("\n\n\n\n", "\n")
-        # content = content.replace("\n\n\n", "\n")
-        # content = content.replace("\n\n", "\n")
         while content.endswith("\n"):
             content = content[:-1]
-        # content = content.replace("\n ", "\n")
-        # content = content.replace("\n", "</p><p>")
-        # content = content.replace("<p> ", "<p>")
-
-        # maybe
-        # content = content.replace("<p> ", "<p>")
-        # content = content.replace(" </p>", "</p>")
-
         return "<p>" + content + "</p>"
 
     # Method to be overrided
@@ -254,5 +242,3 @@ class articleMgmt:
     def createFeaturedProductsSection(self):
         return getListOfProdIds(self.directoryCnt)
 
-    # def postImageAndRetrieveUrl(self, imageName, imagePath):
-    #     pass

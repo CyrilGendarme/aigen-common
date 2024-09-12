@@ -14,7 +14,6 @@ from helpers.langs_dictionnaries import *
 
 # used for images generation
 def replaceAllShittyCharacters(imageName):
-
     imageName = imageName.replace("?", "")
     imageName = imageName.replace(",", "")
     imageName = imageName.replace(".", "")
@@ -31,7 +30,6 @@ def replaceAllShittyCharacters(imageName):
     imageName = imageName.replace("'", "")
     imageName = imageName.replace("/'", "")
     imageName = imageName.replace(":", "")
-
     imageName = imageName.replace("    ", " ")
     imageName = imageName.replace("   ", " ")
     imageName = imageName.replace("  ", " ")
@@ -50,12 +48,6 @@ def replaceAllShittyCharacters(imageName):
             testTemp = True
             imageName = imageName[:-1]
     return imageName
-
-
-# def removeUrlShittyChars(pageUrl):
-#     if pageUrl.endswith("%0A"):
-#         pageUrl = pageUrl[:-3]
-#     return pageUrl
 
 
 def removeBraces(string):
@@ -282,43 +274,38 @@ def makeAllTitleH2(text):
 
     text = text.replace("&nbsp", " ")
 
-    text = removeHtmlFormatting_inlineOnly(text)
+    text = removeHtmlFormatting(text, True)
     return text
 
 
-# FIXME : Ces deux méthodes ne font-elles pas doublons ???
+def removeHtmlFormatting(text, inline_only=False):
+    if (inline_only):
+        text = text.replace("<em>", "")
+        text = text.replace("</em>", "")
+        text = text.replace("<br>", "")
+        text = text.replace("</br>", "")
+        text = text.replace("<br/>", "")
+        text = text.replace("<strong>", "")
+        text = text.replace("</strong>", "")
+        text = text.replace("<Strong>", "")
+        text = text.replace("</Strong>", "")
+        text = text.replace("<b>", "")
+        text = text.replace("</b>", "")
+        text = text.replace("<b/>", "")
+        return text
+    else:
+        try:
+            soup = BeautifulSoup(text, features="html.parser")
+            text = soup.get_text()
+        except:
+            pass
 
-
-def removeHtmlFormatting_inlineOnly(text):
-    text = text.replace("<em>", "")
-    text = text.replace("</em>", "")
-    text = text.replace("<br>", "")
-    text = text.replace("</br>", "")
-    text = text.replace("<br/>", "")
-    text = text.replace("<strong>", "")
-    text = text.replace("</strong>", "")
-    text = text.replace("<Strong>", "")
-    text = text.replace("</Strong>", "")
-    text = text.replace("<b>", "")
-    text = text.replace("</b>", "")
-    text = text.replace("<b/>", "")
-    return text
-
-
-def removeHtmlFormatting(text):
-    try:
-        soup = BeautifulSoup(text, features="html.parser")
-        text = soup.get_text()
-    except:
-        pass
-
-    text = removeHtmlFormatting_inlineOnly(text)
-    return text
+        text = removeHtmlFormatting(text, True)
+        return text
 
 
 def removeBlankBefore(text):
     try:
-        # while text.startswidth(" ")  or not text[0].isalpha():
         while text.startswidth(" "):
             text = text[1:]
         return text
@@ -421,6 +408,7 @@ def manage_l_d_latin_languages(word, is_first_word=False):
         word = word[:2] + word[2].upper() + word[3:]
     return word
 
+
 def capitalize_after_special_characters(word):
     result = []
     capitalize_next = False
@@ -439,7 +427,6 @@ def capitalize_after_special_characters(word):
 
         
 def custom_capitalize_text(text, slug, is_qa = False, is_conclusion = False):
-
     if slug == "ca":
         slug = "ct"
 
