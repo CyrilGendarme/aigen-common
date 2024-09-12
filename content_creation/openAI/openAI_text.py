@@ -289,6 +289,9 @@ def makeAnApiCall_Traduction_simple(
     isForShopifyBulkTrad=False,
 ):
 
+
+    print("\n\nwill make a translation for : " + txt)
+
     mains_vars.hasCreatedContent = True
 
     keepTechnicalEnglishTerms = False

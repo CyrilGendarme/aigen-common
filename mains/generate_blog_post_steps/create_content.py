@@ -212,8 +212,6 @@ def thread_intro(aTopic, _topic, topicTitle):
         intro = makeSureThatLastCharIsPunc(intro)
 
     aTopic.setIntro(intro)
-    aTopic.launchTextNode(intro, "p-i", 1)
-    aTopic.launchTextNode(openAI_config.tableOfContent, "p", 2)
 
 
 def doTasks():
