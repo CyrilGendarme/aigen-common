@@ -54,7 +54,14 @@ def thread_image(topic, chapter, topicName, imageCnt, topicCnt):
 
 # Launch a title or a paragraph content
 def thread_function_createOneTextualContent(content, case, valNodeCnt, aTopic):
-    aTopic.launchTextNode(content, case, valNodeCnt)
+    thread = threading.Thread(
+            target=aTopic.launchTextNode,
+            args=(content, case, valNodeCnt),
+            name="thread_function_createOneTextualContent (aTopic.launchTextNode)",
+        )
+    mains_vars.contentThreads.append(thread)
+    thread.start()
+    time.sleep(0.1)
 
 
 def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
@@ -102,52 +109,17 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
                     h2_list, new_paragraph_list, topicTitle, aTopic, wordDocPath
                 )
 
-                # Code made to concatenate text paragraphs related to a subtitle as a common bloc
-                doc = Document(wordDocPath)
-                concatenate_paragraph = ""
-                is_intro = True
-                for paragraph in doc.paragraphs[1:]:
-                    if "Heading" in paragraph.style.name:
-                        h2_list.append(paragraph.text)
-                        if is_intro:
-                            is_intro = False
-                        else:
-                            paragraph_list.append(concatenate_paragraph)
-                        concatenate_paragraph = ""
-                    else:
-                        concatenate_paragraph += paragraph.text + "\n"
-                paragraph_list.append(concatenate_paragraph)
-
                 testPassed = True
 
             else:
                 custom_log(
-                    " AI sent shitty all post content $$$$$$$$$$$$$  "
+                    " AI sent shitty all post content  "
                     + str(len(h2_list))
                     + "  "
                     + str(len(chapters)),
-                    4,
+                    2,
                     0,
                 )
-                custom_log(content, 0, 0)
-
-    # If the base content .docx file already exists, load it
-    else:
-        # Code made to concatenate text paragraphs related to a subtitle as a common bloc
-        doc = Document(wordDocPath)
-        concatenate_paragraph = ""
-        # is_intro = True
-        for paragraph in doc.paragraphs[1:]:
-            if "Heading" in paragraph.style.name:
-                h2_list.append(paragraph.text)
-                # if is_intro:
-                #     is_intro = False
-                # else:
-                paragraph_list.append(concatenate_paragraph)
-                concatenate_paragraph = ""
-            else:
-                concatenate_paragraph += paragraph.text + "\n"
-        paragraph_list.append(concatenate_paragraph)
 
     # Create multilingue content
     if not is_step_achieved(
@@ -155,34 +127,27 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
         2,  # step 2 = main content generation
     ):
         return
+    
+    # The .docx file now exists (already there or just created) -> load it
+    h2_list, paragraph_list = return_docx_as_content_lists(wordDocPath)
+
 
     # Delegate the translation task to a Topic obj, the work being executed in a thread
 
-    nodeCnt = 1  # start at 1 because Title
+    # intro (1)
+    thread_function_createOneTextualContent(paragraph_list.pop(0), "p", 1, aTopic)
+    # toc (2)
+    thread_function_createOneTextualContent(paragraph_list.pop(0), "p", 2, aTopic)
+    # start at 4 because Title (0) + intro (1) + TOC (2) + first title (3)s
+    nodeCnt = 4
     for paragraph in paragraph_list:
-        paragraph = removeHtmlFormatting(paragraph)
-        thread = threading.Thread(
-            target=thread_function_createOneTextualContent,
-            args=(paragraph, "p", nodeCnt, aTopic),
-            name="thread_function_createOneTextualContent - paragraph",
-        )
-        mains_vars.contentThreads.append(thread)
-        thread.start()
+        thread_function_createOneTextualContent(paragraph, "p", nodeCnt, aTopic)
         nodeCnt += 2
-        time.sleep(0.2)
-
-    nodeCnt = 2  # start at 2 because Title + intro
+    # start at 3 because Title (0) + intro (1) + TOC (2)
+    nodeCnt = 3
     for h2 in h2_list:
-        h2 = removeHtmlFormatting(h2)
-        thread = threading.Thread(
-            target=thread_function_createOneTextualContent,
-            args=(h2, "2", nodeCnt, aTopic),
-            name="thread_function_createOneTextualContent - paragraph",
-        )
-        mains_vars.contentThreads.append(thread)
-        thread.start()
+        thread_function_createOneTextualContent(h2, "2", nodeCnt, aTopic)
         nodeCnt += 2
-        time.sleep(0.2)
 
 
 def thread_intro(aTopic, _topic, topicTitle):
@@ -217,22 +182,6 @@ def doTasks():
         _topic = remove_newline_beginCharacters(_topic)
         cnt += 1
         imageCnt = 1
-
-        # generate title
-        if mains_vars.title_list[cnt - 1] != "":
-            title = mains_vars.title_list[cnt - 1]
-            # topic.add_title() means launching content generation for the final .docx
-            if is_step_achieved(
-                os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
-                2,  # step 2 = main content generation
-            ):
-                topic.add_title(title)
-        else:
-            prompt = replaceBeaconsInString(openAI_config.titlePrompt,  _topic)
-            title = makeAnApiCall(prompt, False)
-            title = remove_newline_beginCharacters(title)
-            mains_vars.title_list[cnt - 1] = title = topic.add_title(title)
-            return title
 
         # generate chapters list + continue if no chapters
         chaptersList = []
@@ -283,7 +232,23 @@ def doTasks():
         ):
             continue
 
-        # Generate intro, if not already done (savec in base .docx file)
+        # generate title
+        if mains_vars.title_list[cnt - 1] != "":
+            title = mains_vars.title_list[cnt - 1]
+            # topic.add_title() means launching content generation for the final .docx
+            if is_step_achieved(
+                os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
+                2,  # step 2 = main content generation
+            ):
+                topic.add_title(title)
+        else:
+            prompt = replaceBeaconsInString(openAI_config.titlePrompt, _topic)
+            title = makeAnApiCall(prompt, False)
+            title = remove_newline_beginCharacters(title)
+            mains_vars.title_list[cnt - 1] = title = topic.add_title(title)
+            return title
+
+        # Generate intro, if not already done (save in base .docx file)
         if not is_step_achieved(
             os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
             2,  # step 2 = main content generation

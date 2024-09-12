@@ -58,6 +58,37 @@ def generateTempWord(h2_list, paragraph_list, topicTitle, aTopic, wordDocPath):
     return doc
 
 
+def return_docx_as_content_lists(wordDocPath):
+    h2_list = []
+    paragraph_list = []
+
+    doc = Document(wordDocPath)
+
+    # Code made to concatenate text paragraphs related to a subtitle as a common bloc
+    concatenate_paragraph = ""
+
+    for paragraph in doc.paragraphs[1:]:
+        # If next paragraph is TOC -> save previous bloc + create new one
+        if openAI_config.tableOfContent in paragraph.text:
+            paragraph_list.append(concatenate_paragraph)
+            concatenate_paragraph = paragraph.text + "\n"
+
+        # If next paragraph is title -> previous bloc saved + title saved
+        elif "Heading" in paragraph.style.name:
+            paragraph_list.append(concatenate_paragraph)
+            concatenate_paragraph = ""
+            h2_list.append(paragraph.text)
+
+        # Else, add content to current bloc
+        else:
+            concatenate_paragraph += paragraph.text + "\n"
+
+    # Add last bloc
+    paragraph_list.append(concatenate_paragraph)
+
+    return h2_list, paragraph_list
+    
+
 def create_file_if_inexistant(path):
     try:
         with open(
