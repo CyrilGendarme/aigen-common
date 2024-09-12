@@ -207,15 +207,9 @@ def thread_intro(aTopic, _topic, topicTitle):
             topicTitle + " - " + _topic,
             openAI_config.introSize,
         )
-        condition = ""
-        while condition != "a":
-            intro = makeAnApiCall(prompt, True, False, 120)
-            intro = remove_newline_beginCharacters(intro)
-            intro = makeSureThatLastCharIsPunc(intro)
-            if debugging:
-                condition = "a"
-            else:
-                condition = input("Press 'a' if ok : ")
+        intro = makeAnApiCall(prompt, True, False, 120)
+        intro = remove_newline_beginCharacters(intro)
+        intro = makeSureThatLastCharIsPunc(intro)
 
     aTopic.setIntro(intro)
     aTopic.launchTextNode(intro, "p-i", 1)
