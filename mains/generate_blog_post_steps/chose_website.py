@@ -3,6 +3,7 @@ import os
 import content_creation.openAI.openAI_config as openAI_config
 import content_publishing.wordpress_mgmt as wordpress_mgmt
 import mains.mains_vars as mains_vars
+import sites_config.actual_config as actual_config
 import sites_config.BELGAE as BELGAE
 import sites_config.CGEN as CGEN
 import sites_config.INVITE as INVITE
@@ -10,7 +11,6 @@ import sites_config.LIVRE_TRAD as LIVRE_TRAD
 import sites_config.LPDB as LPDB
 import sites_config.MINIMAL as MINIMAL
 import sites_config.SENSEI_EDITIONS as SENSEI_EDITIONS
-
 
 def doTasks(website):
 
@@ -33,7 +33,7 @@ def doTasks(website):
         mains_vars.hasToTalkAboutBrand = LPDB.hasToTalkAboutBrand
 
     elif website == "BELGAE":
-        pathToConfigFile = os.path.join(appContentDir, "BELGAE", "_config.txt")
+        pathToConfigFile = os.path.join(mains_vars.appContentDir, "BELGAE", "_config.txt")
         openAI_config.imageStyle = BELGAE.imageStyle
         openAI_config.txtAuthorStyle = BELGAE.txtAuthorStyle
         openAI_config.titlePrompt = BELGAE.titlePrompt
@@ -58,7 +58,7 @@ def doTasks(website):
         mains_vars.promptLang = BELGAE.promptLang
 
     elif website == "CGEN":
-        pathToConfigFile = os.path.join(appContentDir, "CGEN", "_config.txt")
+        pathToConfigFile = os.path.join(mains_vars.appContentDir, "CGEN", "_config.txt")
         openAI_config.imageStyle = CGEN.imageStyle
         openAI_config.txtAuthorStyle = CGEN.txtAuthorStyle
         openAI_config.titlePrompt = CGEN.titlePrompt
@@ -83,7 +83,7 @@ def doTasks(website):
         mains_vars.promptLang = CGEN.promptLang
 
     elif website == "MINIMAL":
-        pathToConfigFile = os.path.join(appContentDir, "MINIMAL", "_config.txt")
+        pathToConfigFile = os.path.join(mains_vars.appContentDir, "MINIMAL", "_config.txt")
         openAI_config.imageStyle = MINIMAL.imageStyle
         openAI_config.txtAuthorStyle = MINIMAL.txtAuthorStyle
         openAI_config.titlePrompt = MINIMAL.titlePrompt
@@ -109,7 +109,7 @@ def doTasks(website):
         mains_vars.promptLang = MINIMAL.promptLang
         
     elif website == "SENSEI_EDITIONS":
-        pathToConfigFile = os.path.join(appContentDir, "SENSEI_EDITIONS", "_config.txt")
+        pathToConfigFile = os.path.join(mains_vars.appContentDir, "SENSEI_EDITIONS", "_config.txt")
         openAI_config.imageStyle = SENSEI_EDITIONS.imageStyle
         openAI_config.txtAuthorStyle = SENSEI_EDITIONS.txtAuthorStyle
         openAI_config.titlePrompt = SENSEI_EDITIONS.titlePrompt
