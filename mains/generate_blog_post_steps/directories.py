@@ -155,7 +155,7 @@ def doTasks():
     return True
 
 
-def undoTasks():
+def remove_dirs_if_all_finished():
     cnt = 0
     with open(actual_config.themeTxtFile, "r+") as file:
         file.truncate(0)

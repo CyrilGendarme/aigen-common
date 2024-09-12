@@ -243,7 +243,12 @@ def doTasks():
             ):
                 topic.add_title(title)
         else:
-            mains_vars.title_list[cnt - 1] = title = generate_title(topic, _topic)
+            prompt = replaceBeaconsInString(openAI_config.titlePrompt,  _topic)
+            title = makeAnApiCall(prompt, False)
+            title = remove_newline_beginCharacters(title)
+            mains_vars.title_list[cnt - 1] = title = topic.add_title(title)
+            return title
+
 
         # generate chapters list + continue if no chapters
         chaptersList = []
@@ -348,7 +353,7 @@ def doTasks():
 
             cntLang = 0
             for lang in wordpress_mgmt.langs:
-                while not (topic.linked_list_ListLangs[cntLang].allShitDone):
+                while not (topic.linked_list_ListLangs[cntLang].node_task_finished):
                     topic.linked_list_ListLangs[cntLang].removeAllRemovableNodes()
                     time.sleep(0.2)
                 cntLang += 1
@@ -454,7 +459,7 @@ def doTasks_livreTrad(topic):
 
     cntLang = 0
     for lang in wordpress_mgmt.langs:
-        while not (topic.linked_list_ListLangs[cntLang].allShitDone):
+        while not (topic.linked_list_ListLangs[cntLang].node_task_finished):
             time.sleep(0.2)
             topic.linked_list_ListLangs[cntLang].removeAllRemovableNodes()
         cntLang += 1

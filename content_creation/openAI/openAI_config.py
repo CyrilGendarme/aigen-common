@@ -11,15 +11,13 @@ import openai
 
 from mains.mains_vars import appContentDir
 
-# Configure API Key with value read from locally-stored file
-openai.api_key = ""
-
 
 def readConfigFile():
     with open(os.path.join(appContentDir, "_config.txt"), "r") as file:
         config_data = file.readlines()
     for line in config_data:
         key, value = line.strip().split(" = ")
+        # Configure API Key with value read from locally-stored file
         if key == "openai.api_key":
             openai.api_key = value
 
@@ -44,8 +42,6 @@ frequency_penalty = 1.4  # de -2 à 2 , une valeur positive augmentant la possib
 
 
 introSize = 60
-minChapterSize = 30
-maxChapterSize = 30
 
 
 ######### OpenAI Image generation specific ########
@@ -57,11 +53,6 @@ imageModel = "dall-e-3"
 ######### OpenAI Text generation specific ########
 
 introSize = 60
-minChapterSize = 30
-maxChapterSize = 30
-
-minChapterNum = 4
-maxChapterNum = 7
 
 imageStyle = ""
 txtAuthorStyle = ""

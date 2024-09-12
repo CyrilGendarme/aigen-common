@@ -10,7 +10,6 @@ from helpers.files_mgmt import (
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
 sys.path.insert(1, baseApp_dir)
-import subprocess
 import time
 
 from docx import Document
@@ -27,7 +26,7 @@ bookDocument = {}
 bookChapterList = {}
 
 
-def add_table_of_contents(doc, chapterList):  # TODO --> It's buggy for now
+def add_table_of_contents_book(doc, chapterList):  # TODO --> It's buggy for now
     toc_paragraph = doc.add_paragraph("Table of Contents", style="Heading1")
     for title in chapterList:
         toc_paragraph.add_run().add_field('TOC \\h \\z \\t "%s"' % title)
@@ -253,7 +252,7 @@ def doTasks():
 
 
 #         # print(actual_config.mainPath + str(cnt+1) + "\\" + lang + ".docx")
-#         doc = Document(actual_config.livresPath + lang + ".docx")
+#         doc = Document(actual_config.pathToBookDir + lang + ".docx")
 
 
 #         # if mains_vars.hasImages == True and mains_vars.hasCollectionImages == True and actual_config.site == "LPDB" and not (mains_vars.hasToUseTemplate == True and collectionImgsSelected) :

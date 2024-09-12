@@ -23,14 +23,11 @@ from helpers.strings_magnifier import *
 
 
 class Node:
-    def __init__(self, val, string, belongingList, case, next=None):
+    def __init__(self, val, string, case, next=None):
         self.val = val
         self.string = string
         self.next = next
-        self.correctionDone = False
-        self.imageGenDone = False
         self.case = case
-        self.belongingList = belongingList
 
 
 class LinkedList:
@@ -49,8 +46,7 @@ class LinkedList:
                 actual_config.mainPath, str(cnt), getLangLonger(lang) + ".docx"
             )
 
-        self.allShitDone = False
-        self.everythingIsFinished = False
+        self.node_task_finished = False
         self.lang = lang
         self.topic = _topic
 
@@ -92,7 +88,7 @@ class LinkedList:
         return count
 
     def addNode(self, new_node):
-        self.allShitDone = False
+        self.node_task_finished = False
         new_node.next = self.head
         self.head = new_node
 
@@ -106,48 +102,11 @@ class LinkedList:
             return
         if prev is None:
             self.head = node.next
-            node.belongingList = None
             return node.string
         else:
             prev.next = node.next
-            node.belongingList = None
             return node.string
-
-    def contains(self, node_to_find):
-        node = self.head
-        while node:
-            if node == node_to_find:
-                return True
-            node = node.next
-        return False
-
-    def isNextInList_and_IsDone(self, nodeToCompare):
-        node = self.head
-        result = nodeToCompare
-
-        if not self.contains(nodeToCompare):
-            return False
-
-        while node:
-            if node.val <= result.val:
-                result = node
-            node = node.next
-
-        if nodeToCompare == result and result.correctionDone:
-            return True
-        else:
-            return False
-
-    def get_nextNodeToRemove(self):
-        nodeToRemove = self.head
-        nodeToCompare = self.head
-        size = range(self.length())
-        for i in size:
-            if nodeToRemove.val > nodeToCompare.val:
-                nodeToRemove = nodeToCompare
-            if nodeToCompare.next is not None:
-                nodeToCompare = nodeToCompare.next
-        return nodeToRemove
+        
 
     def get_node_at_position(self, position):
         node = self.head
@@ -173,7 +132,7 @@ class LinkedList:
         listSize = self.length()
         if listSize == 0:
             self.closeDoc()
-            self.allShitDone = True
+            self.node_task_finished = True
         while listSize > 0:
             # Retrieve the node with the lowest val
             chosenVal = 99999
@@ -238,4 +197,4 @@ class LinkedList:
 
             if listSize == 0:
                 self.closeDoc()
-                self.allShitDone = True
+                self.node_task_finished = True

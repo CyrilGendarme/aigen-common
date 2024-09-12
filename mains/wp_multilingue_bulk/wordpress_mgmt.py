@@ -25,7 +25,6 @@ slugWpApiEndpoint = "/wp-json/wp/v2"
 imageHolderUrl = imageHolderUrl_base + slugWpApiEndpoint
 baseUrl = ""
 
-wp_connection = ""
 credentials = ""
 token = ""
 headers = ""
@@ -35,18 +34,15 @@ vignetteHasBeenDone = False
 
 
 def initWpMgmt():
-    global wp_connection
     global credentials
     global token
     global headers
-    wp_connection = user + ":" + password
     credentials = user + ":" + password
     token = base64.b64encode(credentials.encode())
     headers = {"Authorization": "Basic " + token.decode("utf-8")}
 
 
 def getAllProducts(lang):
-    global wp_connection
     global headers
 
     api_url = baseUrl + lang + "/wp-json/wc/v3/products?per_page=100"
@@ -69,7 +65,6 @@ def getAllProducts(lang):
 
 
 def getProductCategories(lang):
-    global wp_connection
     global headers
 
     api_url = baseUrl + lang + "/wp-json/wc/v3/products/categories?per_page=100"
@@ -92,7 +87,6 @@ def getProductCategories(lang):
 
 
 def getPostCategories(lang):
-    global wp_connection
     global headers
 
     api_url = baseUrl + lang + "/wp-json/wp/v2/categories?per_page=100"

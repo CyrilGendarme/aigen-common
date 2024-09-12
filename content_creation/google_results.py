@@ -56,26 +56,10 @@ ltd_dict = {
     "ct": "cat",
 }
 
-good_lang_dict = {
-    "sv": "se",
-    "zh": "cn",
-    "ja": "jp",
-    "ko": "kr",
-    "da": "dk",
-    "ct": "cat",
-}
-
 
 def getLtdFromLang(lang):
     if lang in ltd_dict:
         return ltd_dict[lang]
-    else:
-        return lang
-
-
-def getGoodLang(lang):
-    if lang in good_lang_dict:
-        return good_lang_dict[lang]
     else:
         return lang
 
@@ -146,7 +130,6 @@ language_to_user_agent = {
 
 
 def getRandomUserAgent(lang):
-
     firstPart = random.choice(user_agents)
     tokens = firstPart.split(")", 1)
     stringValue = tokens[0] + "; " + language_to_user_agent[lang] + ")" + tokens[1]

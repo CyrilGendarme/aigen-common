@@ -58,62 +58,6 @@ def generateTempWord(h2_list, paragraph_list, topicTitle, aTopic, wordDocPath):
     return doc
 
 
-def copy_directory_recursive(src, dst):
-    # Check if the source directory exists
-    if not os.path.exists(src):
-        custom_log(f"copy_directory_recursive - Source directory '{src}' does not exist.", 4)
-        return
-
-    # Check if the destination directory exists, create it if not
-    if not os.path.exists(dst):
-        os.makedirs(dst)
-
-    # Copy the contents of the source directory to the destination directory
-    for item in os.listdir(src):
-        s = os.path.join(src, item)
-        d = os.path.join(dst, item)
-        if os.path.isdir(s):
-            shutil.copytree(s, d, dirs_exist_ok=True)
-        else:
-            shutil.copy2(s, d)
-
-
-def remove_directory_contents(directory):
-    # Check if the directory exists
-    if not os.path.exists(directory):
-        custom_log(f"remove_directory_contents - directory '{directory}' does not exist.", 4)
-        return
-
-    # Remove all the contents of the directory
-    for item in os.listdir(directory):
-        item_path = os.path.join(directory, item)
-        if os.path.isdir(item_path):
-            shutil.rmtree(item_path)
-        else:
-            os.remove(item_path)
-
-
-def list_first_level_directories(directory):
-    # Check if the directory exists
-    if not os.path.exists(directory):
-        custom_log(f"list_first_level_directories - Directory '{directory}' does not exist.", 4)
-        return []
-
-    # List first-level elements and filter only directories
-    directories = [
-        name
-        for name in os.listdir(directory)
-        if os.path.isdir(os.path.join(directory, name))
-    ]
-
-    return directories
-
-
-def file_exists(folder, filename):
-    file_path = os.path.join(folder, filename)
-    return os.path.exists(file_path)
-
-
 def create_file_if_inexistant(path):
     try:
         with open(

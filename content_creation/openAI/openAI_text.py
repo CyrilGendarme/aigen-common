@@ -27,37 +27,6 @@ nbOfRateLimitError = 1
 #####################################################################
 
 
-def generate_title(aTopic, topic):
-    prompt = replaceBeaconsInString(openAI_config.titlePrompt, topic)
-    condition = ""
-    while condition != "a":
-        title = makeAnApiCall(prompt, False)
-        title = remove_newline_beginCharacters(title)
-        if title.endswith('"') or title.endswith("'"):
-            title = title[:-1]
-
-        if debugging:
-            condition = "a"
-        else:
-            condition = input("Press 'a' if ok : ")
-
-    title = aTopic.add_title(title)
-    return title
-
-
-# Was used in a previous version, where the chapters were generated through API calls
-def generate_chapters(aTopic, title, topic):
-    condition = ""
-    while condition != "a":
-        nb = random.randint(openAI_config.minChapterNum, openAI_config.maxChapterNum)
-        prompt = replaceBeaconsInString(openAI_config.chapterPrompt, title, nb)
-        chapters = makeAnApiCall(prompt, True)
-        if debugging:
-            condition = "a"
-        else:
-            condition = input("Press 'a' if ok : ")
-    return chapters
-
 
 # Used for specific calls, whose prompts are dynamically built somewhere else in the code
 def makeAnApiCall(
@@ -322,11 +291,9 @@ def makeAnApiCall_Traduction_simple(
 
     mains_vars.hasCreatedContent = True
 
-    keepTechnicalEnglsihTerms = False
+    keepTechnicalEnglishTerms = False
     if openAI_config.blogName == "CGEN Web Development":
-        keepTechnicalEnglsihTerms = True
-        specialPromptRequest = "except technic or IT-specific terms in (Don't translate those, keep those in English)\n"
-        specialPromptRequest2 = "\n(Max priority requirement : Use technic or IT-specific terms in English. Don't translate those)\n"
+        keepTechnicalEnglishTerms = True
 
     if hasToUseModel2:
         model_engine_toUse = openAI_config.model_engine_text_2
@@ -353,12 +320,12 @@ def makeAnApiCall_Traduction_simple(
 
     if isForShopifyBulkTrad:
         promptSys = "You're the best translator machine in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer. \nDon't include untranslated content in the answer.\nDon't add any extra commentary\nKeep the original untranslated website name (La Porte Du Bonheur).\nIf you're given html content, keep the same html format as the original content, but remove any <strong> or <a> tags.\n Only translate the inner text content while keeping the same html/paragraphs structure.\n "
-    elif keepTechnicalEnglsihTerms:
+    elif keepTechnicalEnglishTerms:
         promptSys = "You're the best translator machine in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you, your task or my prompt.\nDon't add any extra commentary\nCritical requirement : Keep technic or IT-specific terms in English, don't translate those.\n Iterate until those requirements are met."
     else:
         promptSys = "You're the best translator machine in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer.\nDon't include untranslated content in the answer\nDon't add any extra commentary\nKeep the original untranslated website name.\nTake on an informative, positive and energetic tone.\nUse a simple level of language, avoiding too long sentences andnot often used words.\nThe translation have to sounds natural for a native speaker and be written with a natural grammar.\nKeep the same paragraph structure as the original content."
 
-    if mains_vars.bookDoc == None and keepTechnicalEnglsihTerms:
+    if mains_vars.bookDoc == None and keepTechnicalEnglishTerms:
         promptUser = (
             "(Critical requirement : Keep technic or IT-specific terms in English, don't translate those.\n)"
             + "Translate the following text from English to "

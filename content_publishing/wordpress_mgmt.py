@@ -28,7 +28,6 @@ slugWpApiEndpoint = "/wp-json/wp/v2"
 imageHolderUrl = imageHolderUrl_base + slugWpApiEndpoint
 baseUrl = ""
 
-wp_connection = ""
 credentials = ""
 token = ""
 headers = ""
@@ -38,11 +37,9 @@ vignetteHasBeenDone = False
 
 
 def initWpMgmt():
-    global wp_connection
     global credentials
     global token
     global headers
-    wp_connection = user + ":" + password
     credentials = user + ":" + password
     token = base64.b64encode(credentials.encode())
     headers = {"Authorization": "Basic " + token.decode("utf-8")}
@@ -158,14 +155,17 @@ def cgenWp_publishImageAndGetId(imageCaption, imageURL, isLocalFile=False):
 
 
 class articleMgmt(articleMgmt):
-    # Used to put products images/links in place of chapter images
-    imgProdRatio = 4  # one prod every 4 images
-    chapNb = 8
-    prodNb = 3
-    prods = []
-    offsetFirstProd = int(imgProdRatio / 4)
-    listOfProdPos = []
-    cntImg = 0
+    def __init__(self):
+        super().__init__()
+
+        # Used to put products images/links in place of chapter images
+        imgProdRatio = 4  # one prod every 4 images
+        
+        self.chapNb = 8
+        self.prods = []
+        self.offsetFirstProd = int(imgProdRatio / 4)
+        self.listOfProdPos = []
+        self.cntImg = 0
 
     def initProdImgsList(self):
         self.listOfProdPos = []
@@ -259,7 +259,6 @@ class articleMgmt(articleMgmt):
         )
 
     def getFeaturedProdSectionMainHtml(self, prodId):
-        global wp_connection
         global headers
 
         if prodId.isdigit():

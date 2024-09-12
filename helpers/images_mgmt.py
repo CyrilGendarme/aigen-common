@@ -4,25 +4,26 @@ import requests
 from helpers.strings_magnifier import *
 
 
-def jpeg_to_webp(jpeg_url):
-    response = requests.get(jpeg_url)
-    if response.status_code == 200:
-        with Image.open(BytesIO(response.content)) as img:
-            # Convert the image to WebP format and save it in memory
-            output_img = BytesIO()
-            img.save(output_img, "WebP", lossless=False)
-            return output_img.getvalue()
+def jpeg_to_webp(jpeg_url, is_local=False):
+    if is_local:
+        with open(jpeg_url, "rb") as image_file:
+            with Image.open(image_file) as img:
+                # Convert the image to WebP format and save it in memory
+                output_img = BytesIO()
+                img.save(output_img, "WebP", lossless=False)
+                return output_img.getvalue()
+
     else:
-        raise ValueError("Failed to download the JPEG image.")
-
-
-def jpeg_to_webp_local(jpeg_data):
-    with Image.open(jpeg_data) as img:
-        # Convert the image to WebP format and save it in memory
-        output_img = BytesIO()
-        img.save(output_img, "WebP", lossless=False)
-        return output_img.getvalue()
-
+        response = requests.get(jpeg_url)
+        if response.status_code == 200:
+            with Image.open(BytesIO(response.content)) as img:
+                # Convert the image to WebP format and save it in memory
+                output_img = BytesIO()
+                img.save(output_img, "WebP", lossless=False)
+                return output_img.getvalue()
+        else:
+            raise ValueError("Failed to download the JPEG image.")
+        
 
 def createAltTxtFromImageName(imageName):
     altTxt = getMainSlugFromURL(imageName)

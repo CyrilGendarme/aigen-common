@@ -9,12 +9,10 @@ from mains.mains_vars import appContentDir, pathToBookDir
 
 ########## Config vars ##########
 
-noTopicHaveStaticChapters = False
 isScheduled = True
 
 
 mainPath = ""
-imagesCollectionPath = ""
 themeTxtFile = ""
 productsListTxtFile = ""
 productsDoc = ""
@@ -24,16 +22,13 @@ productsListTxtFile = "C:\\Users\\cyril\\Desktop\\produits\\AIGEN list.txt"
 productsDoc = "C:\\Users\\cyril\\Desktop\\produits\\AIGEN products.docx"
 
 site = ""
-livresPath = pathToBookDir
 
 
 def setPaths(website):
     global mainPath
-    global imagesCollectionPath
     global themeTxtFile
     global site
 
     site = website
     mainPath = os.path.join(appContentDir, website)
-    imagesCollectionPath = os.path.join(mainPath, "imagesCollection")
     themeTxtFile = os.path.join(mainPath, "thème.txt")

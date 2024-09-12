@@ -21,46 +21,17 @@ from helpers.langs_dictionnaries import *
 from helpers.strings_magnifier import *
 
 
-# Load a list of product ids from a local file
-def getListOfProdIds(directoryCnt):
-    pathBase = os.path.join(actual_config.mainPath, str(directoryCnt))
-    path = os.path.join(pathBase, "product.txt")
-    idList = readlLines_inTxtFile(path)
-
-    if len(idList) == 0:
-        return None
-
-    return idList
-
-
-# Used for outbound links section generation
-def getPageTitleFromUrl(url):
-    try:
-        if url.endswith("\n"):
-            url = url[:-1]
-        response = requests.get(url)
-        soup = BeautifulSoup(response.text, "html.parser")
-        title = soup.find("title").text
-        return title
-    except Exception:
-        return "ERROR GET TITLE"
-
-
 class articleMgmt:
-    def debug_getContent(self):
-        return self.body_html
-
-    title = ""
-    body_html = ""
-    contentForBestTagsFinding = ""  # used to find best tags, set for shopify only
-    chaptersList = []
-    imageAddedCnt = 0
-    vignetteUrl = ""
-    directoryCnt = 0
-    lastBaliseNum = 0
-    bookDocument = None
-    bookChapterList = []
-    hasProducts = True
+    def __init__(self):
+        self.title = ""
+        self.chaptersList = []
+        self.imageAddedCnt = 0
+        self.vignetteUrl = ""
+        self.directoryCnt = 0
+        self.lastBaliseNum = 0
+        self.bookDocument = None
+        self.bookChapterList = []
+        self.hasProducts = True
 
     def setDirectoryCnt(self, directoryCnt):
         self.directoryCnt = directoryCnt
@@ -82,9 +53,6 @@ class articleMgmt:
 
     def setLang(self, lang):
         self.lang = changeSomeExtension_2(lang)
-
-    def getLang(self):
-        return self.lang
 
     def createUrlSlug(self, _topic):
         _topic.replace(" ", "-")
@@ -124,6 +92,20 @@ class articleMgmt:
         )
         txt = openAI_text.makeAnApiCall(prompt, True, True)
         return txt
+    
+
+    # Used for outbound links section generation
+    def getPageTitleFromUrl(url):
+        try:
+            if url.endswith("\n"):
+                url = url[:-1]
+            response = requests.get(url)
+            soup = BeautifulSoup(response.text, "html.parser")
+            title = soup.find("title").text
+            return title
+        except Exception:
+            return "ERROR GET TITLE"
+            
 
     def createOutboundLinksSection(self):
         pathBase = os.path.join(actual_config.mainPath, str(self.directoryCnt))
@@ -146,7 +128,7 @@ class articleMgmt:
                 pageUrl = wordpress_mgmt.baseUrl + "/" / self.lang + pageUrl
 
             pageUrl = urllib.parse.unquote(pageUrl).strip()
-            pageTitle = getPageTitleFromUrl(pageUrl)
+            pageTitle = self.getPageTitleFromUrl(pageUrl)
             pageTitle = removeLastCharCR(pageTitle)
 
             linkTitle = removeLastCharCR(
@@ -240,5 +222,13 @@ class articleMgmt:
         pass
 
     def createFeaturedProductsSection(self):
-        return getListOfProdIds(self.directoryCnt)
+        # Load a list of product ids from a local file
+        pathBase = os.path.join(actual_config.mainPath, str(self.directoryCnt))
+        path = os.path.join(pathBase, "product.txt")
+        idList = readlLines_inTxtFile(path)
+
+        if len(idList) == 0:
+            return None
+
+        return idList
 

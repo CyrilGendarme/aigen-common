@@ -13,18 +13,16 @@ import requests
 import shopify
 from unidecode import unidecode
 
-import content_creation.openAI.openAI_text
 import mains.mains_vars as mains_vars
 from content_creation.linkedList_textParts import *
 from content_creation.topic import *
-
-# import content_publishing.publish_common as publish_common
 from content_publishing.publish_common import *
 from helpers.files_mgmt import *
 from helpers.images_mgmt import *
 from helpers.langs_dictionnaries import *
 from helpers.strings_magnifier import *
 from mains.mains_vars import appContentDir
+
 
 # Configure with values read from locally-stored file
 API_KEY = ""
@@ -123,12 +121,7 @@ def addImageAsAsset_and_getPublicURL(imageName, imageURL, isLocalFile=False):
     imageName = remove_newline_beginCharacters(imageName)
     imageName = replaceAllShittyCharacters(imageName)
 
-    if isLocalFile:
-        with open(imageURL, "rb") as image_file:
-            webp_data = jpeg_to_webp_local(image_file)
-
-    else:
-        webp_data = jpeg_to_webp(imageURL)
+    webp_data = jpeg_to_webp(imageURL, isLocalFile)
 
     imageName = imageName.replace("  ", "")
     imageName = imageName.replace(":", "_")
@@ -257,6 +250,10 @@ def getCollectionSlugFromName(content):
 
 
 class articleMgmt(articleMgmt):
+    def __init__(self):
+        super().__init__()
+        self.contentForBestTagsFinding = ""  # used to find best tags, set for shopify only
+        
     def addContentToHTML(self, content, case):
 
         if content == "" or content == None or content == " " or content == "\n":

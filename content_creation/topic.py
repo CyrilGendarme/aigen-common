@@ -113,9 +113,7 @@ def thread_traductionThenAddToGoodLinkedList(
     if case == "1":
         create_outboundLinks(cnt, lang, text)
 
-    # text = removeUndeziredHtmlFormatting(text)
-
-    new_node = Node(nodeCnt, text, linked_list, case)
+    new_node = Node(nodeCnt, text, case)
     linked_list.addNode(new_node)
 
 
@@ -126,9 +124,6 @@ class aTopic:
         self.imagePosList = []
         self.nbOfImageThreadRunning = 0
         self.imageCnt = 0
-        self.linked_list = None
-        self.nodeCnt = None
-        self.imagePath = None
         self.intro = ""
         self.linked_list_ListLangs = []
         self.categoryId = categoryId
@@ -136,14 +131,6 @@ class aTopic:
 
         for lang in wordpress_mgmt.langs:
             self.linked_list_ListLangs.append(LinkedList(cnt, lang, _topic))
-
-        self.allTranslationsAlreadyDone = True
-        for linked_list in self.linked_list_ListLangs:
-            if not linked_list.getTranslationsAlreadyDone():
-                self.allTranslationsAlreadyDone = False
-
-        # self.nodeCnt=3   -  1=title, 2=intro, 3=table des matières
-        self.imagePath = os.path.join(mainPath, str(cnt), "images")
 
     def setIntro(self, intro):  # used to store topic for bestTags finding
         self.intro = intro

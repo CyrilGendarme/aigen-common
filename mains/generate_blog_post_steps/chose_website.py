@@ -10,9 +10,6 @@ import sites_config.LIVRE_TRAD as LIVRE_TRAD
 import sites_config.LPDB as LPDB
 import sites_config.MINIMAL as MINIMAL
 import sites_config.SENSEI_EDITIONS as SENSEI_EDITIONS
-import sites_config.VIN as VIN
-from mains.mains_vars import appContentDir
-
 
 
 def doTasks(website):

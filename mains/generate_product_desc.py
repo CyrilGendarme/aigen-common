@@ -12,7 +12,6 @@ from helpers.files_mgmt import *
 from content_creation.linkedList_textParts import *
 from content_publishing.shopify_mgmt import *
 from docx import Document
-import tkinter as tk
 
 from content_creation.openAI.openAI_text import *
 from helpers.strings_magnifier import *
