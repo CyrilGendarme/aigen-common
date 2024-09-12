@@ -1,6 +1,14 @@
 
 - upgrade openai version + refactor to match stuff
 
+ne pas traduire intro si pas nécessaire (step main content already created)
+clean the code - typer funcs
+clean the code - vars and funcs naming (cases n shit)
+addContentToBookDocument_case_p : wtf is that func name // mission
+chose_website : loader par fichier de config
+make an api call (text) : simplify
+cleaner système lang_dictionnaires
+
 - system de lecture de config from files in a dir only (nothing static in code)  ->  permettre généralisation a d'autres install
 
 - system pour saved publications not achieved when publicaiton step, and redo untill ok
