@@ -274,3 +274,39 @@ def do_tasks(lang, result_path):
     add_page_break_before_h1(result_path)
     addFirstPages_spacing(result_path)
     addImages(result_path)
+
+
+
+if __name__ == "__main__":
+    basePath = ""
+    imagePath = ""
+    lang = "se"
+
+    contentDocx = ""
+
+    f = []
+    for (dirpath, dirnames, filenames) in os.walk(basePath):
+        f.extend(filenames)
+        break
+
+    for filename in filenames:
+        if not "1.docx" in filename:
+            contentDocx = basePath + filename
+            break
+
+    original_content = basePath + "original//1.docx"
+    savestate = contentDocx.replace(".docx", "") + "_savestate.docx"
+
+    titles = get_docx_title(original_content)
+    title_1 = makeAnApiCall_Traduction_simple(titles[0], lang)
+    title_2 = makeAnApiCall_Traduction_simple(titles[1], lang)
+
+    result_path = basePath + title_1 + ".docx"
+
+    save_in_case_shit_happens(contentDocx, savestate)
+    add_firstPages(contentDocx, title_1, title_2, tousDroitsReserves_dict[lang])
+    merge_content_with_style(contentDocx, original_content, result_path)
+    remove_empty_lines(result_path)
+    add_page_break_before_h1(result_path)
+    addFirstPages_spacing(result_path)
+    addImages(result_path)
