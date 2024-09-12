@@ -1,3 +1,6 @@
+# ui.py
+# Legacy code of previous state of the soft
+
 import os
 import sys
 
