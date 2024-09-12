@@ -20,7 +20,6 @@ websites = [
     "INVITE",
     "LPDB",
     "BELGAE",
-    "INVESTSENSEI",
     "CGEN",
     "MINIMAL",
     "SENSEI_EDITIONS",
@@ -37,18 +36,18 @@ try:
 
         mains_vars.resetmains_vars()
         actual_config.setPaths(website)
+        chose_website.doTasks(website)
+        directories.doTasks()
 
-        if (
-            len(readlLines_inTxtFile(actual_config.themeTxtFile)) > 0
-        ):  # test done to stop here if not post topics in theme.txt
+        # test done to stop here if no post topics to create content for
+        if len(mains_vars.topics) > 0:
             custom_log("WILL DO FOR WEBSITE : " + website, 3)
-            chose_website.doTasks(website)
-            directories.doTasks()
-            create_content.doTasks()
-            publish_post.doTasks()
 
-        else:
-            custom_log("NOTHING FOR WEBSITE : " + website, 3)
+            # sleeps of the create_content can be bypassed if no content to create
+            if not mains_vars.all_topics_already_finished:
+                create_content.doTasks()
+
+            publish_post.doTasks()
 
 finally:
     os.remove(lock_file)

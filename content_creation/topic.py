@@ -140,6 +140,18 @@ class aTopic:
 
     def getCategoryId(self):
         return self.categoryId
+        
+    def are_all_linked_lists_translationsAlreadyDone(self):
+        # Exposed state is a composition
+        for linked_list in self.linked_list_ListLangs:
+            if not linked_list.getTranslationsAlreadyDone():
+                return False
+        return True
+
+    def add_title(self, title):
+        title = removeBraces(title)
+        self.launchTextNode(title, "1", 0)
+        return title
 
     def launchTextNode(self, text, case, nodeCnt):
 
@@ -191,11 +203,6 @@ class aTopic:
                     thread.start()
 
             cntLinkedList += 1
-
-    def add_title(self, title):
-        title = removeBraces(title)
-        self.launchTextNode(title, "1", 0)
-        return title
 
     def getImageDataAndRemove_atPos(self, pos):
         # Wait for all images to be generated

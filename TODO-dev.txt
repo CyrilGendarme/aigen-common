@@ -1,7 +1,6 @@
 
 - upgrade openai version + refactor to match stuff
 
-ne pas traduire intro si pas nécessaire (step main content already created)
 clean the code - typer funcs
 clean the code - vars and funcs naming (cases n shit)
 addContentToBookDocument_case_p : wtf is that func name // mission

@@ -41,7 +41,7 @@ def doTasks():
                 listOfCategoryIds.append(int(tokens[2]))
             else:
                 listOfCategoryIds.append(0)  # for monolingue webstie = LPDB
-                
+
         else:
             mains_vars.title_list.append(_topic)
         cnt += 1
@@ -121,7 +121,7 @@ def doTasks():
                     "6_outboundLinks",
                 )
             )
-            
+
         try_create_dir(os.path.join(actual_config.mainPath, str(cnt), "mainImage"))
 
         try_create_dir(os.path.join(actual_config.mainPath, str(cnt), "contentImages"))
@@ -149,6 +149,10 @@ def doTasks():
 
         # generate topic (custom class)
         topic = aTopic(cnt, _topic, listOfCategoryIds[cnt - 1])
+
+        # all_topics_already_finished is a composition of a composition (topics) of linked lists translated states
+        if (not topic.are_all_linked_lists_translationsAlreadyDone()):
+            mains_vars.all_topics_already_finished = False
 
         mains_vars.topic_list.append(topic)
 

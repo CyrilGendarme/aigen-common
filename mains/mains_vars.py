@@ -33,6 +33,7 @@ bookDoc = None
 
 hasCreatedContent = False
 
+all_topics_already_finished = True
 
 def resetmains_vars():
     global chaptersList_list
@@ -54,6 +55,8 @@ def resetmains_vars():
 
     global promptLang
 
+    global all_topics_already_finished
+
     chaptersList_list = []
     topic_list = []
     title_list = []
@@ -72,3 +75,5 @@ def resetmains_vars():
     featuredProductSlug = ""
 
     promptLang = "en"
+
+    all_topics_already_finished = True

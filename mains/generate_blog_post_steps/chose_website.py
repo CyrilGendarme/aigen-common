@@ -177,7 +177,7 @@ def doTasks(website):
         wordpress_mgmt.langs = LIVRE_TRAD.langs
         mains_vars.promptLang = LIVRE_TRAD.promptLang
 
-    if website not in ["LPDB", "LIVRE TRAD"]:
+    if website not in ["LPDB", "LIVRE TRAD", "INVITE"]:
         with open(pathToConfigFile, "r") as file:
             config_data = file.readlines()
         for line in config_data:
