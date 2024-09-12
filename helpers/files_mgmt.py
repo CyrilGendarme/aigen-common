@@ -20,7 +20,8 @@ def readlLines_inTxtFile(path):
     lines = []
     with open(path, "r", encoding="utf-8") as file:
         for line in file:
-            if line != "" and line != " " and line != "\n":
+            line = line.strip()
+            if len(line) > 3: # By pass empty liness
                 lines.append(line)
     return lines
 
@@ -143,10 +144,8 @@ def is_step_achieved(directory, *integers):
         for filename in os.listdir(directory):
             # Check if the file name matches the pattern
             if pattern.match(filename):
-                # custom_log(f"step nb{integer} not achieved")
                 return False
 
-    # custom_log(f"step nb{integer} achieved")
     return True
 
 
