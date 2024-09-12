@@ -102,13 +102,6 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
                     h2_list, new_paragraph_list, topicTitle, aTopic, wordDocPath
                 )
 
-                # If not scheduled, allow for real time correction before continuing (making thje generation a little less costly)
-                if not actual_config.isScheduled:
-                    input(
-                        "generate_allPostContent is ready for  :  "
-                        + topicTitle
-                        + "\nPress any key to continue"
-                    )
                 # Code made to concatenate text paragraphs related to a subtitle as a common bloc
                 doc = Document(wordDocPath)
                 concatenate_paragraph = ""
@@ -241,48 +234,46 @@ def doTasks():
             mains_vars.title_list[cnt - 1] = title = topic.add_title(title)
             return title
 
-
         # generate chapters list + continue if no chapters
         chaptersList = []
         mains_vars.chaptersStaticFile = os.path.join(
             actual_config.mainPath, str(cnt), "chapters.txt"
         )
 
-        if mains_vars.hasStaticChapters == True or actual_config.isScheduled == True:
-            if mains_vars.hasToUseTemplate == False:
-                chaptersList = readlLines_inTxtFile(mains_vars.chaptersStaticFile)
-                if len(chaptersList) == 0:
-                    # Gotta generate chapters
-                    prompt = (
-                        "Find 20 chapters ideas for a blog post titled: "
-                        + _topic
-                        + ". Each subtitle must cover a specific topic that is semantically different from the others. The subtitles must be short (max 40 characters each). Don't give explanation, just a list of raw subtitles."
-                    )
-                    putContent_inTxtFile(
-                        mains_vars.chaptersStaticFile,
-                        makeAnApiCall(prompt, True, isForLinkTitle=False),
-                    )
-
-                chaptersList.append(
-                    "\n" + QA_dict[changeSomeExtension(mains_vars.promptLang)]
+        if mains_vars.hasToUseTemplate == False:
+            chaptersList = readlLines_inTxtFile(mains_vars.chaptersStaticFile)
+            if len(chaptersList) == 0:
+                # Gotta generate chapters
+                prompt = (
+                    "Find 20 chapters ideas for a blog post titled: "
+                    + _topic
+                    + ". Each subtitle must cover a specific topic that is semantically different from the others. The subtitles must be short (max 40 characters each). Don't give explanation, just a list of raw subtitles."
                 )
-                chaptersList.append(
-                    "\n" + Conclusion_dict[changeSomeExtension(mains_vars.promptLang)]
+                putContent_inTxtFile(
+                    mains_vars.chaptersStaticFile,
+                    makeAnApiCall(prompt, True, isForLinkTitle=False),
                 )
 
-            else:
-                chaptersList = readlLines_inTemplateFile_thenReplaceBeacon(_topic)
-                if len(chaptersList) == 0:
-                    # Gotta generate chapters
-                    prompt = (
-                        "Find 20 chapters ideas for a blog post titled: "
-                        + _topic
-                        + ". Each subtitle must cover a specific topic that is semantically different from the others. The subtitles must be short (max 40 characters each)."
-                    )
-                    putContent_inTxtFile(
-                        mains_vars.chaptersStaticFile,
-                        makeAnApiCall(prompt, True, isForLinkTitle=False),
-                    )
+            chaptersList.append(
+                "\n" + QA_dict[changeSomeExtension(mains_vars.promptLang)]
+            )
+            chaptersList.append(
+                "\n" + Conclusion_dict[changeSomeExtension(mains_vars.promptLang)]
+            )
+
+        else:
+            chaptersList = readlLines_inTemplateFile_thenReplaceBeacon(_topic)
+            if len(chaptersList) == 0:
+                # Gotta generate chapters
+                prompt = (
+                    "Find 20 chapters ideas for a blog post titled: "
+                    + _topic
+                    + ". Each subtitle must cover a specific topic that is semantically different from the others. The subtitles must be short (max 40 characters each)."
+                )
+                putContent_inTxtFile(
+                    mains_vars.chaptersStaticFile,
+                    makeAnApiCall(prompt, True, isForLinkTitle=False),
+                )
 
         mains_vars.chaptersList_list.append(chaptersList)
 

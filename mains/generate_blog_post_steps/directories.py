@@ -57,71 +57,71 @@ def doTasks():
         except:
             pass
 
-        if actual_config.isScheduled:
-            scheduled_steps_folder_exists = False
-            try:
-                path2 = os.path.join(
-                    actual_config.mainPath, str(cnt), "scheduled_steps"
-                )
-                os.mkdir(path2)
-            except:
-                scheduled_steps_folder_exists = True
+        scheduled_steps_folder_exists = False
+        try:
+            path2 = os.path.join(
+                actual_config.mainPath, str(cnt), "scheduled_steps"
+            )
+            os.mkdir(path2)
+        except:
+            scheduled_steps_folder_exists = True
 
-            if not scheduled_steps_folder_exists:
+        if not scheduled_steps_folder_exists:
 
-                create_file_if_inexistant(
-                    os.path.join(
-                        actual_config.mainPath,
-                        str(cnt),
-                        "scheduled_steps",
-                        "1_chapters",
-                    )
+            create_file_if_inexistant(
+                os.path.join(
+                    actual_config.mainPath,
+                    str(cnt),
+                    "scheduled_steps",
+                    "1_chapters",
                 )
+            )
 
-                create_file_if_inexistant(
-                    os.path.join(
-                        actual_config.mainPath,
-                        str(cnt),
-                        "scheduled_steps",
-                        "2_base_text",
-                    )
+            create_file_if_inexistant(
+                os.path.join(
+                    actual_config.mainPath,
+                    str(cnt),
+                    "scheduled_steps",
+                    "2_base_text",
                 )
+            )
 
-                create_file_if_inexistant(
-                    os.path.join(
-                        actual_config.mainPath,
-                        str(cnt),
-                        "scheduled_steps",
-                        "3_translations",
-                    )
+            create_file_if_inexistant(
+                os.path.join(
+                    actual_config.mainPath,
+                    str(cnt),
+                    "scheduled_steps",
+                    "3_translations",
                 )
+            )
 
-                create_file_if_inexistant(
-                    os.path.join(
-                        actual_config.mainPath,
-                        str(cnt),
-                        "scheduled_steps",
-                        "4_vignette",
-                    )
+            create_file_if_inexistant(
+                os.path.join(
+                    actual_config.mainPath,
+                    str(cnt),
+                    "scheduled_steps",
+                    "4_vignette",
                 )
+            )
 
-                create_file_if_inexistant(
-                    os.path.join(
-                        actual_config.mainPath,
-                        str(cnt),
-                        "scheduled_steps",
-                        "5_images",
-                    )
+            create_file_if_inexistant(
+                os.path.join(
+                    actual_config.mainPath,
+                    str(cnt),
+                    "scheduled_steps",
+                    "5_images",
                 )
+            )
 
-                create_file_if_inexistant(
-                    os.path.join(
-                        actual_config.mainPath,
-                        str(cnt),
-                        "scheduled_steps",
-                        "6_outboundLinks",
-                    )
+            create_file_if_inexistant(
+                os.path.join(
+                    actual_config.mainPath,
+                    str(cnt),
+                    "scheduled_steps",
+                    "6_outboundLinks",
                 )
+            )
+            
         try_create_dir(os.path.join(actual_config.mainPath, str(cnt), "mainImage"))
 
         try_create_dir(os.path.join(actual_config.mainPath, str(cnt), "contentImages"))

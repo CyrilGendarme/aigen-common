@@ -60,7 +60,7 @@ def doTasks():
         myStepsDir = os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps")
 
         # A content creation step is not acheieved, or the 7_publishing step token is present -> continue
-        if actual_config.isScheduled and not are_all_steps_achieved(myStepsDir):
+        if not are_all_steps_achieved(myStepsDir):
             continue
 
         upperLevelTopic = mains_vars.topic_list[cnt - 1]
@@ -116,7 +116,6 @@ def doTasks():
                 and mains_vars.hasCollectionImages == True
                 and actual_config.site == "LPDB"
                 and not (mains_vars.hasToUseTemplate == True and collectionImgsSelected)
-                and not actual_config.isScheduled
             ):
                 mains_vars.listOfSelectedCollections = []
                 ui.createComboBox_numSelect(
@@ -193,15 +192,7 @@ def doTasks():
             cntLang += 1
 
         # We are creating two new step tokens : check if publication has been done correclty before removing content
-        if actual_config.isScheduled:
-            create_file_if_inexistant(
-                os.path.join(
-                    actual_config.mainPath,
-                    str(cnt),
-                    "scheduled_steps",
-                    "7_published__to_remove_if_republishing_needed",
-                )
-            )
+        create_file_ifs
 
     if mains_vars.hasToUseTemplate == True:
         for lang in wordpress_mgmt.langs:

@@ -1,6 +1,7 @@
 import os
 import sys
 
+from content_creation.openAI import openAI_config
 from helpers.debugging import custom_log
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
@@ -42,10 +43,9 @@ def readlLines_inTemplateFile_thenReplaceBeacon(topic="TOPIC", regex="$$$"):
 
 def generateTempWord(h2_list, paragraph_list, topicTitle, aTopic, wordDocPath):
     doc = Document()
-
     doc.add_heading(topicTitle, 1)
-
     doc.add_paragraph(aTopic.intro)
+    doc.add_paragraph(openAI_config.tableOfContent)
 
     for h2 in h2_list:
         doc.add_heading(h2, 2)
