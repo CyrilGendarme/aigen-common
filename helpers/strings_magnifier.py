@@ -1,6 +1,7 @@
 import os
 import sys
 import re
+import random
 
 from bs4 import BeautifulSoup
 from docx import Document
@@ -11,8 +12,127 @@ sys.path.insert(1, baseApp_dir)
 
 from helpers.langs_dictionnaries import *
 
+open_ai_adverbs_and_adjectives = [
+    "timeless",
+    "countless",
+    "profound",
+    "vivid",
+    "globally",
+    "vividly",
+    "transformative",
+    "vibrant",
+]
 
-# used for images generation
+open_ai_expressions_dict = {
+    "in today's fast-paced world": [
+        "in our society",
+        "in the modern age",
+        "today",
+        "nowadays",
+        "",
+        "",
+    ],
+    "In today's fast-paced world": [
+        "In our society",
+        "In the modern age",
+        "Today",
+        "Nowadays",
+        "These days",
+    ],
+    "embark on": [
+        "start",
+        "embark on",
+        "initiate",
+        "undertake",
+    ],
+    "Embark on": [
+        "Start",
+        "Embark on",
+        "Initiate",
+    ],
+    "journey": [
+        "new quest",
+        "path",
+        "journey",
+        "experience",
+    ],
+    "highlights": [
+        "underlines",
+        "showcases",
+        "brings attention to",
+        "spotlights",
+        "features",
+    ],
+    "highlight": [
+        "underline",
+        "showcase",
+        "bring attention to",
+        "spotlight",
+        "feature",
+    ],
+    "insights": ["revelations", "grasps", "perspectives", "knowledge", "wisdom"],
+    "insight": ["understanding", "grasp", "wisdom", "comprehension"],
+    "delves into": ["explores", "investigates", "examines", "analyzes"],
+    "Delves into": ["explores", "Investigates", "Examines", "Analyzes"],
+    "delve into": ["explore", "investigate", "examine", "analyze"],
+    "Delve into": ["Explore", "Investigate", "Examine", "Analyze"],
+    "dives into": ["explores", "investigates", "examines", "analyzes"],
+    "Dives into": ["explores", "Investigates", "Examines", "Analyzes"],
+    "dive into": ["explore", "investigate", "examine", "analyze"],
+    "Dives into": ["Explore", "Investigate", "Examine", "Analyze"],
+    "imagery": ["illustration", "depiction", "representation"],
+    "profound": ["deep", "meaningful", "significant"],
+    "cutting-edge": ["innovative", "modern"],
+    "glimpse into": ["look into", "view into"],
+    "landscape": ["scene", "stage", "landscape"],
+    "stunning": ["amazing", "stunning", "impressive"],
+    "captivating": ["fascinating", "charming", "captivating"],
+    "showcases": ["exposes", "displays", "promotes", "brings to light"],
+    "blends": ["combines", "mixes", "merges"],
+    "eager to": ["excited to", "eager to", "ready to"],
+    "blend of": ["combination of", "mix of", "mix of"],
+}
+
+
+# def capitalize_sentences(text):
+#      # Split the text based on sentence-ending punctuation and newline characters
+#     sentences = re.split(r'(?<=[.!?])\s+|\n+', text)
+    
+#     # Capitalize the first letter of each sentence or line
+#     capitalized_sentences = [sentence.capitalize() for sentence in sentences]
+    
+#     # Join the sentences back together, adding spaces after punctuation and newlines
+#     result = re.sub(r'(?<=[.!?])\s+', ' ', ' '.join(capitalized_sentences))
+#     result = re.sub(r'(?<=\n)', ' ', result)  # Ensure that newlines are preserved correctly
+    
+#     return result
+
+
+# Used during main content generation
+def remove_openai_specific_expressions(text):
+    # Join the words into a regex pattern, making sure to match whole words
+    pattern = (
+        r"\b(?:" + "|".join(map(re.escape, open_ai_adverbs_and_adjectives)) + r")\b"
+    )
+    text = re.sub(pattern, " ", text)
+
+    def replacement(match):
+        word = match.group(0)
+        # Get the list of replacements for the matched word
+        replacements = open_ai_expressions_dict.get(word, [])
+        # Choose a random replacement if the list is not empty
+        return random.choice(replacements) if replacements else word
+    
+    # Create a pattern that matches any of the keys in the replacement_dict
+    pattern = r'\b(?:' + '|'.join(re.escape(key) for key in open_ai_expressions_dict.keys()) + r')\b'
+
+    # Use re.sub with the replacement function to replace occurrences in the text
+    # Then remove double spaces (result of words removal)
+    return re.sub(pattern, replacement, text).replace("  ", "")
+    # return capitalize_sentences(re.sub(pattern, replacement, text)):
+
+
+# Used for images generation
 def replaceAllShittyCharacters(imageName):
     imageName = imageName.replace("?", "")
     imageName = imageName.replace(",", "")
@@ -279,7 +399,7 @@ def makeAllTitleH2(text):
 
 
 def removeHtmlFormatting(text, inline_only=False):
-    if (inline_only):
+    if inline_only:
         text = text.replace("<em>", "")
         text = text.replace("</em>", "")
         text = text.replace("<br>", "")
@@ -412,21 +532,21 @@ def manage_l_d_latin_languages(word, is_first_word=False):
 def capitalize_after_special_characters(word):
     result = []
     capitalize_next = False
-    
+
     for char in word:
         if capitalize_next:
             result.append(char.upper())
             capitalize_next = False
         else:
             result.append(char)
-        
-        if char in ['-', '¿']:
-            capitalize_next = True
-    
-    return ''.join(result)
 
-        
-def custom_capitalize_text(text, slug, is_qa = False, is_conclusion = False):
+        if char in ["-", "¿"]:
+            capitalize_next = True
+
+    return "".join(result)
+
+
+def custom_capitalize_text(text, slug, is_qa=False, is_conclusion=False):
     if slug == "ca":
         slug = "ct"
 
@@ -440,12 +560,12 @@ def custom_capitalize_text(text, slug, is_qa = False, is_conclusion = False):
         return Conclusion_dict[slug]
     # Otherwise, apply custom capitalization
     else:
-    
+
         words_not_to_capitalize = dict_wordsNotToCapitalize[slug]
 
         # Case of the lang not ot be modified (asians, German)
         if len(words_not_to_capitalize) == 0:
-           return text
+            return text
 
         words = text.split()
         modified_words = []
@@ -455,12 +575,12 @@ def custom_capitalize_text(text, slug, is_qa = False, is_conclusion = False):
                 word = word.capitalize()
                 word = manage_l_d_latin_languages(word, True)
                 word = capitalize_after_special_characters(word)
-                
+
             elif word.lower() not in words_not_to_capitalize:
                 word = word.capitalize()
                 word = manage_l_d_latin_languages(word)
                 word = capitalize_after_special_characters(word)
-                
+
             else:
                 word = word.lower()
 
@@ -495,10 +615,14 @@ def custom_capitalize_docx(docx_path):
     cnt = 0
     for paragraph in doc.paragraphs:
         if paragraph.style.name in ["Heading 1", "Heading 2"]:
-            if cnt == h2_count-1:
-                paragraph.text = custom_capitalize_text(paragraph.text, slug, True, False)
+            if cnt == h2_count - 1:
+                paragraph.text = custom_capitalize_text(
+                    paragraph.text, slug, True, False
+                )
             elif cnt == h2_count:
-                paragraph.text = custom_capitalize_text(paragraph.text, slug, False, True)
+                paragraph.text = custom_capitalize_text(
+                    paragraph.text, slug, False, True
+                )
             else:
                 paragraph.text = custom_capitalize_text(paragraph.text, slug)
             cnt += 1
@@ -513,7 +637,7 @@ if __name__ == "__main__":
     for root, dirs, files in os.walk(dir_path):
         for file in files:
             if file.endswith(".docx"):
-                
+
                 file_path = os.path.join(root, file)
                 print(f"done for : {file_path}")
                 custom_capitalize_docx(file_path)

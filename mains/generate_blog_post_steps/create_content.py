@@ -100,9 +100,12 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
                     paragraph = makeAnApiCall_forContentOptimization(
                         paragraph, True if i == len(paragraph_list) - 2 else False
                     )
+                    paragraph = remove_openai_specific_expressions(paragraph)
                     paragraph = makeSureThatLastCharIsPunc(paragraph)
                     paragraph = removeHtmlFormatting(paragraph)
                     paragraph = removeFirstCharBlanc_and_ListFormatting(paragraph)
+
+
                     new_paragraph_list.append(paragraph.split("\n"))
 
                 doc = generateTempWord(
@@ -166,6 +169,7 @@ def thread_intro(aTopic, _topic, topicTitle):
             openAI_config.introSize,
         )
         intro = makeAnApiCall(prompt, True, False, 120)
+        intro = remove_openai_specific_expressions(intro)
         intro = remove_newline_beginCharacters(intro)
         intro = makeSureThatLastCharIsPunc(intro)
 
