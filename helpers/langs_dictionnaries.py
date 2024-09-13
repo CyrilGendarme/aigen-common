@@ -595,6 +595,7 @@ dict_wordsNotToCapitalize = {
     "fr": list(
         set(
             [
+                "en",
                 "pour",
                 "que",
                 "par",
@@ -1143,6 +1144,9 @@ dict_wordsNotToCapitalize = {
     "pl": list(
         set(
             [
+                "przez",
+                "dla",
+                "jest",
                 "o",
                 "a",
                 "the",
@@ -1255,6 +1259,9 @@ dict_wordsNotToCapitalize = {
     "ct": list(
         set(
             [
+                "del",
+                "les",
+                "és",
                 "a",
                 "el",
                 "els",
@@ -1453,6 +1460,10 @@ dict_wordsNotToCapitalize = {
     "sv": list(
         set(
             [
+                "är",
+                "till",
+                "i",
+                "av",
                 "om",
                 "och",
                 "de",
