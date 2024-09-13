@@ -31,6 +31,7 @@ def doTasks(website):
         mains_vars.hasImages = LPDB.hasImages
         mains_vars.promptLang = LPDB.promptLang
         mains_vars.hasToTalkAboutBrand = LPDB.hasToTalkAboutBrand
+        mains_vars.use_v2_slugs = LPDB.use_v2_slugs
 
     elif website == "BELGAE":
         pathToConfigFile = os.path.join(mains_vars.appContentDir, "BELGAE", "_config.txt")
@@ -56,6 +57,7 @@ def doTasks(website):
         mains_vars.featuredProductHasOverlay = BELGAE.featuredProductHasOverlay
 
         mains_vars.promptLang = BELGAE.promptLang
+        mains_vars.use_v2_slugs = BELGAE.use_v2_slugs
 
     elif website == "CGEN":
         pathToConfigFile = os.path.join(mains_vars.appContentDir, "CGEN", "_config.txt")
@@ -81,6 +83,7 @@ def doTasks(website):
         mains_vars.featuredProductHasOverlay = CGEN.featuredProductHasOverlay
 
         mains_vars.promptLang = CGEN.promptLang
+        mains_vars.use_v2_slugs = CGEN.use_v2_slugs
 
     elif website == "MINIMAL":
         pathToConfigFile = os.path.join(mains_vars.appContentDir, "MINIMAL", "_config.txt")
@@ -107,6 +110,7 @@ def doTasks(website):
         mains_vars.featuredProductSlug = MINIMAL.featuredProductSlug
 
         mains_vars.promptLang = MINIMAL.promptLang
+        mains_vars.use_v2_slugs = MINIMAL.use_v2_slugs
         
     elif website == "SENSEI_EDITIONS":
         pathToConfigFile = os.path.join(mains_vars.appContentDir, "SENSEI_EDITIONS", "_config.txt")
@@ -132,6 +136,8 @@ def doTasks(website):
         mains_vars.featuredProductHasOverlay = SENSEI_EDITIONS.featuredProductHasOverlay
         
         mains_vars.promptLang = SENSEI_EDITIONS.promptLang
+
+        mains_vars.use_v2_slugs = SENSEI_EDITIONS.use_v2_slugs
 
     elif website == "INVITE":
         openAI_config.imageStyle = INVITE.imageStyle

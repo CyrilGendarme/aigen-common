@@ -29,6 +29,7 @@ featuredProductHasOverlay = False
 featuredProductSlug = ""
 
 promptLang = "en"
+use_v2_slugs = False
 
 bookDoc = None
 
@@ -56,6 +57,7 @@ def resetmains_vars():
     global featuredProductSlug
 
     global promptLang
+    global use_v2_slugs
 
     global all_topics_already_finished
 
@@ -78,5 +80,6 @@ def resetmains_vars():
     featuredProductSlug = ""
 
     promptLang = "en"
+    use_v2_slugs = False
 
     all_topics_already_finished = True

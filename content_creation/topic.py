@@ -55,10 +55,6 @@ def create_outboundLinks(cnt, lang, text):
                 pass
 
 
-def thread_outboundLinks(cnt, lang, text):
-    create_outboundLinks(cnt, lang, text)
-
-
 def thread_traductionThenAddToGoodLinkedList(
     lang, nodeCnt, text, linked_list, case, cnt
 ):
@@ -86,25 +82,17 @@ def thread_traductionThenAddToGoodLinkedList(
     elif case == "1" or case == "2" or case == "3" or case == "4":
         if lang != mains_vars.promptLang:
             text = makeAnApiCall_Traduction_simple(text, lang)
-        text = removeLastCharIfPeriod(text)
-        text = removeFirstCharBlanc_and_ListFormatting(text)
 
-    # chapter text
-    elif case == "p" and not isToc:
+    # chapter text or intro (p-i to p case)
+    elif case == "p" and not isToc or case == "p-i":
         if lang != mains_vars.promptLang:
             text = makeAnApiCall_Traduction_simple(text, lang)
         text = makeSureThatLastCharIsPunc(text)
-        text = removeHtmlFormatting(text)
-        text = removeFirstCharBlanc_and_ListFormatting(text)
-
-    # intro (specific be sure to keep it short)
-    elif case == "p-i":
-        if lang != mains_vars.promptLang:
-            text = makeAnApiCall_Traduction_simple(text, lang)
-        text = makeSureThatLastCharIsPunc(text)
-        text = removeHtmlFormatting(text)
-        text = removeFirstCharBlanc_and_ListFormatting(text)
         case = "p"
+
+    # Common text formatting
+    text = removeHtmlFormatting(text)
+    text = removeFirstCharBlanc_and_ListFormatting(text)
 
     if mains_vars.bookDoc != None:
         debugCntTradTasks_minus()
@@ -192,7 +180,7 @@ class aTopic:
                 if case == "1":
                     title = docx.Document(wordDocPath).paragraphs[0].text
                     thread = Thread(
-                        target=thread_outboundLinks,
+                        target=create_outboundLinks,
                         args=(
                             self.cnt,
                             lang,

@@ -53,7 +53,10 @@ class articleMgmt:
         self.categorieId = categorieId
 
     def setLang(self, lang):
-        self.lang = changeSomeExtension_2(lang)
+        if mains_vars.use_v2_slugs:
+            self.lang = changeSomeExtension_2(lang)
+        else:
+            self.lang = lang
 
     def createUrlSlug(self, _topic):
         _topic.replace(" ", "-")

@@ -45,6 +45,8 @@ featuredProductSlug = "/wp-content/uploads/sites/2/2023/10/overlay-3.jpg"
 
 promptLang = "en"
 
+use_v2_slugs = False
+
 # imageStyle = "belgian comics, comic-book, style. Ne représente pas de mots sur l'image."
 imageStyle = "Style :  minimal, minimalism, flat, illustration. The result must be an image, an illustration, a painting or a drawing. "
 # txtAuthorStyle = "You are a minimalist designer. You are also highly skilled in SEO writing and content optimization for the web. Take on an informative and energetic tone in your responses. Try to add factual facts and informtions. Do not talk about yourself in the text."

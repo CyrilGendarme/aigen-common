@@ -595,6 +595,7 @@ dict_wordsNotToCapitalize = {
     "fr": list(
         set(
             [
+                "pour",
                 "que",
                 "par",
                 "un",

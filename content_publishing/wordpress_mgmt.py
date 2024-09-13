@@ -86,7 +86,7 @@ def cgen_wp_publishPost(post_title, post_body, categorieId, slugUrl, url):
     wp_request = requests.post(url + "/posts", headers=headers, json=post)
 
     if wp_request.status_code != 201:
-        custom_log(f"Error publishing post - {wp_request.status_code} - {wp_request.text}", 4)
+        custom_log(f"Error publishing post for {url} - {wp_request.status_code}", 4)
         # TODO : if doesn't work, try to publish again after
         # (may need to save that lang in a special file, the load it event if 7_... step token is there)
 

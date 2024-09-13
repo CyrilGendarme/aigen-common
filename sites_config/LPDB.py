@@ -20,3 +20,5 @@ hasToTalkAboutBrand = True
 # hasImages=False
 
 promptLang = "fr"
+
+use_v2_slugs = True

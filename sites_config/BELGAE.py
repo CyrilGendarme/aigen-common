@@ -20,6 +20,8 @@ featuredProductHasOverlay = False
 
 promptLang = "en"
 
+use_v2_slugs = True
+
 # imageStyle = "belgian comics, comic-book, style. Ne représente pas de mots sur l'image."
 imageStyle = (
     "Style : belgian comics art. The result must be a comic, a painting or a drawing."

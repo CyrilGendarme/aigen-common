@@ -32,6 +32,8 @@ featuredProductHasOverlay = False
 
 promptLang = "en"
 
+use_v2_slugs = True
+
 imageStyle = "Style : flat, illustration, colorfull. The result must be an image, an illustration, a painting or a drawing. "
 # txtAuthorStyle = "You are a minimalist designer. You are also highly skilled in SEO writing and content optimization for the web. Take on an informative and energetic tone in your responses. Try to add factual facts and informtions. Do not talk about yourself in the text."
 txtAuthorStyle = "You are highly skilled in SEO writing and content optimization for the web. Take on an informative, positive and energetic tone in your responses. Try to add factual facts and informtions. Do not talk about yourself in the text."

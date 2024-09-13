@@ -17,6 +17,8 @@ featuredProductHasOverlay = False
 
 promptLang = "en"
 
+use_v2_slugs = False
+
 imageStyle = "Style : 3D Blended, 3D isometric."
 txtAuthorStyle = "You are highly skilled in SEO writing and content optimization for the web. Take on an informative, positive and energetic tone in your responses. Try to add factual facts and informtions. Do not talk about yourself in the text."
 
