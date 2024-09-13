@@ -46,6 +46,8 @@ try:
             # sleeps of the create_content can be bypassed if no content to create
             if not mains_vars.all_topics_already_finished:
                 create_content.doTasks()
+            else:
+                create_content.just_generate_chapters_lists()
 
             publish_post.doTasks()
 

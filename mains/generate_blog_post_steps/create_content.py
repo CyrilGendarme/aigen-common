@@ -172,18 +172,8 @@ def thread_intro(aTopic, _topic, topicTitle):
     aTopic.setIntro(intro)
 
 
-def doTasks():
-
-    cnt = 0
-
-    for _topic in mains_vars.topics:
-
-        topic = mains_vars.topic_list[cnt]
-        _topic = remove_newline_beginCharacters(_topic)
-        cnt += 1
-        imageCnt = 1
-
-        # generate chapters list + continue if no chapters
+def generate_chapters_lists(cnt,_topic, ):
+            # generate chapters list + continue if no chapters
         chaptersList = []
         mains_vars.chaptersStaticFile = os.path.join(
             actual_config.mainPath, str(cnt), "chapters.txt"
@@ -212,19 +202,32 @@ def doTasks():
 
         else:
             chaptersList = readlLines_inTemplateFile_thenReplaceBeacon(_topic)
-            if len(chaptersList) == 0:
-                # Gotta generate chapters
-                prompt = (
-                    "Find 20 chapters ideas for a blog post titled: "
-                    + _topic
-                    + ". Each subtitle must cover a specific topic that is semantically different from the others. The subtitles must be short (max 40 characters each)."
-                )
-                putContent_inTxtFile(
-                    mains_vars.chaptersStaticFile,
-                    makeAnApiCall(prompt, True, isForLinkTitle=False),
-                )
 
         mains_vars.chaptersList_list.append(chaptersList)
+
+
+def just_generate_chapters_lists():
+    cnt = 0
+    for _topic in mains_vars.topics:
+        _topic = remove_newline_beginCharacters(_topic)
+        cnt += 1
+        # Generate chapters list (multiple scenarios)
+        generate_chapters_lists(cnt, _topic)
+
+
+def doTasks():
+
+    cnt = 0
+
+    for _topic in mains_vars.topics:
+
+        topic = mains_vars.topic_list[cnt]
+        _topic = remove_newline_beginCharacters(_topic)
+        cnt += 1
+        imageCnt = 1
+
+        # Generate chapters list (multiple scenarios)
+        generate_chapters_lists(cnt, _topic)
 
         if not is_step_achieved(
             os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),

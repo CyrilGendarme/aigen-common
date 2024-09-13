@@ -87,7 +87,6 @@ def doTasks():
         for lang in wordpress_mgmt.langs:
 
             chaptersList_withTranslations = []
-
             topic = upperLevelTopic.linked_list_ListLangs[cntLang]
             chaptersList = mains_vars.chaptersList_list[cnt - 1]
 
