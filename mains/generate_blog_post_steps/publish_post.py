@@ -191,7 +191,16 @@ def doTasks():
             cntLang += 1
 
         # We are creating two new step tokens : check if publication has been done correclty before removing content
-        create_file_ifs
+        if actual_config.isScheduled:
+            create_file_if_inexistant(
+                os.path.join(
+                    actual_config.mainPath,
+                    str(cnt),
+                    "scheduled_steps",
+                    "7_published__to_remove_if_republishing_needed",
+                )
+            )
+
 
     if mains_vars.hasToUseTemplate == True:
         for lang in wordpress_mgmt.langs:
