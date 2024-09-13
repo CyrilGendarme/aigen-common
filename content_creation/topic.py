@@ -140,7 +140,7 @@ class aTopic:
 
     def getCategoryId(self):
         return self.categoryId
-        
+
     def are_all_linked_lists_translationsAlreadyDone(self):
         # Exposed state is a composition
         for linked_list in self.linked_list_ListLangs:
@@ -203,21 +203,6 @@ class aTopic:
                     thread.start()
 
             cntLinkedList += 1
-
-    def getImageDataAndRemove_atPos(self, pos):
-        # Wait for all images to be generated
-        while self.nbOfImageThreadRunning > 0:
-            time.sleep(0.2)
-
-        i = 0
-        path = ""
-        name = ""
-        while i < len(self.imagePosList):
-            if self.imagePosList[i] == pos:
-                name = self.imageNamesList[i]
-                path = self.imagePathsList[i]
-                return [name, path]
-            i += 1
 
     def generateListOfImagesForPublishing(self):
         while self.nbOfImageThreadRunning > 0:

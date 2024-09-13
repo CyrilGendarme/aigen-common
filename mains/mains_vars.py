@@ -16,6 +16,7 @@ title_list = []
 chaptersStaticFile = ""
 contentThreads = []
 topics = []
+listOfSelectedChapters = []  # used for collection images
 
 hasStaticChapters = False
 hasToUseTemplate = False
@@ -42,6 +43,7 @@ def resetmains_vars():
     global chaptersStaticFile
     global contentThreads
     global topics
+    global listOfSelectedChapters
 
     global hasStaticChapters
     global hasToUseTemplate
@@ -63,6 +65,7 @@ def resetmains_vars():
     chaptersStaticFile = ""
     contentThreads = []
     topics = []
+    listOfSelectedChapters = []
 
     hasStaticChapters = False
     hasToUseTemplate = False

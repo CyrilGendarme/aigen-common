@@ -205,15 +205,32 @@ def generate_chapters_lists(cnt,_topic, ):
 
         mains_vars.chaptersList_list.append(chaptersList)
 
+        return chaptersList
 
-def just_generate_chapters_lists():
+
+def generate_images(chaptersList, topic, _topic, cnt):
+    # We launch images and main content text generation
+    imageCnt = 1
+    if mains_vars.hasImages == True:
+        for chapter in chaptersList:
+            thread = Thread(
+                target=thread_image, args=(topic, chapter, _topic, imageCnt, cnt)
+            )
+            imageCnt += 1
+            thread.name = chapter
+            mains_vars.contentThreads.append(thread)
+            thread.start()
+            time.sleep(0.2)
+
+def just_generate_chapters_lists_and_images():
     cnt = 0
     for _topic in mains_vars.topics:
+        topic = mains_vars.topic_list[cnt]
         _topic = remove_newline_beginCharacters(_topic)
         cnt += 1
-        # Generate chapters list (multiple scenarios)
-        generate_chapters_lists(cnt, _topic)
-
+        chaptersList = generate_chapters_lists(cnt, _topic)
+        if mains_vars.hasImages == True:
+            generate_images(chaptersList, topic, _topic, cnt)
 
 def doTasks():
 
@@ -227,7 +244,7 @@ def doTasks():
         imageCnt = 1
 
         # Generate chapters list (multiple scenarios)
-        generate_chapters_lists(cnt, _topic)
+        chaptersList = generate_chapters_lists(cnt, _topic)
 
         if not is_step_achieved(
             os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
@@ -235,7 +252,7 @@ def doTasks():
         ):
             continue
 
-        # generate title
+        # Generate title
         if mains_vars.title_list[cnt - 1] != "":
             title = mains_vars.title_list[cnt - 1]
             # topic.add_title() means launching content generation for the final .docx
@@ -275,17 +292,9 @@ def doTasks():
         thread.start()
         time.sleep(0.1)
 
-        # We launch images and main content text generation
+        # We launch images generation
         if mains_vars.hasImages == True:
-            for chapter in chaptersList:
-                thread = Thread(
-                    target=thread_image, args=(topic, chapter, _topic, imageCnt, cnt)
-                )
-                imageCnt += 1
-                thread.name = chapter
-                mains_vars.contentThreads.append(thread)
-                thread.start()
-                time.sleep(0.2)
+            generate_images(chaptersList, topic, _topic, cnt)
 
     # some time to be sure that all quick jobs needed before launching API call threads are achieved before waiting for them to be finished
     if mains_vars.hasCreatedContent:

@@ -47,7 +47,7 @@ try:
             if not mains_vars.all_topics_already_finished:
                 create_content.doTasks()
             else:
-                create_content.just_generate_chapters_lists()
+                create_content.just_generate_chapters_lists_and_images()
 
             publish_post.doTasks()
 

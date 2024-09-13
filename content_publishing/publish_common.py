@@ -24,6 +24,7 @@ from helpers.strings_magnifier import *
 class articleMgmt:
     def __init__(self):
         self.title = ""
+        self.body_html = ""
         self.chaptersList = []
         self.imageAddedCnt = 0
         self.vignetteUrl = ""
