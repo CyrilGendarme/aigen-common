@@ -5,7 +5,6 @@ from docx.enum.text import WD_BREAK
 from docx.shared import Inches
 
 from content_creation.openAI.openAI_text import *
-
 from mains.mains_vars import appContentDir, pathToBookDir
 
 mainPath = pathToBookDir
@@ -57,9 +56,7 @@ def merge_content_with_style(content_docx, style_docx, output_docx):
     for paragraph in source_doc.paragraphs:
         # Check if the style exists in the source document
         if paragraph.style.name in source_doc.styles:
-            output_doc.add_paragraph(
-                paragraph.text, style=paragraph.style.name
-            )
+            output_doc.add_paragraph(paragraph.text, style=paragraph.style.name)
         else:
             # If the style doesn't exist, use a default style
             output_doc.add_paragraph(paragraph.text)
@@ -187,7 +184,7 @@ def addFirstPages_spacing(docx_path):
     paragraph = doc.paragraphs[3]
     paragraph.insert_paragraph_before("\n", style=None).runs[0].add_break(WD_BREAK.PAGE)
     paragraph.insert_paragraph_before(
-        "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+        "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
     )
 
     paragraph = doc.paragraphs[0]
@@ -251,14 +248,14 @@ def do_tasks(lang, result_path):
     last_backslash_index = result_path.rfind(os.path.sep)
     if last_backslash_index != -1:
         mainPath = result_path[:last_backslash_index]
-    docx_path = os.path.join(mainPath + "trad.docx")
-    savestate = os.path.join(mainPath + "trad_savestate.docx")
+    docx_path = os.path.join(mainPath, "trad.docx")
+    savestate = os.path.join(mainPath, "trad_savestate.docx")
     result_path = mainPath  # temp, before removing the last backslash
 
     last_backslash_index = mainPath.rfind(os.path.sep)
     if last_backslash_index != -1:
         mainPath = mainPath[:last_backslash_index]
-    files = os.listdir(os.path.join(mainPath + "src"))
+    files = os.listdir(os.path.join(mainPath, "src"))
     style_path = os.path.join(mainPath, "src", files[0])
 
     titles = get_docx_title(style_path)
@@ -276,7 +273,6 @@ def do_tasks(lang, result_path):
     addImages(result_path)
 
 
-
 if __name__ == "__main__":
     basePath = ""
     imagePath = ""
@@ -285,7 +281,7 @@ if __name__ == "__main__":
     contentDocx = ""
 
     f = []
-    for (dirpath, dirnames, filenames) in os.walk(basePath):
+    for dirpath, dirnames, filenames in os.walk(basePath):
         f.extend(filenames)
         break
 

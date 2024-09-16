@@ -37,7 +37,7 @@ def custom_log(message, level=0, timeToSleep=0):
     elif level == 3:
         print("$$$$$$$$$$$   " + message)
     # Errors, should not happen
-    elif level == 4:
+    elif level > 3:
         print(
             "$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$"
         )

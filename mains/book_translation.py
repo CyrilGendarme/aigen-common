@@ -1,3 +1,4 @@
+import os
 import sys
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
@@ -12,7 +13,6 @@ from content_creation.openAI.openAI_text import *
 from content_creation.topic import *
 from content_publishing.shopify_mgmt import *
 from helpers.files_mgmt import *
-
 
 hasCollectionImage = False
 chose_website.doTasks("LIVRE TRAD")

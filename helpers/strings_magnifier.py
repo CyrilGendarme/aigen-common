@@ -1,10 +1,12 @@
 import os
-import sys
-import re
 import random
+import re
+import sys
 
 from bs4 import BeautifulSoup
 from docx import Document
+
+from mains import mains_vars
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
@@ -97,14 +99,14 @@ open_ai_expressions_dict = {
 # def capitalize_sentences(text):
 #      # Split the text based on sentence-ending punctuation and newline characters
 #     sentences = re.split(r'(?<=[.!?])\s+|\n+', text)
-    
+
 #     # Capitalize the first letter of each sentence or line
 #     capitalized_sentences = [sentence.capitalize() for sentence in sentences]
-    
+
 #     # Join the sentences back together, adding spaces after punctuation and newlines
 #     result = re.sub(r'(?<=[.!?])\s+', ' ', ' '.join(capitalized_sentences))
 #     result = re.sub(r'(?<=\n)', ' ', result)  # Ensure that newlines are preserved correctly
-    
+
 #     return result
 
 
@@ -122,9 +124,13 @@ def remove_openai_specific_expressions(text):
         replacements = open_ai_expressions_dict.get(word, [])
         # Choose a random replacement if the list is not empty
         return random.choice(replacements) if replacements else word
-    
+
     # Create a pattern that matches any of the keys in the replacement_dict
-    pattern = r'\b(?:' + '|'.join(re.escape(key) for key in open_ai_expressions_dict.keys()) + r')\b'
+    pattern = (
+        r"\b(?:"
+        + "|".join(re.escape(key) for key in open_ai_expressions_dict.keys())
+        + r")\b"
+    )
 
     # Use re.sub with the replacement function to replace occurrences in the text
     # Then remove double spaces (result of words removal)
@@ -554,9 +560,10 @@ def custom_capitalize_text(text, slug, is_qa=False, is_conclusion=False):
         slug = "ua"
 
     # Q-A and Conclusion sections -> use hardcoded translations
-    if is_qa:
+    # Btw, "mains_vars.bookDoc == None" looks shit but is required for now, until project split
+    if is_qa and mains_vars.bookDoc == None:
         return QA_dict[slug]
-    elif is_conclusion:
+    elif is_conclusion and mains_vars.bookDoc == None:
         return Conclusion_dict[slug]
     # Otherwise, apply custom capitalization
     else:

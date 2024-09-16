@@ -5,10 +5,10 @@ from helpers.debugging import custom_log
 
 # appContentDir = "/home/gendarmc/Documents/AiGen/"
 # pathToBookDir = "/home/gendarmc/Documents/livres/EN COURS/AI translated/"
-appContentDir = "/home/rdpuser/Documents/AiGen"
-pathToBookDir = "/home/gendarmc/Documents/livres/EN COURS/AI translated/"
-# appContentDir = "C:/Users/User/Desktop/articles de blog/AiGen"
-# pathToBookDir = "C:/Users/User/Desktop/Livres/EN COURS/AI translated"
+# appContentDir = "/home/rdpuser/Documents/AiGen"
+# pathToBookDir = "/home/gendarmc/Documents/livres/EN COURS/AI translated/"
+appContentDir = "C:/Users/User/Desktop/articles de blog/AiGen"
+pathToBookDir = "C:/Users/User/Desktop/Livres/EN COURS/AI translated"
 
 chaptersList_list = []
 topic_list = []
@@ -37,6 +37,7 @@ hasCreatedContent = False
 
 all_topics_already_finished = True
 
+
 def resetmains_vars():
     global chaptersList_list
     global topic_list
@@ -58,6 +59,8 @@ def resetmains_vars():
 
     global promptLang
     global use_v2_slugs
+
+    global bookDoc
 
     global all_topics_already_finished
 
@@ -81,5 +84,7 @@ def resetmains_vars():
 
     promptLang = "en"
     use_v2_slugs = False
+
+    bookDoc = None
 
     all_topics_already_finished = True

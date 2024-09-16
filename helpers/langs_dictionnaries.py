@@ -1,4 +1,5 @@
 import os
+
 from docx import Document
 
 
@@ -9,11 +10,13 @@ def changeSomeExtension(ext):
     else:
         return ext
 
+
 def changeSomeExtension_2(ext):
     if ext in dict_extension_changes_2:
         return dict_extension_changes_2[ext]
     else:
         return ext
+
 
 def changeSomeExtension_inverted(ext):
     dict_inverted = {v: k for k, v in dict_extension_changes.items()}
@@ -21,6 +24,7 @@ def changeSomeExtension_inverted(ext):
         return dict_inverted[ext]
     else:
         return ext
+
 
 def changeSomeExtension_inverted_2(ext):
     dict_inverted = {v: k for k, v in dict_extension_changes_2.items()}
@@ -108,6 +112,7 @@ dict_langs_longer = {
     "tl": "Tagalog",
     "uk": "Ukrainian",
     "sr": "Serbian",
+    "jp": "Japanese",
 }
 
 toc_translations = {

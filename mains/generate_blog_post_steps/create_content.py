@@ -15,7 +15,6 @@ from content_creation.topic import *
 from helpers.debugging import *
 from helpers.files_mgmt import *
 
-
 # To manage efficient currency on the different tasks, we'll work with threads
 
 
@@ -55,10 +54,10 @@ def thread_image(topic, chapter, topicName, imageCnt, topicCnt):
 # Launch a title or a paragraph content
 def thread_function_createOneTextualContent(content, case, valNodeCnt, aTopic):
     thread = threading.Thread(
-            target=aTopic.launchTextNode,
-            args=(content, case, valNodeCnt),
-            name="thread_function_createOneTextualContent (aTopic.launchTextNode)",
-        )
+        target=aTopic.launchTextNode,
+        args=(content, case, valNodeCnt),
+        name="thread_function_createOneTextualContent (aTopic.launchTextNode)",
+    )
     mains_vars.contentThreads.append(thread)
     thread.start()
     time.sleep(0.1)
@@ -105,7 +104,6 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
                     paragraph = removeHtmlFormatting(paragraph)
                     paragraph = removeFirstCharBlanc_and_ListFormatting(paragraph)
 
-
                     new_paragraph_list.append(paragraph.split("\n"))
 
                 doc = generateTempWord(
@@ -130,10 +128,9 @@ def thread_tasks_whole_post_content(aTopic, topicTitle, chapters, topicCnt):
         2,  # step 2 = main content generation
     ):
         return
-    
+
     # The .docx file now exists (already there or just created) -> load it
     h2_list, paragraph_list = return_docx_as_content_lists(wordDocPath)
-
 
     # Delegate the translation task to a Topic obj, the work being executed in a thread
 
@@ -176,40 +173,41 @@ def thread_intro(aTopic, _topic, topicTitle):
     aTopic.setIntro(intro)
 
 
-def generate_chapters_lists(cnt,_topic, ):
-            # generate chapters list + continue if no chapters
-        chaptersList = []
-        mains_vars.chaptersStaticFile = os.path.join(
-            actual_config.mainPath, str(cnt), "chapters.txt"
+def generate_chapters_lists(
+    cnt,
+    _topic,
+):
+    # generate chapters list + continue if no chapters
+    chaptersList = []
+    mains_vars.chaptersStaticFile = os.path.join(
+        actual_config.mainPath, str(cnt), "chapters.txt"
+    )
+
+    if mains_vars.hasToUseTemplate == False:
+        chaptersList = readlLines_inTxtFile(mains_vars.chaptersStaticFile)
+        if len(chaptersList) == 0:
+            # Gotta generate chapters
+            prompt = (
+                "Find 20 chapters ideas for a blog post titled: "
+                + _topic
+                + ". Each subtitle must cover a specific topic that is semantically different from the others. The subtitles must be short (max 40 characters each). Don't give explanation, just a list of raw subtitles."
+            )
+            putContent_inTxtFile(
+                mains_vars.chaptersStaticFile,
+                makeAnApiCall(prompt, True, isForLinkTitle=False),
+            )
+
+        chaptersList.append("\n" + QA_dict[changeSomeExtension(mains_vars.promptLang)])
+        chaptersList.append(
+            "\n" + Conclusion_dict[changeSomeExtension(mains_vars.promptLang)]
         )
 
-        if mains_vars.hasToUseTemplate == False:
-            chaptersList = readlLines_inTxtFile(mains_vars.chaptersStaticFile)
-            if len(chaptersList) == 0:
-                # Gotta generate chapters
-                prompt = (
-                    "Find 20 chapters ideas for a blog post titled: "
-                    + _topic
-                    + ". Each subtitle must cover a specific topic that is semantically different from the others. The subtitles must be short (max 40 characters each). Don't give explanation, just a list of raw subtitles."
-                )
-                putContent_inTxtFile(
-                    mains_vars.chaptersStaticFile,
-                    makeAnApiCall(prompt, True, isForLinkTitle=False),
-                )
+    else:
+        chaptersList = readlLines_inTemplateFile_thenReplaceBeacon(_topic)
 
-            chaptersList.append(
-                "\n" + QA_dict[changeSomeExtension(mains_vars.promptLang)]
-            )
-            chaptersList.append(
-                "\n" + Conclusion_dict[changeSomeExtension(mains_vars.promptLang)]
-            )
+    mains_vars.chaptersList_list.append(chaptersList)
 
-        else:
-            chaptersList = readlLines_inTemplateFile_thenReplaceBeacon(_topic)
-
-        mains_vars.chaptersList_list.append(chaptersList)
-
-        return chaptersList
+    return chaptersList
 
 
 def generate_images(chaptersList, topic, _topic, cnt):
@@ -226,6 +224,7 @@ def generate_images(chaptersList, topic, _topic, cnt):
             thread.start()
             time.sleep(0.2)
 
+
 def just_generate_chapters_lists_and_images():
     cnt = 0
     for _topic in mains_vars.topics:
@@ -235,6 +234,7 @@ def just_generate_chapters_lists_and_images():
         chaptersList = generate_chapters_lists(cnt, _topic)
         if mains_vars.hasImages == True:
             generate_images(chaptersList, topic, _topic, cnt)
+
 
 def doTasks():
 
@@ -344,6 +344,7 @@ def doTasks_livreTrad(topic):
 
     chapterContent = ""
 
+    # Simple loop through the .docx file paragraphs, and launching translation tasks
     for paragraph in doc.paragraphs:
 
         if not (paragraph.text == "" or paragraph.text == " "):

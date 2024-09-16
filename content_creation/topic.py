@@ -58,14 +58,16 @@ def create_outboundLinks(cnt, lang, text):
 def thread_traductionThenAddToGoodLinkedList(
     lang, nodeCnt, text, linked_list, case, cnt
 ):
-    if (
-        is_step_achieved(
-            os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
-            3,  # step 3 = translation
-        )
-        or linked_list.getTranslationsAlreadyDone()
-    ):
-        return
+    # Not super aesthetical nested if, but required to make book translations work
+    if mains_vars.bookDoc == None:
+        if (
+            is_step_achieved(
+                os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps"),
+                3,  # step 3 = translation
+            )
+            or linked_list.getTranslationsAlreadyDone()
+        ):
+            return
 
     isToc = False
 
@@ -143,12 +145,21 @@ class aTopic:
 
     def launchTextNode(self, text, case, nodeCnt):
 
+        print("- launchTextNode - " + text)
+
         cntLinkedList = 0
         for lang in wordpress_mgmt.langs:
             # Check if the docx file doesn't exist or is empty -> if so, create it with translation
-            wordDocPath = os.path.join(
-                actual_config.mainPath, str(self.cnt), getLangLonger(lang) + ".docx"
-            )
+            # For book translation, other pathing rules
+            if mains_vars.bookDoc == None:
+                wordDocPath = os.path.join(
+                    actual_config.mainPath, str(self.cnt), getLangLonger(lang) + ".docx"
+                )
+            else:
+                wordDocPath = os.path.join(
+                    actual_config.mainPath, getLangLonger(lang), "trad" + ".docx"
+                )
+
             if (
                 not os.path.exists(wordDocPath)
                 or len(
@@ -177,7 +188,7 @@ class aTopic:
 
             # We still want to create the outbound links section, once per lang/.docx
             else:
-                if case == "1":
+                if case == "1" and mains_vars:
                     title = docx.Document(wordDocPath).paragraphs[0].text
                     thread = Thread(
                         target=create_outboundLinks,

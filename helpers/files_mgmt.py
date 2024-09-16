@@ -3,6 +3,7 @@ import sys
 
 from content_creation.openAI import openAI_config
 from helpers.debugging import custom_log
+from mains import mains_vars
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
@@ -22,7 +23,7 @@ def readlLines_inTxtFile(path):
     with open(path, "r", encoding="utf-8") as file:
         for line in file:
             line = line.strip()
-            if len(line) > 3: # By pass empty liness
+            if len(line) > 3:  # By pass empty liness
                 lines.append(line)
     return lines
 
@@ -87,7 +88,7 @@ def return_docx_as_content_lists(wordDocPath):
     paragraph_list.append(concatenate_paragraph)
 
     return h2_list, paragraph_list
-    
+
 
 def create_file_if_inexistant(path):
     try:
@@ -108,10 +109,14 @@ def try_create_dir(path):
 
 
 def is_step_achieved(directory, *integers):
+    # For the book translation, we don't care about the steps
+    if mains_vars.bookDoc != None:
+        return True
+
     if not os.path.exists(directory):
         custom_log(f"is_step_achieved - Directory '{directory}' does not exist.", 4)
         return False
-    
+
     for integer in integers:
         # Basically, a step is considered achieved its associated .txt file has been removed.
         pattern = re.compile(rf"^{integer}.*$")
@@ -126,7 +131,9 @@ def is_step_achieved(directory, *integers):
 
 def are_all_steps_achieved(directory):
     if not os.path.exists(directory):
-        custom_log(f"are_all_steps_achieved - Directory '{directory}' does not exist.", 4)
+        custom_log(
+            f"are_all_steps_achieved - Directory '{directory}' does not exist.", 4
+        )
         return (
             False  # return False brings the more secured / less error-source scenario
         )
