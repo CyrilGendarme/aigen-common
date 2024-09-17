@@ -98,7 +98,7 @@ def create_file_if_inexistant(path):
             pass
     except:
         pass
-
+    return path
 
 def try_create_dir(path):
     try:
