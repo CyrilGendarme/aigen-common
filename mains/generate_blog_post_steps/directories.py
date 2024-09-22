@@ -18,10 +18,12 @@ def doTasks():
     listOfCategoryIds = []
     mains_vars.title_list = []
     mains_vars.topics = []
-    mains_vars.topics = readlLines_inTxtFile(actual_config.themeTxtFile)
+    mains_vars.topics = readlLines_inTxtFile(
+        create_file_if_inexistant(actual_config.themeTxtFile)
+    )
 
     # FIXME just added this line (29/08). Any reason why it wasn't there ?
-    mains_vars.topic_list =  []
+    mains_vars.topic_list = []
 
     # if no topics, we stop the process
     if not mains_vars.topics:
@@ -59,9 +61,7 @@ def doTasks():
 
         scheduled_steps_folder_exists = False
         try:
-            path2 = os.path.join(
-                actual_config.mainPath, str(cnt), "scheduled_steps"
-            )
+            path2 = os.path.join(actual_config.mainPath, str(cnt), "scheduled_steps")
             os.mkdir(path2)
         except:
             scheduled_steps_folder_exists = True
@@ -151,7 +151,7 @@ def doTasks():
         topic = aTopic(cnt, _topic, listOfCategoryIds[cnt - 1])
 
         # all_topics_already_finished is a composition of a composition (topics) of linked lists translated states
-        if (not topic.are_all_linked_lists_translationsAlreadyDone()):
+        if not topic.are_all_linked_lists_translationsAlreadyDone():
             mains_vars.all_topics_already_finished = False
 
         mains_vars.topic_list.append(topic)
