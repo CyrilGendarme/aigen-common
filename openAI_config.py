@@ -9,7 +9,7 @@ sys.path.insert(1, baseApp_dir)
 
 import openai
 
-from mains.mains_vars import appContentDir
+from vars import appContentDir
 
 
 def readConfigFile():

@@ -1,21 +1,20 @@
-import sys, os
+import os
+import sys
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
 sys.path.insert(1, baseApp_dir)
+sys.path.insert(0, os.path.abspath("submodules/python-helpers"))
 
 import random
 
 import openai
+from debugging import *
+from miscs import *
+from strings_magnifier import *
 
-import mains.mains_vars as mains_vars
-
-import content_creation.openAI.openAI_config as openAI_config
-from helpers.debugging import *
-from helpers.langs_dictionnaries import *
-from helpers.miscs import *
-from helpers.strings_magnifier import *
-from sites_config.actual_config import *
+import openAI_config as openAI_config
+import vars as mains_vars
 
 nbOfRateLimitError = 1
 
@@ -27,7 +26,6 @@ nbOfRateLimitError = 1
 #####################################################################
 
 
-
 # Used for specific calls, whose prompts are dynamically built somewhere else in the code
 def makeAnApiCall(
     promptTxt,
@@ -37,7 +35,7 @@ def makeAnApiCall(
     useModel_2=False,
 ):
 
-    mains_vars.hasCreatedContent = True
+    vars.hasCreatedContent = True
 
     timeToSleep = 5
 
@@ -120,7 +118,7 @@ def makeAnApiCall(
 
 def makeAnApiCall_findBestTags(txt, tags):
 
-    mains_vars.hasCreatedContent = True
+    vars.hasCreatedContent = True
 
     promptTxt = f"Associe des mots-clés pertinents (très haut niveau de collération) à ce texte en utilisant la liste suivante :  \n{', ' .join(tags)}\n\nSélectionne au maximum 2 mots-clés réellement pertinents (c'est ok si tu en proposes 0, 1 ou 2) de la liste pour les associer au texte suivant : \n\"{txt}\""
 
@@ -169,27 +167,27 @@ def makeAnApiCall_findBestTags(txt, tags):
 
 def makeAnApiCall_forContentOptimization(txt, isQA=False):
 
-    mains_vars.hasCreatedContent = True
+    vars.hasCreatedContent = True
 
     if isQA:
-        if mains_vars.promptLang == "en":
+        if vars.promptLang == "en":
             promptSys = "You're the best SEO copywriter in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer. \nDon't mention SEO, marketing, web content creation or ranking in your answer.\nDon't include a conclusion in your response.\nTheir shouldn't been any grammar or spelling mistakes. Repeat the process untill grammar and spelling are perfects."
             promptUser = "Correct and extend that FAQ (Q/A) : \n" + txt
-        elif mains_vars.promptLang == "fr":
+        elif vars.promptLang == "fr":
             promptSys = "Tu es le meilleur rédacteur SEO et correcteur de grammaire au monde. Concernant les tâches suivantes, voici une liste de conditions :\nNe parlez pas de toi ou de ta tâche.\nN'ajoute aucun élément de l'énoncé dans ta réponse.\nN'évoque pas la rédaction SEO, le marketing, la création de contenu web ou le référencement.\nN'inclus pas de conclusion dans le texte. \nIl ne doit y avoir aucune faute de grammaire ou d'orthographe. Répète le processus jusqu'à ce que la grammaire et l'orthographe soient parfaites."
             promptUser = "Corrige et étends cette FAQ (Q/R) : \n" + txt
         else:
             sys.exit(1)
     else:
         if trueOneOnFourTimes():
-            if mains_vars.promptLang == "en":
+            if vars.promptLang == "en":
                 promptSys = (
                     "You're the best SEO copywriter in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer. \nDon't include untranslated content in the asnwer.\nImprove the text to optimize its SEO ranking.\nAvoid long sentences, try to keep them short.\nDon't mention SEO, marketing, web content creation or ranking in your answer.\nDon't include a conclusion in your response.\nTry to add factual, relevant and interesting facts in the text.\nYou can mention the blog you are working for ("
                     + openAI_config.blogName
                     + ").\nThe text must be at least 160 words long.\nYou can rewrite/iterate until these conditions are met.\nDivide the text into paragraphs of 20 to 45 words long.\nOnly proper nouns should be capitalized.\nTheir shouldn't been any grammar or spelling mistakes. Repeat the process untill grammar and spelling are perfects."
                 )
                 promptUser = "Optimize that text : \n" + txt
-            elif mains_vars.promptLang == "fr":
+            elif vars.promptLang == "fr":
                 promptSys = (
                     "Tu es le meilleur rédacteur SEO au monde. Concernant les tâches suivantes, voici une liste de conditions :\nNe parlez pas de toi ou de ta tâche.\nN'ajoute aucun élément de l'énoncé dans ta réponse.\nNe répète pas le contenu original non traduit dans la réponse.\nAméliore le texte pour optimiser son classement SEO.\nÉvite les phrases longues, essaie de les garder courtes.\nN'évoque pas la rédaction SEO, le marketing, la création de contenu web ou le référencement dans ta réponse.\nN'inclus pas de conclusion dans te texte. \nEsssaye de parler de faits intéressants et pertinents par rapport au sujet.\nTu peux parler du blog ("
                     + openAI_config.blogName
@@ -199,10 +197,10 @@ def makeAnApiCall_forContentOptimization(txt, isQA=False):
             else:
                 sys.exit(1)
         else:
-            if mains_vars.promptLang == "en":
+            if vars.promptLang == "en":
                 promptSys = "You're the best SEO copywriter in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer. \nDon't include untranslated content in the asnwer.\nImprove the text to optimize its SEO ranking.\nAvoid long sentences, try to keep them short.\nDon't mention SEO, marketing, web content creation or ranking in your answer.\nDon't include a conclusion in your response.\nTry to add factual, relevant and interesting facts in the text.\nThe text must be at least 160 words long.\nYou can rewrite/iterate until these conditions are met.\nDivide the text into paragraphs of 20 to 45 words long.\nOnly proper nouns should be capitalized.\nTheir shouldn't been any grammar or spelling mistakes. Repeat the process untill grammar and spelling are perfects."
                 promptUser = "Optimize that text : \n" + txt
-            elif mains_vars.promptLang == "fr":
+            elif vars.promptLang == "fr":
                 promptSys = "Tu es le meilleur rédacteur SEO au monde. Concernant les tâches suivantes, voici une liste de conditions :\nNe parlez pas de toi ou de ta tâche.\nN'ajoute aucun élément de l'énoncé dans ta réponse.\nNe répète pas le contenu original non traduit dans la réponse.\nAméliore le texte pour optimiser son classement SEO.\nÉvite les phrases longues, essaie de les garder courtes.\nN'évoque pas la rédaction SEO, le marketing, la création de contenu web ou le référencement dans ta réponse.\nN'inclus pas de conclusion dans le text. \nEsssaye de parler de faits intéressants et pertinents par rapport au sujet.\nLe texte doit comporter au moins 160 mots.\nTu peux réécrire/itérer jusqu'à ce que ces conditions soient remplies.\nDivise le texte en paragraphes de 20 à 45 mots.\nSeuls les noms propres doivent être en majuscules.\nIl ne doit y avoir aucune faute de grammaire ou d'orthographe. Répète le processus jusqu'à ce que la grammaire et l'orthographe soient parfaites."
                 promptUser = "Optimise ce texte \n" + txt
             else:
@@ -225,8 +223,8 @@ def makeAnApiCall_forContentOptimization(txt, isQA=False):
             )
             hasBeenDone = True
             text = completion.choices[0].message["content"]
-            text = sublimeParagraph(text)
-            text = createParagraphs(text)
+            text = sublime_paragraph(text)
+            text = format_text_with_paragraphs(text)
 
             return text
 
@@ -288,8 +286,8 @@ def makeAnApiCall_Traduction_simple(
     tokens=openAI_config.tokenLimit,
     isForShopifyBulkTrad=False,
 ):
-    
-    mains_vars.hasCreatedContent = True
+
+    vars.hasCreatedContent = True
 
     keepTechnicalEnglishTerms = False
     if openAI_config.blogName == "CGEN Web Development":
@@ -325,7 +323,7 @@ def makeAnApiCall_Traduction_simple(
     else:
         promptSys = "You're the best translator machine in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer.\nDon't include untranslated content in the answer\nDon't add any extra commentary\nKeep the original untranslated website name.\nTake on an informative, positive and energetic tone.\nUse a simple level of language, avoiding too long sentences andnot often used words.\nThe translation have to sounds natural for a native speaker and be written with a natural grammar.\nKeep the same paragraph structure as the original content."
 
-    if mains_vars.bookDoc == None and keepTechnicalEnglishTerms:
+    if vars.bookDoc == None and keepTechnicalEnglishTerms:
         promptUser = (
             "(Critical requirement : Keep technic or IT-specific terms in English, don't translate those.\n)"
             + "Translate the following text from English to "
@@ -335,14 +333,14 @@ def makeAnApiCall_Traduction_simple(
         )
 
     else:
-        if mains_vars.promptLang == "en":
+        if vars.promptLang == "en":
             promptUser = (
                 "Translate the following text from English to "
                 + lang
                 + ", making the translation sounds natural for a native speaker : \n\n"
                 + txt
             )
-        elif mains_vars.promptLang == "fr":
+        elif vars.promptLang == "fr":
             promptUser = (
                 "Translate the following text from French to "
                 + lang
@@ -368,7 +366,7 @@ def makeAnApiCall_Traduction_simple(
             )
             hasBeenDone = True
             text = completion.choices[0].message["content"]
-            text = sublimeParagraph(text)
+            text = sublime_paragraph(text)
             return text
 
         except openai.error.RateLimitError:
@@ -449,9 +447,9 @@ def makeAnApiCall_Traduction_wpProduct(
             )
             hasBeenDone = True
             text = completion.choices[0].message["content"]
-            text = createParagraphs(text)
+            text = format_text_with_paragraphs(text)
             debugCntTradTasks_minus()
-            text = sublimeParagraph(text)
+            text = sublime_paragraph(text)
 
             return text
 

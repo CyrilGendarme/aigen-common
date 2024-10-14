@@ -4,5 +4,8 @@
     "python.languageServer": "Pylance",
     "editor.codeActionsOnSave": {
         "source.organizeImports": "explicit"
-    }
+    },
+    "python.analysis.extraPaths": [
+        "./submodules/python-helpers"
+    ]
 }

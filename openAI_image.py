@@ -1,25 +1,30 @@
 import os
 import sys
+import time
 
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
 sys.path.insert(1, baseApp_dir)
+sys.path.insert(0, os.path.abspath("submodules/python-helpers"))
 
 import urllib.request
 from threading import Thread
 
 import openai
+from debugging import custom_log
+from strings_magnifier import remove_X_char_before_chapter_title
 
-import content_creation.openAI.openAI_config as openAI_config
-import mains.mains_vars as mains_vars
-from content_creation.linkedList_textParts import *
-from content_creation.topic import *
-from content_publishing.shopify_mgmt import addImageAsAsset_and_getPublicURL
-from content_publishing.wordpress_mgmt import cgenWp_publishImageAndGetUrlSlug
-from helpers.debugging import *
-from helpers.files_mgmt import *
-from helpers.strings_magnifier import *
-from sites_config.actual_config import *
+import openAI_config as openAI_config
+import vars as vars
+
+# from linkedList_textParts import *
+# from topic import *
+# from content_publishing.shopify_mgmt import addImageAsAsset_and_getPublicURL
+# from content_publishing.wordpress_mgmt import cgenWp_publishImageAndGetUrlSlug
+# from helpers.debugging import *
+# from helpers.files_mgmt import *
+# from helpers.strings_magnifier import *
+# from sites_config.actual_config import *
 
 
 # Trying to get the better result possible from the API
@@ -46,9 +51,9 @@ def avoidForbiddenWord(imageName):
 
 
 def makeAnApiCall_Image(topic, imageName, cnt):
-    mains_vars.hasCreatedContent = True
+    vars.hasCreatedContent = True
     hasBeenDone = False
-    imageName = removeXbeforeChapterTitle(imageName)
+    imageName = remove_X_char_before_chapter_title(imageName)
     imageName = optimizePrompt(imageName)
     imageName = avoidForbiddenWord(imageName)
     timeToSleep = 5
