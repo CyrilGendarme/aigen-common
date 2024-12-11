@@ -6,14 +6,13 @@ baseApp_dir = os.path.abspath(
     os.path.join(os.path.abspath(os.path.join(current_dir, os.pardir)), os.pardir)
 )
 sys.path.insert(1, baseApp_dir)
-
 import openai
 
-from vars import appContentDir
+from shared_vars import app_content_dir
 
 
-def readConfigFile():
-    with open(os.path.join(appContentDir, "_config.txt"), "r") as file:
+def read_config_file():
+    with open(os.path.join(app_content_dir, "_config.txt"), "r") as file:
         config_data = file.readlines()
     for line in config_data:
         key, value = line.strip().split(" = ")
@@ -22,7 +21,7 @@ def readConfigFile():
             openai.api_key = value
 
 
-readConfigFile()
+read_config_file()
 
 
 # Set the models to use     -->    Doc complète : https://platform.openai.com/docs/models/overview  -  https://platform.openai.com/docs/models/gpt-4o
@@ -32,6 +31,9 @@ model_engine_text = "gpt-4o-2024-08-06"
 model_engine_text_2 = "gpt-3.5-turbo-16k"
 
 instruct_model = "gpt-3.5-turbo-instruct"
+
+# text_to_speech_model = "text-to-speech-001"
+text_to_speech_model = "tts-1"
 
 tokenLimit = 3000  # 100 token +/- = 70 mots
 modelTemp = (

@@ -4,17 +4,17 @@ import sys
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
 sys.path.insert(1, baseApp_dir)
-sys.path.insert(0, os.path.abspath("submodules/python-helpers"))
+sys.path.insert(0, os.path.abspath("submodules/python_helpers"))
 
 import random
 
 import openai
-from debugging import *
-from miscs import *
-from strings_magnifier import *
+from python_helpers.debugging import *
+from python_helpers.miscs import *
+from python_helpers.strings_magnifier import *
 
-import openAI_config as openAI_config
-import vars as mains_vars
+import aigen_common.openAI_config as openAI_config
+import shared_vars as vars
 
 nbOfRateLimitError = 1
 
@@ -35,7 +35,7 @@ def makeAnApiCall(
     useModel_2=False,
 ):
 
-    vars.hasCreatedContent = True
+    vars.has_created_content = True
 
     timeToSleep = 5
 
@@ -57,7 +57,20 @@ def makeAnApiCall(
             else:
                 actualmodel = openAI_config.model_engine_text
 
-            completion = openai.ChatCompletion.create(
+            # completion = openai.chat.completions.create(
+            #     model=openAI_config.model_engine_text,
+            #     messages=[
+            #         {"role": "system", "content": promptSys},
+            #         {"role": "user", "content": promptUser},
+            #     ],
+            #     n=1,
+            #     stop=None,
+            #     presence_penalty=(openAI_config.presence_penalty),
+            #     frequency_penalty=openAI_config.frequency_penalty,
+            #     temperature=openAI_config.modelTemp,
+            # )
+
+            completion = openai.chat.completions.create(
                 model=actualmodel,
                 messages=[
                     {"role": "system", "content": openAI_config.txtAuthorStyle},
@@ -71,9 +84,10 @@ def makeAnApiCall(
             )
 
             hasBeenDone = True
-            return completion.choices[0].message["content"]
 
-        except openai.error.RateLimitError:
+            return completion.choices[0].message.content
+
+        except openai.RateLimitError:
             custom_log(
                 "makeAnApiCall -  RateLimitError nb "
                 + str(nbOfRateLimitError)
@@ -84,7 +98,7 @@ def makeAnApiCall(
                 timeToSleep,
             )
             timeToSleep = timeToSleep + 2
-        except openai.error.APIError:
+        except openai.APIError:
             custom_log(
                 "makeAnApiCall -  APIError  on : "
                 + promptTxt
@@ -107,9 +121,9 @@ def makeAnApiCall(
                 timeToSleep,
             )
             timeToSleep = timeToSleep + 2
-        except openai.error.ServiceUnavailableError as e:
+        except openai.ServiceUnavailableError as e:
             custom_log("makeAnApiCall - Timeout Error", 3, 2)
-        except openai.error.Timeout as e:
+        except openai.Timeout as e:
             custom_log("makeAnApiCall - Timeout Error", 3, 5)
         except Exception as e:
             custom_log("makeAnApiCall - OTHER ERROR (not handled)" + str(e), 4, 0)
@@ -118,7 +132,7 @@ def makeAnApiCall(
 
 def makeAnApiCall_findBestTags(txt, tags):
 
-    vars.hasCreatedContent = True
+    vars.has_created_content = True
 
     promptTxt = f"Associe des mots-clés pertinents (très haut niveau de collération) à ce texte en utilisant la liste suivante :  \n{', ' .join(tags)}\n\nSélectionne au maximum 2 mots-clés réellement pertinents (c'est ok si tu en proposes 0, 1 ou 2) de la liste pour les associer au texte suivant : \n\"{txt}\""
 
@@ -141,7 +155,7 @@ def makeAnApiCall_findBestTags(txt, tags):
             suggestions = [choice.text.strip() for choice in choices]
             return suggestions
 
-        except openai.error.RateLimitError:
+        except openai.RateLimitError:
             custom_log(
                 "findBestTag -  RateLimitError nb "
                 + str(nbOfRateLimitError)
@@ -149,16 +163,16 @@ def makeAnApiCall_findBestTags(txt, tags):
                 3,
                 20,
             )
-        except openai.error.APIError:
+        except openai.APIError:
             custom_log("findBestTag -  APIError -->  sleep 20 sec", 3, 20)
-        except openai.error.InvalidRequestError as e:
+        except openai.InvalidRequestError as e:
             custom_log("findBestTag -  InvalidRequestError : \n " + e, 3, 0)
             promptTxt = promptTxt[:-20]
         except AttributeError as e:
             custom_log("findBestTag -  AttributeError  :  " + str(e), 3, 0)
-        except openai.error.Timeout as e:
+        except openai.Timeout as e:
             custom_log("findBestTag -  Timeout Error -->  sleep 5 sec", 3, 5)
-        except openai.error.ServiceUnavailableError as e:
+        except openai.ServiceUnavailableError as e:
             custom_log("findBestTag -  ServiceUnavailableError -->  sleep 2 sec", 3, 2)
         except Exception as e:
             custom_log("findBestTag - OTHER ERROR (not handled)" + str(e), 4, 0)
@@ -167,7 +181,7 @@ def makeAnApiCall_findBestTags(txt, tags):
 
 def makeAnApiCall_forContentOptimization(txt, isQA=False):
 
-    vars.hasCreatedContent = True
+    vars.has_created_content = True
 
     if isQA:
         if vars.promptLang == "en":
@@ -209,7 +223,7 @@ def makeAnApiCall_forContentOptimization(txt, isQA=False):
     hasBeenDone = False
     while not hasBeenDone:
         try:
-            completion = openai.ChatCompletion.create(
+            completion = openai.chat.completions.create(
                 model=openAI_config.model_engine_text,
                 messages=[
                     {"role": "system", "content": promptSys},
@@ -228,7 +242,7 @@ def makeAnApiCall_forContentOptimization(txt, isQA=False):
 
             return text
 
-        except openai.error.RateLimitError:
+        except openai.RateLimitError:
             custom_log(
                 "makeAnApiCall_forContentOptimization -  RateLimitError nb "
                 + str(nbOfRateLimitError)
@@ -236,13 +250,13 @@ def makeAnApiCall_forContentOptimization(txt, isQA=False):
                 3,
                 10,
             )
-        except openai.error.APIError:
+        except openai.APIError:
             custom_log(
                 "makeAnApiCall_forContentOptimization -  APIError -->  sleep 10 sec",
                 3,
                 10,
             )
-        except openai.error.InvalidRequestError as e:
+        except openai.InvalidRequestError as e:
             custom_log(
                 "makeAnApiCall_forContentOptimization -  InvalidRequestError : \n " + e,
                 3,
@@ -255,13 +269,13 @@ def makeAnApiCall_forContentOptimization(txt, isQA=False):
                 3,
                 0,
             )
-        except openai.error.Timeout as e:
+        except openai.Timeout as e:
             custom_log(
                 "makeAnApiCall_forContentOptimization -  Timeout Error -->  sleep 5 sec",
                 3,
                 5,
             )
-        except openai.error.ServiceUnavailableError as e:
+        except openai.ServiceUnavailableError as e:
             custom_log(
                 "makeAnApiCall_forContentOptimization -  ServiceUnavailableError -->  sleep 2 sec",
                 3,
@@ -287,7 +301,7 @@ def makeAnApiCall_Traduction_simple(
     isForShopifyBulkTrad=False,
 ):
 
-    vars.hasCreatedContent = True
+    vars.has_created_content = True
 
     keepTechnicalEnglishTerms = False
     if openAI_config.blogName == "CGEN Web Development":
@@ -351,7 +365,7 @@ def makeAnApiCall_Traduction_simple(
     hasBeenDone = False
     while not hasBeenDone:
         try:
-            completion = openai.ChatCompletion.create(
+            completion = openai.chat.completions.create(
                 model=model_engine_toUse,
                 messages=[
                     {"role": "system", "content": promptSys},
@@ -369,7 +383,7 @@ def makeAnApiCall_Traduction_simple(
             text = sublime_paragraph(text)
             return text
 
-        except openai.error.RateLimitError:
+        except openai.RateLimitError:
             custom_log(
                 "makeAnApiCall_Traduction_simple -  RateLimitError nb "
                 + str(nbOfRateLimitError)
@@ -377,13 +391,13 @@ def makeAnApiCall_Traduction_simple(
                 3,
                 10,
             )
-        except openai.error.APIError as e:
+        except openai.APIError as e:
             custom_log(
                 "makeAnApiCall_Traduction_simple -  APIError : {e} -->  sleep 10 sec",
                 3,
                 10,
             )
-        except openai.error.InvalidRequestError as e:
+        except openai.InvalidRequestError as e:
             custom_log(
                 "makeAnApiCall_Traduction_simple -  InvalidRequestError : \n " + e, 3, 0
             )
@@ -392,13 +406,13 @@ def makeAnApiCall_Traduction_simple(
             custom_log(
                 "makeAnApiCall_Traduction_simple -  AttributeError  :  " + str(e), 3, 0
             )
-        except openai.error.Timeout as e:
+        except openai.Timeout as e:
             custom_log(
                 "makeAnApiCall_Traduction_simple -  Timeout Error -->  sleep 5 sec",
                 3,
                 5,
             )
-        except openai.error.ServiceUnavailableError as e:
+        except openai.ServiceUnavailableError as e:
             custom_log(
                 "makeAnApiCall_Traduction_simple -  ServiceUnavailableError -->  sleep 2 sec",
                 3,
@@ -433,7 +447,7 @@ def makeAnApiCall_Traduction_wpProduct(
     hasBeenDone = False
     while not hasBeenDone:
         try:
-            completion = openai.ChatCompletion.create(
+            completion = openai.chat.completions.create(
                 model=openAI_config.model_engine_text,
                 messages=[
                     {"role": "system", "content": promptSys},
@@ -453,7 +467,7 @@ def makeAnApiCall_Traduction_wpProduct(
 
             return text
 
-        except openai.error.RateLimitError:
+        except openai.RateLimitError:
             custom_log(
                 "makeAnApiCall_Traduction_wpProduct -  RateLimitError nb "
                 + str(nbOfRateLimitError)
@@ -461,13 +475,13 @@ def makeAnApiCall_Traduction_wpProduct(
                 3,
                 10,
             )
-        except openai.error.APIError:
+        except openai.APIError:
             custom_log(
                 "makeAnApiCall_Traduction_wpProduct -  APIError : {e} -->  sleep 10 sec",
                 3,
                 10,
             )
-        except openai.error.InvalidRequestError as e:
+        except openai.InvalidRequestError as e:
             custom_log(
                 "makeAnApiCall_Traduction_wpProduct -  InvalidRequestError : \n " + e,
                 3,
@@ -480,13 +494,13 @@ def makeAnApiCall_Traduction_wpProduct(
                 3,
                 0,
             )
-        except openai.error.Timeout as e:
+        except openai.Timeout as e:
             custom_log(
                 "makeAnApiCall_Traduction_wpProduct -  Timeout Error -->  sleep 5 sec",
                 3,
                 5,
             )
-        except openai.error.ServiceUnavailableError as e:
+        except openai.ServiceUnavailableError as e:
             custom_log(
                 "makeAnApiCall_Traduction_wpProduct -  ServiceUnavailableError -->  sleep 2 sec",
                 3,

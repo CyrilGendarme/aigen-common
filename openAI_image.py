@@ -5,17 +5,18 @@ import time
 current_dir = os.path.dirname(os.path.realpath(__file__))
 baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
 sys.path.insert(1, baseApp_dir)
-sys.path.insert(0, os.path.abspath("submodules/python-helpers"))
+sys.path.insert(0, os.path.abspath("submodules/python_helpers"))
 
 import urllib.request
 from threading import Thread
 
 import openai
-from debugging import custom_log
-from strings_magnifier import remove_X_char_before_chapter_title
 
-import openAI_config as openAI_config
-import vars as vars
+from python_helpers.debugging import custom_log
+from python_helpers.strings_magnifier import remove_X_char_before_chapter_title
+
+import aigen_common.openAI_config as openAI_config
+import shared_vars as vars
 
 # from linkedList_textParts import *
 # from topic import *
@@ -51,7 +52,7 @@ def avoidForbiddenWord(imageName):
 
 
 def makeAnApiCall_Image(topic, imageName, cnt):
-    vars.hasCreatedContent = True
+    vars.has_created_content = True
     hasBeenDone = False
     imageName = remove_X_char_before_chapter_title(imageName)
     imageName = optimizePrompt(imageName)

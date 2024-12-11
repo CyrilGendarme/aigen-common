@@ -1,4 +1,4 @@
-# appContentDir = "/home/gendarmc/Documents/AiGen/"
-# appContentDir = "/home/rdpuser/Documents/AiGen"
-appContentDir = "C:/Users/User/Desktop/articles de blog/AiGen"
-hasCreatedContent = False
+# app_content_dir = "/home/gendarmc/Documents/AiGen/"
+# app_content_dir = "/home/rdpuser/Documents/AiGen"
+app_content_dir = "C:/Users/User/Desktop/articles de blog/AiGen"
+has_created_content = False
