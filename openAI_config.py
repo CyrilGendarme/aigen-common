@@ -8,11 +8,11 @@ baseApp_dir = os.path.abspath(
 sys.path.insert(1, baseApp_dir)
 import openai
 
-from shared_vars import app_content_dir
+from shared_vars import app_dir
 
 
 def read_config_file():
-    with open(os.path.join(app_content_dir, "_config.txt"), "r") as file:
+    with open(os.path.join(app_dir, "_config.txt"), "r") as file:
         config_data = file.readlines()
     for line in config_data:
         key, value = line.strip().split(" = ")
