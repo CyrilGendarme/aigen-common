@@ -49,15 +49,14 @@ def textToSpeech(
     if len(text) <= max_text_length:
         # Text fits within the limit, call API directly
         if isinstance(voice, Voice):
-            with openai.audio.speech.with_streaming_response.create(
+            response = openai.audio.speech.create(
                 model=text_to_speech_model, voice=voice.value, input=text
-            ) as response:
-                response.stream_to_file(output_file)
+            )
         else:
-            with openai.audio.speech.with_streaming_response.create(
+            response = openai.audio.speech.create(
                 model=text_to_speech_model, voice=voice, input=text
-            ) as response:
-                response.stream_to_file(output_file)
+            )
+        response.stream_to_file(output_file)
         return output_file
 
     # For longer text, handle chunking and audio merging
@@ -93,15 +92,14 @@ def textToSpeech(
 
             # Generate TTS for the chunk
             if isinstance(voice, Voice):
-                with openai.audio.speech.with_streaming_response.create(
+                response = openai.audio.speech.create(
                     model=text_to_speech_model, voice=voice.value, input=text
-                ) as response:
-                    response.stream_to_file(temp_audio_path)
+                )
             else:
-                with openai.audio.speech.with_streaming_response.create(
+                response = openai.audio.speech.create(
                     model=text_to_speech_model, voice=voice, input=text
-                ) as response:
-                    response.stream_to_file(temp_audio_path)
+                )
+            response.stream_to_file(temp_audio_path)
 
             # Load the resulting audio segment
             audio_segments.append(AudioSegment.from_file(temp_audio_path))
