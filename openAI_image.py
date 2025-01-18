@@ -16,7 +16,7 @@ from python_helpers.debugging import custom_log
 from python_helpers.strings_magnifier import remove_X_char_before_chapter_title
 
 import aigen_common.openAI_config as openAI_config
-import shared_vars as vars
+import config.shared_vars as vars
 
 # from linkedList_textParts import *
 # from topic import *
