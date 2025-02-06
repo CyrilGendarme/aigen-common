@@ -25,10 +25,9 @@ read_config_file()
 
 
 # Set the models to use     -->    Doc complète : https://platform.openai.com/docs/models/overview  -  https://platform.openai.com/docs/models/gpt-4o
-model_engine_text = "gpt-4o-2024-08-06"
-# model_engine_text = "gpt-4o-mini"
+model_engine_text = "gpt-4o"
 # Second model used for very simple translation, where cheap model is enough
-model_engine_text_2 = "gpt-3.5-turbo-16k"
+model_engine_text_2 = "gpt-3.5-turbo"
 
 instruct_model = "gpt-3.5-turbo-instruct"
 
