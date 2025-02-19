@@ -14,7 +14,8 @@ from python_helpers.miscs import *
 from python_helpers.strings_magnifier import *
 
 import aigen_common.openAI_config as openAI_config
-import config.shared_vars as vars
+
+# import config.shared_vars as vars
 
 nbOfRateLimitError = 1
 
