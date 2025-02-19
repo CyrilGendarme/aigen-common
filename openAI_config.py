@@ -8,7 +8,7 @@ baseApp_dir = os.path.abspath(
 sys.path.insert(1, baseApp_dir)
 import openai
 
-from config.misc_vars import app_dir
+from vars import app_dir
 
 
 def read_config_file():

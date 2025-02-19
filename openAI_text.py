@@ -35,7 +35,7 @@ def makeAnApiCall(
     useModel_2=False,
 ):
 
-    vars.has_created_content = True
+    # vars.has_created_content = True
 
     timeToSleep = 5
 
@@ -132,7 +132,7 @@ def makeAnApiCall(
 
 def makeAnApiCall_findBestTags(txt, tags):
 
-    vars.has_created_content = True
+    # vars.has_created_content = True
 
     promptTxt = f"Associe des mots-clés pertinents (très haut niveau de collération) à ce texte en utilisant la liste suivante :  \n{', ' .join(tags)}\n\nSélectionne au maximum 2 mots-clés réellement pertinents (c'est ok si tu en proposes 0, 1 ou 2) de la liste pour les associer au texte suivant : \n\"{txt}\""
 
@@ -179,340 +179,340 @@ def makeAnApiCall_findBestTags(txt, tags):
             sys.exit(1)
 
 
-def makeAnApiCall_forContentOptimization(txt, isQA=False):
+# def makeAnApiCall_forContentOptimization(txt, isQA=False):
 
-    vars.has_created_content = True
+#     vars.has_created_content = True
 
-    if isQA:
-        if vars.promptLang == "en":
-            promptSys = "You're the best SEO copywriter in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer. \nDon't mention SEO, marketing, web content creation or ranking in your answer.\nDon't include a conclusion in your response.\nTheir shouldn't been any grammar or spelling mistakes. Repeat the process untill grammar and spelling are perfects."
-            promptUser = "Correct and extend that FAQ (Q/A) : \n" + txt
-        elif vars.promptLang == "fr":
-            promptSys = "Tu es le meilleur rédacteur SEO et correcteur de grammaire au monde. Concernant les tâches suivantes, voici une liste de conditions :\nNe parlez pas de toi ou de ta tâche.\nN'ajoute aucun élément de l'énoncé dans ta réponse.\nN'évoque pas la rédaction SEO, le marketing, la création de contenu web ou le référencement.\nN'inclus pas de conclusion dans le texte. \nIl ne doit y avoir aucune faute de grammaire ou d'orthographe. Répète le processus jusqu'à ce que la grammaire et l'orthographe soient parfaites."
-            promptUser = "Corrige et étends cette FAQ (Q/R) : \n" + txt
-        else:
-            sys.exit(1)
-    else:
-        if trueOneOnFourTimes():
-            if vars.promptLang == "en":
-                promptSys = (
-                    "You're the best SEO copywriter in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer. \nDon't include untranslated content in the asnwer.\nImprove the text to optimize its SEO ranking.\nAvoid long sentences, try to keep them short.\nDon't mention SEO, marketing, web content creation or ranking in your answer.\nDon't include a conclusion in your response.\nTry to add factual, relevant and interesting facts in the text.\nYou can mention the blog you are working for ("
-                    + openAI_config.blogName
-                    + ").\nThe text must be at least 160 words long.\nYou can rewrite/iterate until these conditions are met.\nDivide the text into paragraphs of 20 to 45 words long.\nOnly proper nouns should be capitalized.\nTheir shouldn't been any grammar or spelling mistakes. Repeat the process untill grammar and spelling are perfects."
-                )
-                promptUser = "Optimize that text : \n" + txt
-            elif vars.promptLang == "fr":
-                promptSys = (
-                    "Tu es le meilleur rédacteur SEO au monde. Concernant les tâches suivantes, voici une liste de conditions :\nNe parlez pas de toi ou de ta tâche.\nN'ajoute aucun élément de l'énoncé dans ta réponse.\nNe répète pas le contenu original non traduit dans la réponse.\nAméliore le texte pour optimiser son classement SEO.\nÉvite les phrases longues, essaie de les garder courtes.\nN'évoque pas la rédaction SEO, le marketing, la création de contenu web ou le référencement dans ta réponse.\nN'inclus pas de conclusion dans te texte. \nEsssaye de parler de faits intéressants et pertinents par rapport au sujet.\nTu peux parler du blog ("
-                    + openAI_config.blogName
-                    + ")pour lequel tu travailles.\nLe texte doit comporter au moins 160 mots.\nTu peux réécrire/itérer jusqu'à ce que ces conditions soient remplies.\nDivise le texte en paragraphes de 20 à 45 mots.\nSeuls les noms propres doivent être en majuscules.\nIl ne doit y avoir aucune faute de grammaire ou d'orthographe. Répète le processus jusqu'à ce que la grammaire et l'orthographe soient parfaites."
-                )
-                promptUser = "Optimise ce texte \n" + txt
-            else:
-                sys.exit(1)
-        else:
-            if vars.promptLang == "en":
-                promptSys = "You're the best SEO copywriter in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer. \nDon't include untranslated content in the asnwer.\nImprove the text to optimize its SEO ranking.\nAvoid long sentences, try to keep them short.\nDon't mention SEO, marketing, web content creation or ranking in your answer.\nDon't include a conclusion in your response.\nTry to add factual, relevant and interesting facts in the text.\nThe text must be at least 160 words long.\nYou can rewrite/iterate until these conditions are met.\nDivide the text into paragraphs of 20 to 45 words long.\nOnly proper nouns should be capitalized.\nTheir shouldn't been any grammar or spelling mistakes. Repeat the process untill grammar and spelling are perfects."
-                promptUser = "Optimize that text : \n" + txt
-            elif vars.promptLang == "fr":
-                promptSys = "Tu es le meilleur rédacteur SEO au monde. Concernant les tâches suivantes, voici une liste de conditions :\nNe parlez pas de toi ou de ta tâche.\nN'ajoute aucun élément de l'énoncé dans ta réponse.\nNe répète pas le contenu original non traduit dans la réponse.\nAméliore le texte pour optimiser son classement SEO.\nÉvite les phrases longues, essaie de les garder courtes.\nN'évoque pas la rédaction SEO, le marketing, la création de contenu web ou le référencement dans ta réponse.\nN'inclus pas de conclusion dans le text. \nEsssaye de parler de faits intéressants et pertinents par rapport au sujet.\nLe texte doit comporter au moins 160 mots.\nTu peux réécrire/itérer jusqu'à ce que ces conditions soient remplies.\nDivise le texte en paragraphes de 20 à 45 mots.\nSeuls les noms propres doivent être en majuscules.\nIl ne doit y avoir aucune faute de grammaire ou d'orthographe. Répète le processus jusqu'à ce que la grammaire et l'orthographe soient parfaites."
-                promptUser = "Optimise ce texte \n" + txt
-            else:
-                sys.exit(1)
+#     if isQA:
+#         if vars.promptLang == "en":
+#             promptSys = "You're the best SEO copywriter in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer. \nDon't mention SEO, marketing, web content creation or ranking in your answer.\nDon't include a conclusion in your response.\nTheir shouldn't been any grammar or spelling mistakes. Repeat the process untill grammar and spelling are perfects."
+#             promptUser = "Correct and extend that FAQ (Q/A) : \n" + txt
+#         elif vars.promptLang == "fr":
+#             promptSys = "Tu es le meilleur rédacteur SEO et correcteur de grammaire au monde. Concernant les tâches suivantes, voici une liste de conditions :\nNe parlez pas de toi ou de ta tâche.\nN'ajoute aucun élément de l'énoncé dans ta réponse.\nN'évoque pas la rédaction SEO, le marketing, la création de contenu web ou le référencement.\nN'inclus pas de conclusion dans le texte. \nIl ne doit y avoir aucune faute de grammaire ou d'orthographe. Répète le processus jusqu'à ce que la grammaire et l'orthographe soient parfaites."
+#             promptUser = "Corrige et étends cette FAQ (Q/R) : \n" + txt
+#         else:
+#             sys.exit(1)
+#     else:
+#     if trueOneOnFourTimes():
+#         if vars.promptLang == "en":
+#             promptSys = (
+#                 "You're the best SEO copywriter in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer. \nDon't include untranslated content in the asnwer.\nImprove the text to optimize its SEO ranking.\nAvoid long sentences, try to keep them short.\nDon't mention SEO, marketing, web content creation or ranking in your answer.\nDon't include a conclusion in your response.\nTry to add factual, relevant and interesting facts in the text.\nYou can mention the blog you are working for ("
+#                 + openAI_config.blogName
+#                 + ").\nThe text must be at least 160 words long.\nYou can rewrite/iterate until these conditions are met.\nDivide the text into paragraphs of 20 to 45 words long.\nOnly proper nouns should be capitalized.\nTheir shouldn't been any grammar or spelling mistakes. Repeat the process untill grammar and spelling are perfects."
+#             )
+#             promptUser = "Optimize that text : \n" + txt
+#         elif # vars.promptLang == "fr":
+#             promptSys = (
+#                 "Tu es le meilleur rédacteur SEO au monde. Concernant les tâches suivantes, voici une liste de conditions :\nNe parlez pas de toi ou de ta tâche.\nN'ajoute aucun élément de l'énoncé dans ta réponse.\nNe répète pas le contenu original non traduit dans la réponse.\nAméliore le texte pour optimiser son classement SEO.\nÉvite les phrases longues, essaie de les garder courtes.\nN'évoque pas la rédaction SEO, le marketing, la création de contenu web ou le référencement dans ta réponse.\nN'inclus pas de conclusion dans te texte. \nEsssaye de parler de faits intéressants et pertinents par rapport au sujet.\nTu peux parler du blog ("
+#                 + openAI_config.blogName
+#                 + ")pour lequel tu travailles.\nLe texte doit comporter au moins 160 mots.\nTu peux réécrire/itérer jusqu'à ce que ces conditions soient remplies.\nDivise le texte en paragraphes de 20 à 45 mots.\nSeuls les noms propres doivent être en majuscules.\nIl ne doit y avoir aucune faute de grammaire ou d'orthographe. Répète le processus jusqu'à ce que la grammaire et l'orthographe soient parfaites."
+#             )
+#             promptUser = "Optimise ce texte \n" + txt
+#         else:
+#             sys.exit(1)
+#     else:
+#         if vars.promptLang == "en":
+#             promptSys = "You're the best SEO copywriter in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer. \nDon't include untranslated content in the asnwer.\nImprove the text to optimize its SEO ranking.\nAvoid long sentences, try to keep them short.\nDon't mention SEO, marketing, web content creation or ranking in your answer.\nDon't include a conclusion in your response.\nTry to add factual, relevant and interesting facts in the text.\nThe text must be at least 160 words long.\nYou can rewrite/iterate until these conditions are met.\nDivide the text into paragraphs of 20 to 45 words long.\nOnly proper nouns should be capitalized.\nTheir shouldn't been any grammar or spelling mistakes. Repeat the process untill grammar and spelling are perfects."
+#             promptUser = "Optimize that text : \n" + txt
+#         elif vars.promptLang == "fr":
+#             promptSys = "Tu es le meilleur rédacteur SEO au monde. Concernant les tâches suivantes, voici une liste de conditions :\nNe parlez pas de toi ou de ta tâche.\nN'ajoute aucun élément de l'énoncé dans ta réponse.\nNe répète pas le contenu original non traduit dans la réponse.\nAméliore le texte pour optimiser son classement SEO.\nÉvite les phrases longues, essaie de les garder courtes.\nN'évoque pas la rédaction SEO, le marketing, la création de contenu web ou le référencement dans ta réponse.\nN'inclus pas de conclusion dans le text. \nEsssaye de parler de faits intéressants et pertinents par rapport au sujet.\nLe texte doit comporter au moins 160 mots.\nTu peux réécrire/itérer jusqu'à ce que ces conditions soient remplies.\nDivise le texte en paragraphes de 20 à 45 mots.\nSeuls les noms propres doivent être en majuscules.\nIl ne doit y avoir aucune faute de grammaire ou d'orthographe. Répète le processus jusqu'à ce que la grammaire et l'orthographe soient parfaites."
+#             promptUser = "Optimise ce texte \n" + txt
+#         else:
+#             sys.exit(1)
 
-    hasBeenDone = False
-    while not hasBeenDone:
-        try:
-            completion = openai.chat.completions.create(
-                model=openAI_config.model_engine_text,
-                messages=[
-                    {"role": "system", "content": promptSys},
-                    {"role": "user", "content": promptUser},
-                ],
-                n=1,
-                stop=None,
-                presence_penalty=(openAI_config.presence_penalty),
-                frequency_penalty=openAI_config.frequency_penalty,
-                temperature=openAI_config.modelTemp,
-            )
-            hasBeenDone = True
-            text = completion.choices[0].message["content"]
-            text = sublime_paragraph(text)
-            text = format_text_with_paragraphs(text)
+#     hasBeenDone = False
+#     while not hasBeenDone:
+#         try:
+#             completion = openai.chat.completions.create(
+#                 model=openAI_config.model_engine_text,
+#                 messages=[
+#                     {"role": "system", "content": promptSys},
+#                     {"role": "user", "content": promptUser},
+#                 ],
+#                 n=1,
+#                 stop=None,
+#                 presence_penalty=(openAI_config.presence_penalty),
+#                 frequency_penalty=openAI_config.frequency_penalty,
+#                 temperature=openAI_config.modelTemp,
+#             )
+#             hasBeenDone = True
+#             text = completion.choices[0].message["content"]
+#             text = sublime_paragraph(text)
+#             text = format_text_with_paragraphs(text)
 
-            return text
+#             return text
 
-        except openai.RateLimitError:
-            custom_log(
-                "makeAnApiCall_forContentOptimization -  RateLimitError nb "
-                + str(nbOfRateLimitError)
-                + " -->  sleep 10 sec",
-                3,
-                10,
-            )
-        except openai.APIError:
-            custom_log(
-                "makeAnApiCall_forContentOptimization -  APIError -->  sleep 10 sec",
-                3,
-                10,
-            )
-        except openai.InvalidRequestError as e:
-            custom_log(
-                "makeAnApiCall_forContentOptimization -  InvalidRequestError : \n " + e,
-                3,
-                0,
-            )
-            txt = txt[:-20]
-        except AttributeError as e:
-            custom_log(
-                "makeAnApiCall_forContentOptimization -  AttributeError  :  " + str(e),
-                3,
-                0,
-            )
-        except openai.Timeout as e:
-            custom_log(
-                "makeAnApiCall_forContentOptimization -  Timeout Error -->  sleep 5 sec",
-                3,
-                5,
-            )
-        except openai.ServiceUnavailableError as e:
-            custom_log(
-                "makeAnApiCall_forContentOptimization -  ServiceUnavailableError -->  sleep 2 sec",
-                3,
-                2,
-            )
-        except Exception as e:
-            custom_log(
-                "makeAnApiCall_forContentOptimization - OTHER ERROR (not handled)"
-                + str(e),
-                4,
-                0,
-            )
-            sys.exit(1)
+#         except openai.RateLimitError:
+#             custom_log(
+#                 "makeAnApiCall_forContentOptimization -  RateLimitError nb "
+#                 + str(nbOfRateLimitError)
+#                 + " -->  sleep 10 sec",
+#                 3,
+#                 10,
+#             )
+#         except openai.APIError:
+#             custom_log(
+#                 "makeAnApiCall_forContentOptimization -  APIError -->  sleep 10 sec",
+#                 3,
+#                 10,
+#             )
+#         except openai.InvalidRequestError as e:
+#             custom_log(
+#                 "makeAnApiCall_forContentOptimization -  InvalidRequestError : \n " + e,
+#                 3,
+#                 0,
+#             )
+#             txt = txt[:-20]
+#         except AttributeError as e:
+#             custom_log(
+#                 "makeAnApiCall_forContentOptimization -  AttributeError  :  " + str(e),
+#                 3,
+#                 0,
+#             )
+#         except openai.Timeout as e:
+#             custom_log(
+#                 "makeAnApiCall_forContentOptimization -  Timeout Error -->  sleep 5 sec",
+#                 3,
+#                 5,
+#             )
+#         except openai.ServiceUnavailableError as e:
+#             custom_log(
+#                 "makeAnApiCall_forContentOptimization -  ServiceUnavailableError -->  sleep 2 sec",
+#                 3,
+#                 2,
+#             )
+#         except Exception as e:
+#             custom_log(
+#                 "makeAnApiCall_forContentOptimization - OTHER ERROR (not handled)"
+#                 + str(e),
+#                 4,
+#                 0,
+#             )
+#             sys.exit(1)
 
-    return txt
-
-
-def makeAnApiCall_Traduction_simple(
-    txt,
-    lang,
-    hasToUseModel2=False,
-    tokens=openAI_config.tokenLimit,
-    isForShopifyBulkTrad=False,
-):
-
-    vars.has_created_content = True
-
-    keepTechnicalEnglishTerms = False
-    if openAI_config.blogName == "CGEN Web Development":
-        keepTechnicalEnglishTerms = True
-
-    if hasToUseModel2:
-        model_engine_toUse = openAI_config.model_engine_text_2
-    else:
-        model_engine_toUse = openAI_config.model_engine_text
-
-    # no need to translate size (used for wp products variations)
-    if txt.lower() in [
-        "s",
-        "xs",
-        "m",
-        "l",
-        "xl",
-        "xxl",
-        "xxxl",
-        "2xl",
-        "3xl",
-        "4xl",
-        "5xl",
-    ]:
-        return txt
-
-    lang = getLangLonger(lang)
-
-    if isForShopifyBulkTrad:
-        promptSys = "You're the best translator machine in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer. \nDon't include untranslated content in the answer.\nDon't add any extra commentary\nKeep the original untranslated website name (La Porte Du Bonheur).\nIf you're given html content, keep the same html format as the original content, but remove any <strong> or <a> tags.\n Only translate the inner text content while keeping the same html/paragraphs structure.\n "
-    elif keepTechnicalEnglishTerms:
-        promptSys = "You're the best translator machine in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you, your task or my prompt.\nDon't add any extra commentary\nCritical requirement : Keep technic or IT-specific terms in English, don't translate those.\n Iterate until those requirements are met."
-    else:
-        promptSys = "You're the best translator machine in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer.\nDon't include untranslated content in the answer\nDon't add any extra commentary\nKeep the original untranslated website name.\nTake on an informative, positive and energetic tone.\nUse a simple level of language, avoiding too long sentences andnot often used words.\nThe translation have to sounds natural for a native speaker and be written with a natural grammar.\nKeep the same paragraph structure as the original content."
-
-    if vars.bookDoc == None and keepTechnicalEnglishTerms:
-        promptUser = (
-            "(Critical requirement : Keep technic or IT-specific terms in English, don't translate those.\n)"
-            + "Translate the following text from English to "
-            + lang
-            + ", making the translation sounds natural for a native speaker : \n\n"
-            + txt
-        )
-
-    else:
-        if vars.promptLang == "en":
-            promptUser = (
-                "Translate the following text from English to "
-                + lang
-                + ", making the translation sounds natural for a native speaker : \n\n"
-                + txt
-            )
-        elif vars.promptLang == "fr":
-            promptUser = (
-                "Translate the following text from French to "
-                + lang
-                + ", making the translation sounds natural for a native speaker  : \n\n"
-                + txt
-            )
-
-    hasBeenDone = False
-    while not hasBeenDone:
-        try:
-            completion = openai.chat.completions.create(
-                model=model_engine_toUse,
-                messages=[
-                    {"role": "system", "content": promptSys},
-                    {"role": "user", "content": promptUser},
-                ],
-                n=1,
-                stop=None,
-                # echo=False,
-                presence_penalty=(openAI_config.presence_penalty),
-                frequency_penalty=openAI_config.frequency_penalty,
-                temperature=openAI_config.modelTemp,
-            )
-            hasBeenDone = True
-            text = completion.choices[0].message["content"]
-            text = sublime_paragraph(text)
-            return text
-
-        except openai.RateLimitError:
-            custom_log(
-                "makeAnApiCall_Traduction_simple -  RateLimitError nb "
-                + str(nbOfRateLimitError)
-                + " -->  sleep 10 sec",
-                3,
-                10,
-            )
-        except openai.APIError as e:
-            custom_log(
-                "makeAnApiCall_Traduction_simple -  APIError : {e} -->  sleep 10 sec",
-                3,
-                10,
-            )
-        except openai.InvalidRequestError as e:
-            custom_log(
-                "makeAnApiCall_Traduction_simple -  InvalidRequestError : \n " + e, 3, 0
-            )
-            txt = txt[:-20]
-        except AttributeError as e:
-            custom_log(
-                "makeAnApiCall_Traduction_simple -  AttributeError  :  " + str(e), 3, 0
-            )
-        except openai.Timeout as e:
-            custom_log(
-                "makeAnApiCall_Traduction_simple -  Timeout Error -->  sleep 5 sec",
-                3,
-                5,
-            )
-        except openai.ServiceUnavailableError as e:
-            custom_log(
-                "makeAnApiCall_Traduction_simple -  ServiceUnavailableError -->  sleep 2 sec",
-                3,
-                2,
-            )
-        except Exception as e:
-            custom_log(
-                "makeAnApiCall_Traduction_simple - OTHER ERROR (not handled)" + str(e),
-                4,
-                0,
-            )
-            sys.exit(1)
-
-    return txt
+#     return txt
 
 
-def makeAnApiCall_Traduction_wpProduct(
-    txt, productName, lang, tokens=openAI_config.tokenLimit
-):
+# def makeAnApiCall_Traduction_simple(
+#     txt,
+#     lang,
+#     hasToUseModel2=False,
+#     tokens=openAI_config.tokenLimit,
+#     isForShopifyBulkTrad=False,
+# ):
 
-    lang = getLangLonger(lang)
+#     # vars.has_created_content = True
 
-    promptSys = (
-        "You're the best translator machine in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer. \nDon't include untranslated content in the asnwer.\nKeep the paragraphs structure.\nKeep the original untranslated website name.\nIf you're given html content, keep the same html format as the original content.\nHere is the product name to use "
-        + productName
-    )
+#     keepTechnicalEnglishTerms = False
+#     if openAI_config.blogName == "CGEN Web Development":
+#         keepTechnicalEnglishTerms = True
 
-    promptUser = (
-        "Translate the following text from English to " + lang + " : \n\n" + txt
-    )
+#     if hasToUseModel2:
+#         model_engine_toUse = openAI_config.model_engine_text_2
+#     else:
+#         model_engine_toUse = openAI_config.model_engine_text
 
-    hasBeenDone = False
-    while not hasBeenDone:
-        try:
-            completion = openai.chat.completions.create(
-                model=openAI_config.model_engine_text,
-                messages=[
-                    {"role": "system", "content": promptSys},
-                    {"role": "user", "content": promptUser},
-                ],
-                n=1,
-                stop=None,
-                presence_penalty=(openAI_config.presence_penalty),
-                frequency_penalty=openAI_config.frequency_penalty,
-                temperature=openAI_config.modelTemp,
-            )
-            hasBeenDone = True
-            text = completion.choices[0].message["content"]
-            text = format_text_with_paragraphs(text)
-            debugCntTradTasks_minus()
-            text = sublime_paragraph(text)
+#     # no need to translate size (used for wp products variations)
+#     if txt.lower() in [
+#         "s",
+#         "xs",
+#         "m",
+#         "l",
+#         "xl",
+#         "xxl",
+#         "xxxl",
+#         "2xl",
+#         "3xl",
+#         "4xl",
+#         "5xl",
+#     ]:
+#         return txt
 
-            return text
+#     lang = getLangLonger(lang)
 
-        except openai.RateLimitError:
-            custom_log(
-                "makeAnApiCall_Traduction_wpProduct -  RateLimitError nb "
-                + str(nbOfRateLimitError)
-                + " -->  sleep 10 sec",
-                3,
-                10,
-            )
-        except openai.APIError:
-            custom_log(
-                "makeAnApiCall_Traduction_wpProduct -  APIError : {e} -->  sleep 10 sec",
-                3,
-                10,
-            )
-        except openai.InvalidRequestError as e:
-            custom_log(
-                "makeAnApiCall_Traduction_wpProduct -  InvalidRequestError : \n " + e,
-                3,
-                0,
-            )
-            txt = txt[:-20]
-        except AttributeError as e:
-            custom_log(
-                "makeAnApiCall_Traduction_wpProduct -  AttributeError  :  " + str(e),
-                3,
-                0,
-            )
-        except openai.Timeout as e:
-            custom_log(
-                "makeAnApiCall_Traduction_wpProduct -  Timeout Error -->  sleep 5 sec",
-                3,
-                5,
-            )
-        except openai.ServiceUnavailableError as e:
-            custom_log(
-                "makeAnApiCall_Traduction_wpProduct -  ServiceUnavailableError -->  sleep 2 sec",
-                3,
-                2,
-            )
-        except Exception as e:
-            custom_log(
-                "makeAnApiCall_Traduction_wpProduct - OTHER ERROR (not handled)"
-                + str(e),
-                4,
-                0,
-            )
-            sys.exit(1)
+#     if isForShopifyBulkTrad:
+#         promptSys = "You're the best translator machine in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer. \nDon't include untranslated content in the answer.\nDon't add any extra commentary\nKeep the original untranslated website name (La Porte Du Bonheur).\nIf you're given html content, keep the same html format as the original content, but remove any <strong> or <a> tags.\n Only translate the inner text content while keeping the same html/paragraphs structure.\n "
+#     elif keepTechnicalEnglishTerms:
+#         promptSys = "You're the best translator machine in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you, your task or my prompt.\nDon't add any extra commentary\nCritical requirement : Keep technic or IT-specific terms in English, don't translate those.\n Iterate until those requirements are met."
+#     else:
+#         promptSys = "You're the best translator machine in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer.\nDon't include untranslated content in the answer\nDon't add any extra commentary\nKeep the original untranslated website name.\nTake on an informative, positive and energetic tone.\nUse a simple level of language, avoiding too long sentences andnot often used words.\nThe translation have to sounds natural for a native speaker and be written with a natural grammar.\nKeep the same paragraph structure as the original content."
 
-    return txt
+#     if vars.bookDoc == None and keepTechnicalEnglishTerms:
+#         promptUser = (
+#             "(Critical requirement : Keep technic or IT-specific terms in English, don't translate those.\n)"
+#             + "Translate the following text from English to "
+#             + lang
+#             + ", making the translation sounds natural for a native speaker : \n\n"
+#             + txt
+#         )
+
+#     else:
+#         if vars.promptLang == "en":
+#             promptUser = (
+#                 "Translate the following text from English to "
+#                 + lang
+#                 + ", making the translation sounds natural for a native speaker : \n\n"
+#                 + txt
+#             )
+#         elif vars.promptLang == "fr":
+#             promptUser = (
+#                 "Translate the following text from French to "
+#                 + lang
+#                 + ", making the translation sounds natural for a native speaker  : \n\n"
+#                 + txt
+#             )
+
+#     hasBeenDone = False
+#     while not hasBeenDone:
+#         try:
+#             completion = openai.chat.completions.create(
+#                 model=model_engine_toUse,
+#                 messages=[
+#                     {"role": "system", "content": promptSys},
+#                     {"role": "user", "content": promptUser},
+#                 ],
+#                 n=1,
+#                 stop=None,
+#                 # echo=False,
+#                 presence_penalty=(openAI_config.presence_penalty),
+#                 frequency_penalty=openAI_config.frequency_penalty,
+#                 temperature=openAI_config.modelTemp,
+#             )
+#             hasBeenDone = True
+#             text = completion.choices[0].message["content"]
+#             text = sublime_paragraph(text)
+#             return text
+
+#         except openai.RateLimitError:
+#             custom_log(
+#                 "makeAnApiCall_Traduction_simple -  RateLimitError nb "
+#                 + str(nbOfRateLimitError)
+#                 + " -->  sleep 10 sec",
+#                 3,
+#                 10,
+#             )
+#         except openai.APIError as e:
+#             custom_log(
+#                 "makeAnApiCall_Traduction_simple -  APIError : {e} -->  sleep 10 sec",
+#                 3,
+#                 10,
+#             )
+#         except openai.InvalidRequestError as e:
+#             custom_log(
+#                 "makeAnApiCall_Traduction_simple -  InvalidRequestError : \n " + e, 3, 0
+#             )
+#             txt = txt[:-20]
+#         except AttributeError as e:
+#             custom_log(
+#                 "makeAnApiCall_Traduction_simple -  AttributeError  :  " + str(e), 3, 0
+#             )
+#         except openai.Timeout as e:
+#             custom_log(
+#                 "makeAnApiCall_Traduction_simple -  Timeout Error -->  sleep 5 sec",
+#                 3,
+#                 5,
+#             )
+#         except openai.ServiceUnavailableError as e:
+#             custom_log(
+#                 "makeAnApiCall_Traduction_simple -  ServiceUnavailableError -->  sleep 2 sec",
+#                 3,
+#                 2,
+#             )
+#         except Exception as e:
+#             custom_log(
+#                 "makeAnApiCall_Traduction_simple - OTHER ERROR (not handled)" + str(e),
+#                 4,
+#                 0,
+#             )
+#             sys.exit(1)
+
+#     return txt
+
+
+# def makeAnApiCall_Traduction_wpProduct(
+#     txt, productName, lang, tokens=openAI_config.tokenLimit
+# ):
+
+#     lang = getLangLonger(lang)
+
+#     promptSys = (
+#         "You're the best translator machine in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer. \nDon't include untranslated content in the asnwer.\nKeep the paragraphs structure.\nKeep the original untranslated website name.\nIf you're given html content, keep the same html format as the original content.\nHere is the product name to use "
+#         + productName
+#     )
+
+#     promptUser = (
+#         "Translate the following text from English to " + lang + " : \n\n" + txt
+#     )
+
+#     hasBeenDone = False
+#     while not hasBeenDone:
+#         try:
+#             completion = openai.chat.completions.create(
+#                 model=openAI_config.model_engine_text,
+#                 messages=[
+#                     {"role": "system", "content": promptSys},
+#                     {"role": "user", "content": promptUser},
+#                 ],
+#                 n=1,
+#                 stop=None,
+#                 presence_penalty=(openAI_config.presence_penalty),
+#                 frequency_penalty=openAI_config.frequency_penalty,
+#                 temperature=openAI_config.modelTemp,
+#             )
+#             hasBeenDone = True
+#             text = completion.choices[0].message["content"]
+#             text = format_text_with_paragraphs(text)
+#             debugCntTradTasks_minus()
+#             text = sublime_paragraph(text)
+
+#             return text
+
+#         except openai.RateLimitError:
+#             custom_log(
+#                 "makeAnApiCall_Traduction_wpProduct -  RateLimitError nb "
+#                 + str(nbOfRateLimitError)
+#                 + " -->  sleep 10 sec",
+#                 3,
+#                 10,
+#             )
+#         except openai.APIError:
+#             custom_log(
+#                 "makeAnApiCall_Traduction_wpProduct -  APIError : {e} -->  sleep 10 sec",
+#                 3,
+#                 10,
+#             )
+#         except openai.InvalidRequestError as e:
+#             custom_log(
+#                 "makeAnApiCall_Traduction_wpProduct -  InvalidRequestError : \n " + e,
+#                 3,
+#                 0,
+#             )
+#             txt = txt[:-20]
+#         except AttributeError as e:
+#             custom_log(
+#                 "makeAnApiCall_Traduction_wpProduct -  AttributeError  :  " + str(e),
+#                 3,
+#                 0,
+#             )
+#         except openai.Timeout as e:
+#             custom_log(
+#                 "makeAnApiCall_Traduction_wpProduct -  Timeout Error -->  sleep 5 sec",
+#                 3,
+#                 5,
+#             )
+#         except openai.ServiceUnavailableError as e:
+#             custom_log(
+#                 "makeAnApiCall_Traduction_wpProduct -  ServiceUnavailableError -->  sleep 2 sec",
+#                 3,
+#                 2,
+#             )
+#         except Exception as e:
+#             custom_log(
+#                 "makeAnApiCall_Traduction_wpProduct - OTHER ERROR (not handled)"
+#                 + str(e),
+#                 4,
+#                 0,
+#             )
+#             sys.exit(1)
+
+#     return txt
