@@ -3,7 +3,9 @@ import sys
 
 import openai
 
-import aigen_common.openAI_config as openAI_config
+from submodules.python_helpers.helpers_python.debugging import custom_log
+
+from .openAI_config import *
 
 # import config.shared_vars as vars
 
@@ -22,7 +24,7 @@ def makeAnApiCall(
     promptTxt,
     hasToBeMuchVaried,
     isForLinkTitle=False,
-    tokens=openAI_config.tokenLimit,
+    tokens=tokenLimit,
     useModel_2=False,
 ):
 
@@ -30,41 +32,39 @@ def makeAnApiCall(
 
     timeToSleep = 5
 
-    presence_penalty_toUse = openAI_config.presence_penalty
+    presence_penalty_toUse = presence_penalty
     if hasToBeMuchVaried:
         presence_penalty_toUse += 1
 
     presence_penalty_toUse = presence_penalty_toUse + random.uniform(-0.05, 0.05)
-    frequency_penalty_toUse = openAI_config.frequency_penalty + random.uniform(
-        -0.05, 0.05
-    )
-    temp_toUse = openAI_config.modelTemp + random.uniform(-0.05, 0.05)
+    frequency_penalty_toUse = frequency_penalty + random.uniform(-0.05, 0.05)
+    temp_toUse = modelTemp + random.uniform(-0.05, 0.05)
 
     hasBeenDone = False
     while not hasBeenDone:
         try:
             if useModel_2:
-                actualmodel = openAI_config.model_engine_text_2
+                actualmodel = model_engine_text_2
             else:
-                actualmodel = openAI_config.model_engine_text
+                actualmodel = model_engine_text
 
             # completion = openai.chat.completions.create(
-            #     model=openAI_config.model_engine_text,
+            #     model=model_engine_text,
             #     messages=[
             #         {"role": "system", "content": promptSys},
             #         {"role": "user", "content": promptUser},
             #     ],
             #     n=1,
             #     stop=None,
-            #     presence_penalty=(openAI_config.presence_penalty),
-            #     frequency_penalty=openAI_config.frequency_penalty,
-            #     temperature=openAI_config.modelTemp,
+            #     presence_penalty=(presence_penalty),
+            #     frequency_penalty=frequency_penalty,
+            #     temperature=modelTemp,
             # )
 
             completion = openai.chat.completions.create(
                 model=actualmodel,
                 messages=[
-                    {"role": "system", "content": openAI_config.txtAuthorStyle},
+                    {"role": "system", "content": txtAuthorStyle},
                     {"role": "user", "content": promptTxt},
                 ],
                 n=1,
@@ -131,15 +131,15 @@ def makeAnApiCall_findBestTags(txt, tags):
     while not hasBeenDone:
         try:
             completion = openai.Completion.create(
-                model=openAI_config.instruct_model,
+                model=instruct_model,
                 prompt=promptTxt,
-                max_tokens=int(openAI_config.tokenLimit * 0.2),
+                max_tokens=int(tokenLimit * 0.2),
                 n=1,
                 stop=None,
                 echo=False,
-                presence_penalty=openAI_config.presence_penalty,
-                frequency_penalty=openAI_config.frequency_penalty,
-                temperature=openAI_config.modelTemp,
+                presence_penalty=presence_penalty,
+                frequency_penalty=frequency_penalty,
+                temperature=modelTemp,
             )
             hasBeenDone = True
             choices = completion.choices
@@ -188,14 +188,14 @@ def makeAnApiCall_findBestTags(txt, tags):
 #         if vars.promptLang == "en":
 #             promptSys = (
 #                 "You're the best SEO copywriter in the world. Regards to the following tasks, here is a list of conditions :\nDon't talk about you or your task\nDon't add any element of the prompt in your answer. \nDon't include untranslated content in the asnwer.\nImprove the text to optimize its SEO ranking.\nAvoid long sentences, try to keep them short.\nDon't mention SEO, marketing, web content creation or ranking in your answer.\nDon't include a conclusion in your response.\nTry to add factual, relevant and interesting facts in the text.\nYou can mention the blog you are working for ("
-#                 + openAI_config.blogName
+#                 + blogName
 #                 + ").\nThe text must be at least 160 words long.\nYou can rewrite/iterate until these conditions are met.\nDivide the text into paragraphs of 20 to 45 words long.\nOnly proper nouns should be capitalized.\nTheir shouldn't been any grammar or spelling mistakes. Repeat the process untill grammar and spelling are perfects."
 #             )
 #             promptUser = "Optimize that text : \n" + txt
 #         elif # vars.promptLang == "fr":
 #             promptSys = (
 #                 "Tu es le meilleur rédacteur SEO au monde. Concernant les tâches suivantes, voici une liste de conditions :\nNe parlez pas de toi ou de ta tâche.\nN'ajoute aucun élément de l'énoncé dans ta réponse.\nNe répète pas le contenu original non traduit dans la réponse.\nAméliore le texte pour optimiser son classement SEO.\nÉvite les phrases longues, essaie de les garder courtes.\nN'évoque pas la rédaction SEO, le marketing, la création de contenu web ou le référencement dans ta réponse.\nN'inclus pas de conclusion dans te texte. \nEsssaye de parler de faits intéressants et pertinents par rapport au sujet.\nTu peux parler du blog ("
-#                 + openAI_config.blogName
+#                 + blogName
 #                 + ")pour lequel tu travailles.\nLe texte doit comporter au moins 160 mots.\nTu peux réécrire/itérer jusqu'à ce que ces conditions soient remplies.\nDivise le texte en paragraphes de 20 à 45 mots.\nSeuls les noms propres doivent être en majuscules.\nIl ne doit y avoir aucune faute de grammaire ou d'orthographe. Répète le processus jusqu'à ce que la grammaire et l'orthographe soient parfaites."
 #             )
 #             promptUser = "Optimise ce texte \n" + txt
@@ -215,16 +215,16 @@ def makeAnApiCall_findBestTags(txt, tags):
 #     while not hasBeenDone:
 #         try:
 #             completion = openai.chat.completions.create(
-#                 model=openAI_config.model_engine_text,
+#                 model=model_engine_text,
 #                 messages=[
 #                     {"role": "system", "content": promptSys},
 #                     {"role": "user", "content": promptUser},
 #                 ],
 #                 n=1,
 #                 stop=None,
-#                 presence_penalty=(openAI_config.presence_penalty),
-#                 frequency_penalty=openAI_config.frequency_penalty,
-#                 temperature=openAI_config.modelTemp,
+#                 presence_penalty=(presence_penalty),
+#                 frequency_penalty=frequency_penalty,
+#                 temperature=modelTemp,
 #             )
 #             hasBeenDone = True
 #             text = completion.choices[0].message["content"]
@@ -288,20 +288,20 @@ def makeAnApiCall_findBestTags(txt, tags):
 #     txt,
 #     lang,
 #     hasToUseModel2=False,
-#     tokens=openAI_config.tokenLimit,
+#     tokens=tokenLimit,
 #     isForShopifyBulkTrad=False,
 # ):
 
 #     # vars.has_created_content = True
 
 #     keepTechnicalEnglishTerms = False
-#     if openAI_config.blogName == "CGEN Web Development":
+#     if blogName == "CGEN Web Development":
 #         keepTechnicalEnglishTerms = True
 
 #     if hasToUseModel2:
-#         model_engine_toUse = openAI_config.model_engine_text_2
+#         model_engine_toUse = model_engine_text_2
 #     else:
-#         model_engine_toUse = openAI_config.model_engine_text
+#         model_engine_toUse = model_engine_text
 
 #     # no need to translate size (used for wp products variations)
 #     if txt.lower() in [
@@ -365,9 +365,9 @@ def makeAnApiCall_findBestTags(txt, tags):
 #                 n=1,
 #                 stop=None,
 #                 # echo=False,
-#                 presence_penalty=(openAI_config.presence_penalty),
-#                 frequency_penalty=openAI_config.frequency_penalty,
-#                 temperature=openAI_config.modelTemp,
+#                 presence_penalty=(presence_penalty),
+#                 frequency_penalty=frequency_penalty,
+#                 temperature=modelTemp,
 #             )
 #             hasBeenDone = True
 #             text = completion.choices[0].message["content"]
@@ -421,7 +421,7 @@ def makeAnApiCall_findBestTags(txt, tags):
 
 
 # def makeAnApiCall_Traduction_wpProduct(
-#     txt, productName, lang, tokens=openAI_config.tokenLimit
+#     txt, productName, lang, tokens=tokenLimit
 # ):
 
 #     lang = getLangLonger(lang)
@@ -439,16 +439,16 @@ def makeAnApiCall_findBestTags(txt, tags):
 #     while not hasBeenDone:
 #         try:
 #             completion = openai.chat.completions.create(
-#                 model=openAI_config.model_engine_text,
+#                 model=model_engine_text,
 #                 messages=[
 #                     {"role": "system", "content": promptSys},
 #                     {"role": "user", "content": promptUser},
 #                 ],
 #                 n=1,
 #                 stop=None,
-#                 presence_penalty=(openAI_config.presence_penalty),
-#                 frequency_penalty=openAI_config.frequency_penalty,
-#                 temperature=openAI_config.modelTemp,
+#                 presence_penalty=(presence_penalty),
+#                 frequency_penalty=frequency_penalty,
+#                 temperature=modelTemp,
 #             )
 #             hasBeenDone = True
 #             text = completion.choices[0].message["content"]

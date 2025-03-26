@@ -3,8 +3,8 @@ import time
 
 import openai
 
-import aigen_common.openAI_config as openAI_config
-import aigen_common.vars as vars
+from .openAI_config import *
+from .vars import *
 from submodules.python_helpers.helpers_python.debugging import custom_log
 from submodules.python_helpers.helpers_python.strings_magnifier import (
     remove_X_char_before_chapter_title,
@@ -51,21 +51,15 @@ def makeAnApiCall_Image(topic, imageName, cnt):
     imageName = avoidForbiddenWord(imageName)
     timeToSleep = 5
 
-    promptTxt = (
-        "("
-        + openAI_config.imageStyle
-        + "). "
-        + openAI_config.imageInstruction
-        + imageName
-    )
+    promptTxt = "(" + imageStyle + "). " + imageInstruction + imageName
 
     while not hasBeenDone:
         try:
             response = openai.Image.create(
-                model=openAI_config.imageModel,
+                model=imageModel,
                 prompt=promptTxt,
                 n=1,
-                size=openAI_config.imageSize,
+                size=imageSize,
             )
             hasBeenDone = True
             image_url = response["data"][0]["url"]

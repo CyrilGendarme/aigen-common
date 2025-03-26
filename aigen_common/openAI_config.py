@@ -2,7 +2,7 @@ import os
 
 import openai
 
-from aigen_common.vars import app_dir
+from .vars import app_dir
 
 
 def read_config_file():

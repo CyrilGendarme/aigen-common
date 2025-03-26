@@ -6,7 +6,7 @@ from enum import Enum
 import openai
 from pydub import AudioSegment
 
-from aigen_common.openAI_config import text_to_speech_model
+from .openAI_config import text_to_speech_model
 
 
 class Voice(Enum):
