@@ -1,18 +1,11 @@
-import sys
 import os
 import re
-import openai
-from pydub import AudioSegment
 import tempfile
 from enum import Enum
 
+import openai
+from pydub import AudioSegment
 
-current_dir = os.path.dirname(os.path.realpath(__file__))
-baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
-sys.path.insert(1, baseApp_dir)
-
-
-# Assuming imports remain the same for necessary components.
 from aigen_common.openAI_config import text_to_speech_model
 
 

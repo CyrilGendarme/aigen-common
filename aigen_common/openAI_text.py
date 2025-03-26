@@ -1,20 +1,13 @@
-import os
+import random
 import sys
 
-current_dir = os.path.dirname(os.path.realpath(__file__))
-baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
-sys.path.insert(1, baseApp_dir)
-sys.path.insert(0, os.path.abspath("submodules/python_helpers"))
-
-import random
-
 import openai
-from python_helpers.debugging import *
-from python_helpers.miscs import *
-from python_helpers.strings_magnifier import *
 
 import aigen_common.openAI_config as openAI_config
-import config.shared_vars as vars
+import aigen_common.vars as vars
+from submodules.python_helpers.helpers_python.debugging import *
+from submodules.python_helpers.helpers_python.miscs import *
+from submodules.python_helpers.helpers_python.strings_magnifier import *
 
 nbOfRateLimitError = 1
 
