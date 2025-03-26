@@ -1,22 +1,14 @@
-import os
 import sys
 import time
 
-current_dir = os.path.dirname(os.path.realpath(__file__))
-baseApp_dir = os.path.abspath(os.path.join(current_dir, os.pardir))
-sys.path.insert(1, baseApp_dir)
-sys.path.insert(0, os.path.abspath("submodules/python_helpers"))
-
-import urllib.request
-from threading import Thread
-
 import openai
 
-from python_helpers.debugging import custom_log
-from python_helpers.strings_magnifier import remove_X_char_before_chapter_title
-
 import aigen_common.openAI_config as openAI_config
-import config.shared_vars as vars
+import aigen_common.vars as vars
+from submodules.python_helpers.helpers_python.debugging import custom_log
+from submodules.python_helpers.helpers_python.strings_magnifier import (
+    remove_X_char_before_chapter_title,
+)
 
 # from linkedList_textParts import *
 # from topic import *

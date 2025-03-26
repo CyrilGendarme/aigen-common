@@ -1,11 +1,5 @@
 import os
-import sys
 
-current_dir = os.path.dirname(os.path.realpath(__file__))
-baseApp_dir = os.path.abspath(
-    os.path.join(os.path.abspath(os.path.join(current_dir, os.pardir)), os.pardir)
-)
-sys.path.insert(1, baseApp_dir)
 import openai
 
 from aigen_common.vars import app_dir
