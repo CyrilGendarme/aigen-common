@@ -7,7 +7,7 @@ name = "aigen-common"
 version = "1.0.0"
 authors = [{ name = "Cyril Gendarme", email = "cyrilgendarme@email.com" }]
 keywords = ["openai", "ia", "generativeia", "python"]
-dependencies = ["openai", "pydub"]
+dependencies = ["openai", "pydub", "audioop-lts"]
 
 [tool.setuptools.packages.find]
 where = ["."]
