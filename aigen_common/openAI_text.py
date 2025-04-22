@@ -3,9 +3,9 @@ import sys
 
 import openai
 
-from submodules.python_helpers.helpers_python.debugging import *
-from submodules.python_helpers.helpers_python.miscs import *
-from submodules.python_helpers.helpers_python.strings_magnifier import *
+from ..submodules.python_helpers.helpers_python.debugging import *
+from ..submodules.python_helpers.helpers_python.miscs import *
+from ..submodules.python_helpers.helpers_python.strings_magnifier import *
 
 from .openAI_config import *
 from .vars import *

@@ -3,8 +3,8 @@ import time
 
 import openai
 
-from submodules.python_helpers.helpers_python.debugging import custom_log
-from submodules.python_helpers.helpers_python.strings_magnifier import (
+from ..submodules.python_helpers.helpers_python.debugging import custom_log
+from ..submodules.python_helpers.helpers_python.strings_magnifier import (
     remove_X_char_before_chapter_title,
 )
 
